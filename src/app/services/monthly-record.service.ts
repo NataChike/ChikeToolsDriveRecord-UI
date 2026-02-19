@@ -11,7 +11,7 @@ export interface MonthlyRecord {
 export class MonthlyRecordService {
     private http = inject(HttpClient);
     // このサービスは、`this.http` を介して HTTP リクエストを実行できるようになりました。
-    private apiUrl = "/api/monthly-records"
+    private apiUrl = "/api/drive-record/monthly-records"
     getMonthlyRecords(): Observable<MonthlyRecord[]> {
         return this.http.get<MonthlyRecord[]>(this.apiUrl);
     }
