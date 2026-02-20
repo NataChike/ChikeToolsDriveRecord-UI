@@ -12,12 +12,9 @@
 		<!-- 右：お問い合わせ -->
 		<div class="menu d-none d-md-flex align-items-center gap-4 text-decoration-none">
 			<span th:if="${#authorization.expression('isAuthenticated()')}">
-				ようこそ <strong th:text="${displayName}"></strong> さん
+				ようこそ <strong>{{ userName }}</strong> さん
 			</span>
-			<a th:if="${#authorization.expression('!isAuthenticated()')}" href="https://chiketools.com/auth/login">
-				ログイン
-			</a>
-			<a th:if="${#authorization.expression('isAuthenticated()')}" href="https://chiketools.com/auth/logout">
+			<a href="https://chiketools.com/auth/logout">
 				ログアウト
 			</a>
 			<a href="contact">
