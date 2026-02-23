@@ -1,6 +1,7 @@
 import { HttpClient, HttpParams } from "@angular/common/http";
 import { inject, Injectable, signal } from "@angular/core";
 import { Observable, tap } from "rxjs";
+import { DriveChart } from "../charts/drive-chart/drive-chart";
 
 export interface MonthlyRecord {
     mileage: number;
@@ -10,6 +11,7 @@ export interface MonthlyRecord {
 @Injectable({ providedIn: 'root' })
 export class MonthlyRecordService {
     private http = inject(HttpClient);
+    private driveCharts = inject(DriveChart)
     // このサービスは、`this.http` を介して HTTP リクエストを実行できるようになりました。
     private apiUrl = "/api/drive-record/monthly-records"
     records = signal<MonthlyRecord[]>([]);
