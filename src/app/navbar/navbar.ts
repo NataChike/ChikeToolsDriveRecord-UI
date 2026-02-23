@@ -15,7 +15,7 @@ export class Navbar implements OnInit {
     this.currentUserService.getCurrentUser().subscribe({
       next: (data) => {
         console.log('current user:', data);
-        this.username = data;
+        this.username = data.username;
       },
       error: (err) => {
         console.error(err);
