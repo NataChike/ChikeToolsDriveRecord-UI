@@ -15,7 +15,7 @@ export class MonthlyRecordService {
     private apiUrl = "/api/drive-record/monthly-records"
     records = signal<MonthlyRecord[]>([]);
 
-    getMonthlyRecords(): Observable<MonthlyRecord[]> {
+    loadMonthlyRecords(): Observable<MonthlyRecord[]> {
         let params = new HttpParams()
             .set("from", "2025-01-01")
             .set("to", "2026-01-01")
@@ -26,7 +26,7 @@ export class MonthlyRecordService {
     postMonthlyRecords(record: MonthlyRecord): Observable<any> {
         return this.http.post(this.apiUrl, record)
             .pipe(tap(() => {
-                this.getMonthlyRecords().subscribe();
+                this.loadMonthlyRecords().subscribe();
             }));
     }
 }

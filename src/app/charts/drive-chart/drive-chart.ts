@@ -27,17 +27,19 @@ export class DriveChart implements AfterViewInit, OnDestroy {
   records: MonthlyRecord[] = [];
   private chart?: Chart;
 
-  ngAfterViewInit(): void {
-    //signalにデータを格納
-    this.monthlyService.getMonthlyRecords().subscribe();
+  constructor() {
+    //最初にeffectを登録（常にsignalを監視）
     effect(() => {
       const records = this.monthlyService.records();
-      //データがない場合は何もしない
-      if (records.length === 0) return;
+      if (!this.chartCanvas || records.length === 0) return;
 
       this.createChart(records);
-    })
-    // this.createChart()
+    });
+  }
+
+  ngAfterViewInit(): void {
+    //画面が完全に描画されたらsignalを更新
+    this.monthlyService.loadMonthlyRecords().subscribe();
   }
 
   // private loadData() {
