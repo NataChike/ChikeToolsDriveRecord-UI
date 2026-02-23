@@ -1,4 +1,4 @@
-import { HttpClient } from "@angular/common/http";
+import { HttpClient, HttpParams } from "@angular/common/http";
 import { inject, Injectable } from "@angular/core";
 import { Observable } from "rxjs";
 
@@ -13,7 +13,10 @@ export class MonthlyRecordService {
     // このサービスは、`this.http` を介して HTTP リクエストを実行できるようになりました。
     private apiUrl = "/api/drive-record/monthly-records"
     getMonthlyRecords(): Observable<MonthlyRecord[]> {
-        return this.http.get<MonthlyRecord[]>(this.apiUrl);
+        let params = new HttpParams()
+        .set("from", "2025-01-01")
+        .set("to", "2026-01-01")
+        return this.http.get<MonthlyRecord[]>(this.apiUrl, { params });
     }
 
     postMonthlyRecords(record: MonthlyRecord): Observable<any> {
