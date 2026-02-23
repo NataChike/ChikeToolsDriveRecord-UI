@@ -4,6 +4,7 @@ import { CurrentuserService } from '../services/current-user.service';
 
 @Component({
   selector: 'app-navbar',
+  standalone: true,   
   imports: [CommonModule],
   templateUrl: './navbar.html',
   styleUrl: './navbar.css',
@@ -15,9 +16,7 @@ export class Navbar implements OnInit {
     this.currentUserService.getCurrentUser().subscribe({
       next: (data) => {
         console.log('current user:', data.username);
-        console.log("befor",this.username);
         this.username = data.username;
-        console.log("after",this.username);
       },
       error: (err) => {
         console.error(err);
