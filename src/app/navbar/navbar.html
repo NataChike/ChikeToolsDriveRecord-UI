@@ -12,7 +12,7 @@
 		<!-- 右：お問い合わせ -->
 		<div class="menu d-none d-md-flex align-items-center gap-4 text-decoration-none">
 			<span>
-				ようこそ <strong>{{ username }}</strong> さん
+				ようこそ <strong>{{ (user$ | async)?.username }}</strong> さん
 			</span>
 			<a href="https://chiketools.com/auth/logout">
 				ログアウト

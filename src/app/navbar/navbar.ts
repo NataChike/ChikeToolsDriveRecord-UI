@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject, OnInit } from '@angular/core';
-import { CurrentuserService } from '../services/current-user.service';
+import { Component, inject } from '@angular/core';
+import { CurrentUser, CurrentuserService } from '../services/current-user.service';
+import { Observable } from 'rxjs';
 
 @Component({
   selector: 'app-navbar',
@@ -9,19 +10,9 @@ import { CurrentuserService } from '../services/current-user.service';
   templateUrl: './navbar.html',
   styleUrl: './navbar.css',
 })
-export class Navbar implements OnInit {
+export class Navbar{
   private readonly currentUserService = inject(CurrentuserService);
-  username = 'aa';
-
-  constructor() {
-    console.log('Navbar constructor', Math.random());
+  user$: Observable<CurrentUser> =
+    this.currentUserService.getCurrentUser();
   }
 
-  ngOnInit(): void {
-    console.log('Navbar ngOnInit');
-    this.currentUserService.getCurrentUser().subscribe(data => {
-      console.log('current user:', data.username);
-      this.username = data.username;
-    });
-  }
-}
