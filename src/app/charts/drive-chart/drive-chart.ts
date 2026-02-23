@@ -28,25 +28,35 @@ export class DriveChart implements AfterViewInit, OnDestroy {
   private chart?: Chart;
 
   ngAfterViewInit(): void {
-    this.loadData();
+    //signalにデータを格納
+    this.monthlyService.getMonthlyRecords().subscribe();
+    effect(() => {
+      const records = this.monthlyService.records();
+      //データがない場合は何もしない
+      if (records.length === 0) return;
+
+      this.createChart(records);
+    })
+    // this.createChart()
   }
 
-  private loadData() {
-    this.monthlyService.getMonthlyRecords().subscribe({
-      next: (data: MonthlyRecord[]) => {
-        console.log(data)
-        this.records = data;
-        this.createChart(); // ← データ取得後にグラフ作成
-      },
-      error: (err) => console.error('取得エラー', err)
-    });
-  }
+  // private loadData() {
+  //   this.monthlyService.getMonthlyRecords().subscribe({
+  //     next: (data: MonthlyRecord[]) => {
+  //       console.log(data)
+  //       this.records = data;
+  //       this.createChart(); // ← データ取得後にグラフ作成
+  //     },
+  //     error: (err) => console.error('取得エラー', err)
+  //   });
+  // }
 
-  private createChart() {
-
-    const mileageData = this.records.map(r => r.mileage);
-    const afeData = this.records.map(r => r.afe);
-    const labels = this.records.map(r => r.yearMonth);
+  private createChart(records: MonthlyRecord[]) {
+    // 既存チャート破棄
+    this.chart?.destroy();
+    const mileageData = records.map(r => r.mileage);
+    const afeData = records.map(r => r.afe);
+    const labels = records.map(r => r.yearMonth);
 
     const config: ChartConfiguration = {
       type: 'line',
