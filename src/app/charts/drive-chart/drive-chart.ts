@@ -31,7 +31,7 @@ export class DriveChart implements AfterViewInit, OnDestroy {
     this.loadData();
   }
 
-  private loadData() {
+  loadData() {
     this.monthlyService.getMonthlyRecords().subscribe({
       next: (data: MonthlyRecord[]) => {
         console.log(data)

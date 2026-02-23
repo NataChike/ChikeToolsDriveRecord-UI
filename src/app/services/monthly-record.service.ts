@@ -11,6 +11,7 @@ export interface MonthlyRecord {
 @Injectable({ providedIn: 'root' })
 export class MonthlyRecordService {
     private http = inject(HttpClient);
+    private driveCharts = inject(DriveChart);
     // このサービスは、`this.http` を介して HTTP リクエストを実行できるようになりました。
     private apiUrl = "/api/drive-record/monthly-records"
     records = signal<MonthlyRecord[]>([]);
@@ -24,5 +25,10 @@ export class MonthlyRecordService {
 
     postMonthlyRecords(record: MonthlyRecord): Observable<any> {
         return this.http.post(this.apiUrl, record)
+            .pipe(
+                tap(() => {
+                    this.driveCharts.loadData();
+                })
+            );
     }
 }
