@@ -33,20 +33,12 @@
 			<ul class="list-unstyled mb-0">
 
 				<!-- ログイン中 -->
-				<li th:if="${#authorization.expression('isAuthenticated()')}">
+				<li>
 					<span class="d-block mb-2">
-						ようこそ
-						<strong th:text="${displayName}"></strong> さん
+						ようこそ <strong>{{ userName }}</strong> さん
 					</span>
 					<a href="https://chiketools.com/auth/logout" class="d-block text-decoration-none mb-2">
 						ログアウト
-					</a>
-				</li>
-
-				<!-- 未ログイン -->
-				<li th:if="${#authorization.expression('!isAuthenticated()')}">
-					<a href="https://chiketools.com/auth/login" class="d-block text-decoration-none mb-2">
-						ログイン
 					</a>
 				</li>
 

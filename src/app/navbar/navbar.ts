@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { CurrentuserService } from '../services/current-user.service';
 
 @Component({
@@ -8,7 +8,7 @@ import { CurrentuserService } from '../services/current-user.service';
   templateUrl: './navbar.html',
   styleUrl: './navbar.css',
 })
-export class Navbar {
+export class Navbar implements OnInit {
   private readonly currentUserService = inject(CurrentuserService);
   userName = '';
   ngOnInit(): void {
