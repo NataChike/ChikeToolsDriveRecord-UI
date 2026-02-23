@@ -14,7 +14,7 @@ export class Navbar implements OnInit {
   ngOnInit(): void {
     this.currentUserService.getCurrentUser().subscribe({
       next: (data) => {
-        console.log('current user:', data);
+        console.log('current user:', data.username);
         this.username = data.username;
       },
       error: (err) => {
