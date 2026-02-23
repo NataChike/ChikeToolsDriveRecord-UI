@@ -28,37 +28,41 @@ export class DriveChart implements AfterViewInit, OnDestroy {
   private chart?: Chart;
 
   ngAfterViewInit(): void {
-    // 初回ロード
-    this.monthlyService.getMonthlyRecords().subscribe();
+    this.loadData();
+  }
 
-    // ⭐ records が変わったら自動実行
-    effect(() => {
-      const records = this.monthlyService.records();
-      if (records.length === 0) return;
-
-      this.updateChart(records);
+  private loadData() {
+    this.monthlyService.getMonthlyRecords().subscribe({
+      next: (data: MonthlyRecord[]) => {
+        console.log(data)
+        this.records = data;
+        this.createChart(); // ← データ取得後にグラフ作成
+      },
+      error: (err) => console.error('取得エラー', err)
     });
   }
 
-  private updateChart(records: any[]) {
-    // 既存チャート破棄
-    this.chart?.destroy();
+  private createChart() {
+
+    const mileageData = this.records.map(r => r.mileage);
+    const afeData = this.records.map(r => r.afe);
+    const labels = this.records.map(r => r.yearMonth);
 
     const config: ChartConfiguration = {
       type: 'line',
       data: {
-        labels: records.map(r => r.yearMonth),
+        labels: labels,
         datasets: [
           {
             label: '走行距離',
-            data: records.map(r => r.mileage),
-            yAxisID: 'mileageY',
+            data: mileageData,
+            yAxisID: 'mileageY'
           },
           {
             label: '平均燃費',
-            data: records.map(r => r.afe),
-            yAxisID: 'afeY',
-          },
+            data: afeData,
+            yAxisID: 'afeY'
+          }
         ],
       },
       options: {
@@ -67,16 +71,24 @@ export class DriveChart implements AfterViewInit, OnDestroy {
           mileageY: {
             type: 'linear',
             position: 'left',
-            title: { display: true, text: 'km' },
+            title: {
+              display: true,
+              text: 'km'
+            }
           },
           afeY: {
             type: 'linear',
             position: 'right',
-            title: { display: true, text: 'km/L' },
-            grid: { drawOnChartArea: false },
-          },
-        },
-      },
+            title: {
+              display: true,
+              text: 'km/L'
+            },
+            grid: {
+              drawOnChartArea: false
+            }
+          }
+        }
+      }
     };
 
     this.chart = new Chart(
