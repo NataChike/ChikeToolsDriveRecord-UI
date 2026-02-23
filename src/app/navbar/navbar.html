@@ -35,7 +35,7 @@
 				<!-- ログイン中 -->
 				<li>
 					<span class="d-block mb-2">
-						ようこそ <strong>{{ username }}</strong> さん
+						ようこそ <strong>{{ (user$ | async)?.username }}</strong> さん
 					</span>
 					<a href="https://chiketools.com/auth/logout" class="d-block text-decoration-none mb-2">
 						ログアウト
