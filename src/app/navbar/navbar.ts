@@ -10,12 +10,12 @@ import { CurrentuserService } from '../services/current-user.service';
 })
 export class Navbar implements OnInit {
   private readonly currentUserService = inject(CurrentuserService);
-  userName = '';
+  username = '';
   ngOnInit(): void {
     this.currentUserService.getCurrentUser().subscribe({
       next: (data) => {
         console.log('current user:', data);
-        this.userName = data;
+        this.username = data;
       },
       error: (err) => {
         console.error(err);
