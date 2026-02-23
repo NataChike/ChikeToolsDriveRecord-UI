@@ -24,17 +24,5 @@ export class MonthlyRecordService {
 
     postMonthlyRecords(record: MonthlyRecord): Observable<any> {
         return this.http.post(this.apiUrl, record)
-            // .pipe(
-            //     tap(() => {
-            //         this.loadMonthlyRecords();
-            //     })
-            // );
     }
-
-    // loadMonthlyRecords() {
-    //     this.http.get<MonthlyRecord[]>(this.apiUrl)
-    //         .pipe(
-    //             tap(data => this.records.set(data))
-    //         );
-    // }
 }
