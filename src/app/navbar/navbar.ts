@@ -1,18 +1,28 @@
 import { CommonModule } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { CurrentUser, CurrentuserService } from '../services/current-user.service';
-import { Observable } from 'rxjs';
+import { toSignal } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-navbar',
-  standalone: true,   
+  standalone: true,
   imports: [CommonModule],
   templateUrl: './navbar.html',
   styleUrl: './navbar.css',
 })
-export class Navbar{
+export class Navbar {
   private readonly currentUserService = inject(CurrentuserService);
-  user$: Observable<CurrentUser> =
-    this.currentUserService.getCurrentUser();
-  }
+  // user = toSignal<CurrentUser>(
+  //   this.currentUserService.getCurrentUser(),
+  //   {
+
+  //   }
+  // );
+  user = toSignal(
+    this.currentUserService.getCurrentUser(),
+    {
+      initialValue: { username: '名無し' },
+    }
+  );
+}
 

@@ -12,7 +12,7 @@
 		<!-- 右：お問い合わせ -->
 		<div class="menu d-none d-md-flex align-items-center gap-4 text-decoration-none">
 			<span>
-				ようこそ <strong>{{ (user$ | async)?.username }}</strong> さん
+				ようこそ <strong>{{ user().username }}</strong> さん
 			</span>
 			<a href="https://chiketools.com/auth/logout">
 				ログアウト
@@ -35,7 +35,7 @@
 				<!-- ログイン中 -->
 				<li>
 					<span class="d-block mb-2">
-						ようこそ <strong>{{ (user$ | async)?.username }}</strong> さん
+						ようこそ<strong>{{ user().username }}</strong> さん
 					</span>
 					<a href="https://chiketools.com/auth/logout" class="d-block text-decoration-none mb-2">
 						ログアウト
