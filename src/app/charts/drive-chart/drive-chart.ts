@@ -31,7 +31,7 @@ export class DriveChart implements AfterViewInit, OnDestroy {
     this.loadData();
   }
 
-  private loadData() {
+  loadData() {
     this.monthlyService.getMonthlyRecords().subscribe({
       next: (data: MonthlyRecord[]) => {
         console.log(data)
@@ -41,33 +41,6 @@ export class DriveChart implements AfterViewInit, OnDestroy {
       error: (err) => console.error('取得エラー', err)
     });
   }
-
-  //   ngAfterViewInit(): void {
-  //   // 🔴 records が変わるたびに実行される
-  //   effect(() => {
-  //     const records = this.monthlyService.records();
-  //     if (records.length) {
-  //       this.updateChart(records);
-  //     }
-  //   });
-
-  //   this.monthlyService.loadMonthlyRecords();
-  // }
-
-  // private updateChart(records: MonthlyRecord[]) {
-  //   const mileageData = records.map(r => r.mileage);
-  //   const afeData = records.map(r => r.afe);
-  //   const labels = records.map(r => r.yearMonth);
-
-  //   if (!this.chart) {
-  //     this.createChart(labels, mileageData, afeData);
-  //   } else {
-  //     this.chart.data.labels = labels;
-  //     this.chart.data.datasets[0].data = mileageData;
-  //     this.chart.data.datasets[1].data = afeData;
-  //     this.chart.update(); // ⭐ ここが重要
-  //   }
-  // }
 
   private createChart() {
 
