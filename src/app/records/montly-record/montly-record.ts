@@ -52,5 +52,7 @@ export class MontlyRecord {
         alert('登録に失敗しました');
       }
     });
+
+    this.monthlyRecordService.loadMonthlyRecords()
   }
 }

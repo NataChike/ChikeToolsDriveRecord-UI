@@ -12,12 +12,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 })
 export class Navbar {
   private readonly currentUserService = inject(CurrentuserService);
-  // user = toSignal<CurrentUser>(
-  //   this.currentUserService.getCurrentUser(),
-  //   {
 
-  //   }
-  // );
   user = toSignal(
     this.currentUserService.getCurrentUser(),
     {
