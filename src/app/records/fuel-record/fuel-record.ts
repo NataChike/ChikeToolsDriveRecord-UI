@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { FormGroup, FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FuelRecordService } from '../../services/fuel-record.service';
 
 @Component({
   selector: 'app-fuel-record',
@@ -8,6 +9,8 @@ import { FormGroup, FormControl, ReactiveFormsModule, Validators } from '@angula
   styleUrl: './fuel-record.css',
 })
 export class FuelRecord {
+  private readonly fuelRecordService = inject(FuelRecordService);
+
   fuelForm = new FormGroup({
     amount: new FormControl(''),
     fee: new FormControl(''),
@@ -30,5 +33,21 @@ export class FuelRecord {
   onSubmit() {
     // TODO: Use EventEmitter with form value
     console.warn(this.fuelForm.value);
+    const request = {
+      amount: Number(this.fuelForm.value.amount),
+      fee: Number(this.fuelForm.value.fee),
+      date: String(this.fuelForm.value.date)
+    };
+
+    this.fuelRecordService.postFuelRecords(request).subscribe({
+      next: () => {
+        alert('登録が完了しました');
+        this.fuelForm.reset();
+      },
+      error: (err) => {
+        console.error(err);
+        alert('登録に失敗しました');
+      }
+    });
   }
 }

@@ -1,11 +1,14 @@
 import {
   AfterViewInit,
   Component,
+  effect,
   ElementRef,
+  inject,
   OnDestroy,
   ViewChild,
 } from '@angular/core';
 import { ChartConfiguration, Chart, registerables } from 'chart.js';
+import { CostRecord, CostRecordService } from '../../services/cost-record.service';
 Chart.register(...registerables);
 
 @Component({
@@ -19,23 +22,47 @@ export class CostChart implements AfterViewInit, OnDestroy {
   @ViewChild('CostChart')
   private chartCanvas!: ElementRef<HTMLCanvasElement>;
 
-  // Chart型の変数を初期化
+  private costRecordService = inject(CostRecordService);
+
+  records: CostRecord[] = [];
   private chart?: Chart;
+
+    constructor() {
+    //最初にeffectを登録（常にsignalを監視）
+    effect(() => {
+      const records = this.costRecordService.records();
+      if (!this.chartCanvas || records.length === 0) return;
+
+      this.createChart(records);
+    });
+  }
+
+    ngAfterViewInit(): void {
+    //画面が完全に描画されたらsignalを更新
+    this.costRecordService.loadMonthlyRecords().subscribe();
+  }
   //DOMが完全に読み込まれたら以下を実行
-  ngAfterViewInit(): void {
-    //グラフの設定
+  private createChart(records: CostRecord[]) {
+    // 既存チャート破棄
+    this.chart?.destroy();
+    const fuelAmountData = records.map(r => r.fuelAmount);
+    const fuelFeeData = records.map(r => r.fuelFee);
+    const oilFeeData = records.map(r => r.oilFee);
+    const labels = records.map(r => r.yearMonth);
+
+
     const config: ChartConfiguration = {
       type: 'bar',
       data: {
-        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+        labels: labels,
         datasets: [
           {
             label: 'ガソリン代',
-            data: [4283, 21922, 18194, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+            data: fuelFeeData,
           },
           {
             label: 'オイル代',
-            data: [4480, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+            data: oilFeeData,
           }
         ],
       },

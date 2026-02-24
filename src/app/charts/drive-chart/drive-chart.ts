@@ -22,7 +22,7 @@ export class DriveChart implements AfterViewInit, OnDestroy {
   @ViewChild('driveChart')
   private chartCanvas!: ElementRef<HTMLCanvasElement>;
 
-  private monthlyService = inject(MonthlyRecordService);
+  private monthlyRecordService = inject(MonthlyRecordService);
 
   records: MonthlyRecord[] = [];
   private chart?: Chart;
@@ -30,7 +30,7 @@ export class DriveChart implements AfterViewInit, OnDestroy {
   constructor() {
     //最初にeffectを登録（常にsignalを監視）
     effect(() => {
-      const records = this.monthlyService.records();
+      const records = this.monthlyRecordService.records();
       if (!this.chartCanvas || records.length === 0) return;
 
       this.createChart(records);
@@ -39,7 +39,7 @@ export class DriveChart implements AfterViewInit, OnDestroy {
 
   ngAfterViewInit(): void {
     //画面が完全に描画されたらsignalを更新
-    this.monthlyService.loadMonthlyRecords().subscribe();
+    this.monthlyRecordService.loadMonthlyRecords().subscribe();
   }
 
   private createChart(records: MonthlyRecord[]) {
