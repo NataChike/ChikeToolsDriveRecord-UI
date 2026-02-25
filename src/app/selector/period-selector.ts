@@ -7,7 +7,7 @@ import { MonthlyRecordService } from '../services/monthly-record.service';
     imports: [ReactiveFormsModule],
     templateUrl: './period-selector.html',
 })
-export class DriveChartComponent {
+export class PeriodSelector {
     private monthlyService = inject(MonthlyRecordService);
     today = new Date();
 

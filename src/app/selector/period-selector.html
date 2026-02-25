@@ -1,15 +1,12 @@
-<form [formGroup]="rangeForm" (ngSubmit)="onSubmit()" class="card p-4">
+<form [formGroup]="rangeForm" class="card p-4">
     <h5 class="mb-3">範囲指定</h5>
 
     <div class="mb-3">
         <label for="from" class="form-label">From</label>
-        <input id="from" type="date" class="form-control" formControlName="from" />
+        <input id="from" type="month" class="form-control" formControlName="from" />
     </div>
     <div class="mb-3">
         <label for="to" class="form-label">To</label>
-        <input id="to" type="date" class="form-control" formControlName="to" />
+        <input id="to" type="month" class="form-control" formControlName="to" />
     </div>
-    <button type="submit" class="btn btn-primary">
-        決定
-    </button>
 </form>
