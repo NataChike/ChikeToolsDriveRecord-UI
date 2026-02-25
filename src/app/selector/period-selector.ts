@@ -3,10 +3,9 @@ import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule } from '@angul
 import { MonthlyRecordService } from '../services/monthly-record.service';
 
 @Component({
-    selector: 'app-drive-chart',
-    standalone: true,
+    selector: 'app-period-selector',
     imports: [ReactiveFormsModule],
-    templateUrl: './drive-chart.html',
+    templateUrl: './period-selector.html',
 })
 export class DriveChartComponent {
     private monthlyService = inject(MonthlyRecordService);
