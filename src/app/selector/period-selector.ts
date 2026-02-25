@@ -1,6 +1,9 @@
 import { Component, inject } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { MonthlyRecordService } from '../services/monthly-record.service';
+import { CostRecordService } from '../services/cost-record.service';
+import { FuelRecordService } from '../services/fuel-record.service';
+import { OilRecordService } from '../services/oil-record.service';
 
 @Component({
     selector: 'app-period-selector',
@@ -8,7 +11,10 @@ import { MonthlyRecordService } from '../services/monthly-record.service';
     templateUrl: './period-selector.html',
 })
 export class PeriodSelector {
-    private monthlyService = inject(MonthlyRecordService);
+    private monthlyRecordService = inject(MonthlyRecordService);
+    private fuelRecordService = inject(FuelRecordService);
+    private oilRecordService = inject(OilRecordService);
+
     today = new Date();
 
     // 1年前（12か月前）
@@ -38,12 +44,16 @@ export class PeriodSelector {
     ngOnInit() {
         // ⭐ 初期値を service に反映
         const { from, to } = this.rangeForm.value;
-        this.monthlyService.setRange(from!, to!);
+        this.monthlyRecordService.setRange(from!, to!);
+        this.fuelRecordService.setRange(from!, to!);
+        this.oilRecordService.setRange(from!, to!);
 
         // ⭐ Form が変わるたびに signal を更新
         this.rangeForm.valueChanges.subscribe(value => {
             if (!value.from || !value.to) return;
-            this.monthlyService.setRange(value.from, value.to);
+            this.monthlyRecordService.setRange(value.from, value.to);
+            this.fuelRecordService.setRange(value.from, value.to);
+            this.oilRecordService.setRange(value.from, value.to);
         });
     }
 }
