@@ -28,8 +28,8 @@ export class MonthlyRecordService {
     }
     loadMonthlyRecords(from: string, to: string): Observable<MonthlyRecord[]> {
         let params = new HttpParams()
-            .set("from", from)
-            .set("to", to)
+            .set("from", `${from}-01`)
+            .set("to", `${to}-01`)
         return this.http.get<MonthlyRecord[]>(this.apiUrl, { params })
             .pipe(tap(data => this.records.set(data)));
     }

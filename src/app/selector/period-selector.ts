@@ -31,8 +31,8 @@ export class PeriodSelector {
 
     // ⭐ Form 初期化（yyyy-MM-01 にする）
     rangeForm = new FormGroup({
-        from: new FormControl(`${this.from}-01`),
-        to: new FormControl(`${this.to}-01`)
+        from: new FormControl(this.from),
+        to: new FormControl(this.to)
     });
 
     ngOnInit() {
