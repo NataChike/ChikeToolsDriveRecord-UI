@@ -19,7 +19,7 @@ export class CostRecordService {
         loadMonthlyRecords(from: string, to: string): Observable<CostRecord[]> {
         let params = new HttpParams()
             .set("from", `${from}-01`)
-            .set("to", `${to}-01`)
+            .set("to", `${to}-31`)
         return this.http.get<CostRecord[]>(this.apiUrl, { params })
             .pipe(tap(data => this.records.set(data)));
     }
