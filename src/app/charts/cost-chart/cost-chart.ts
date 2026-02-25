@@ -1,5 +1,4 @@
 import {
-  AfterViewInit,
   Component,
   effect,
   ElementRef,
@@ -37,11 +36,6 @@ export class CostChart implements OnDestroy {
     });
   }
 
-  //   ngAfterViewInit(): void {
-  //   //画面が完全に描画されたらsignalを更新
-  //   this.costRecordService.loadMonthlyRecords().subscribe();
-  // }
-  //DOMが完全に読み込まれたら以下を実行
   private createChart(records: CostRecord[]) {
     // 既存チャート破棄
     this.chart?.destroy();

@@ -1,5 +1,4 @@
 import {
-  AfterViewInit,
   Component,
   effect,
   ElementRef,
@@ -36,11 +35,6 @@ export class DriveChart implements OnDestroy {
       this.createChart(records);
     });
   }
-
-  // ngAfterViewInit(): void {
-  //   //画面が完全に描画されたらsignalを更新
-  //   this.monthlyRecordService.loadMonthlyRecords().subscribe();
-  // }
 
   private createChart(records: MonthlyRecord[]) {
     // 既存チャート破棄

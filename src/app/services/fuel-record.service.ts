@@ -33,4 +33,8 @@ export class FuelRecordService {
             tap(() => this.refresh.update(v => v + 1))
         );
     }
+        setRange(from: string, to: string) {
+        this.from.set(from);
+        this.to.set(to);
+    }
 }
