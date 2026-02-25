@@ -23,36 +23,31 @@ export class DriveChart implements AfterViewInit, OnDestroy {
   private chartCanvas!: ElementRef<HTMLCanvasElement>;
 
   private monthlyRecordService = inject(MonthlyRecordService);
-
-  records: MonthlyRecord[] = [];
   private chart?: Chart;
 
-  constructor() {
-    //最初にeffectを登録（常にsignalを監視）
+  ngAfterViewInit(): void {
+    // ⭐ ViewChild 初期化後に effect 登録
     effect(() => {
       const records = this.monthlyRecordService.records();
-      if (!this.chartCanvas || records.length === 0) return;
+
+      if (records.length === 0) return;
 
       this.createChart(records);
     });
   }
 
-  ngAfterViewInit(): void {
-    //画面が完全に描画されたらsignalを更新
-    this.monthlyRecordService.loadMonthlyRecords().subscribe();
-  }
-
   private createChart(records: MonthlyRecord[]) {
-    // 既存チャート破棄
+    // ⭐ 再描画前に必ず destroy
     this.chart?.destroy();
+
     const mileageData = records.map(r => r.mileage);
     const afeData = records.map(r => r.afe);
     const labels = records.map(r => r.yearMonth);
 
-    const config: ChartConfiguration = {
+    this.chart = new Chart(this.chartCanvas.nativeElement, {
       type: 'line',
       data: {
-        labels: labels,
+        labels,
         datasets: [
           {
             label: '走行距離',
@@ -64,7 +59,7 @@ export class DriveChart implements AfterViewInit, OnDestroy {
             data: afeData,
             yAxisID: 'afeY'
           }
-        ],
+        ]
       },
       options: {
         responsive: true,
@@ -72,30 +67,17 @@ export class DriveChart implements AfterViewInit, OnDestroy {
           mileageY: {
             type: 'linear',
             position: 'left',
-            title: {
-              display: true,
-              text: 'km'
-            }
+            title: { display: true, text: 'km' }
           },
           afeY: {
             type: 'linear',
             position: 'right',
-            title: {
-              display: true,
-              text: 'km/L'
-            },
-            grid: {
-              drawOnChartArea: false
-            }
+            title: { display: true, text: 'km/L' },
+            grid: { drawOnChartArea: false }
           }
         }
       }
-    };
-
-    this.chart = new Chart(
-      this.chartCanvas.nativeElement,
-      config
-    );
+    });
   }
 
   ngOnDestroy(): void {

@@ -9,7 +9,6 @@ import { MonthlyRecordService } from '../services/monthly-record.service';
     templateUrl: './drive-chart.html',
 })
 export class DriveChartComponent {
-    private fb = inject(FormBuilder);
     private monthlyService = inject(MonthlyRecordService);
     today = new Date();
 
