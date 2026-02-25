@@ -1,5 +1,5 @@
 import { HttpClient } from "@angular/common/http";
-import { inject, Injectable, signal } from "@angular/core";
+import { effect, inject, Injectable, signal } from "@angular/core";
 import { Observable, tap } from "rxjs";
 import { CostRecordService } from "./cost-record.service";
 
@@ -15,10 +15,22 @@ export class FuelRecordService {
     // このサービスは、`this.http` を介して HTTP リクエストを実行できるようになりました。
     private apiUrl = "/api/drive-record/fuel-records"
     records = signal<FuelRecord[]>([]);
+    from = signal<string | null>(null);
+    to = signal<string | null>(null);
+    refresh = signal(0);
+    constructor() {
+        effect(() => {
+            const from = this.from();
+            const to = this.to();
+            this.refresh(); // ⭐ 依存に含める
 
+            if (!from || !to) return;
+            this.costService.loadMonthlyRecords(from, to).subscribe();
+        });
+    }
     postFuelRecords(record: FuelRecord): Observable<any> {
-        return this.http.post(this.apiUrl, record).pipe(tap(() => {
-            this.costService.loadMonthlyRecords().subscribe();
-        }))
+        return this.http.post(this.apiUrl, record).pipe(
+            tap(() => this.refresh.update(v => v + 1))
+        );
     }
 }

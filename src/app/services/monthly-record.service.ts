@@ -15,33 +15,30 @@ export class MonthlyRecordService {
     records = signal<MonthlyRecord[]>([]);
     from = signal<string | null>(null);
     to = signal<string | null>(null);
-    private reload = signal(0);
+    refresh = signal(0);
     constructor() {
-        // ⭐ from/to が変わったら自動で再取得
         effect(() => {
             const from = this.from();
             const to = this.to();
-            if (!from || !to) return;
+            this.refresh(); // ⭐ 依存に含める
 
+            if (!from || !to) return;
             this.loadMonthlyRecords(from, to).subscribe();
         });
     }
-
     loadMonthlyRecords(from: string, to: string): Observable<MonthlyRecord[]> {
         let params = new HttpParams()
-            .set('from', from)
-            .set('to', to);
+            .set("from", from)
+            .set("to", to)
         return this.http.get<MonthlyRecord[]>(this.apiUrl, { params })
             .pipe(tap(data => this.records.set(data)));
     }
 
     postMonthlyRecords(record: MonthlyRecord): Observable<any> {
-        return this.http.post(this.apiUrl, record)
-            .pipe(tap(() => {
-                this.reload.update(v => v + 1);
-            }));
+        return this.http.post(this.apiUrl, record).pipe(
+            tap(() => this.refresh.update(v => v + 1))
+        );
     }
-    /** Form や Component から呼ぶ */
     setRange(from: string, to: string) {
         this.from.set(from);
         this.to.set(to);

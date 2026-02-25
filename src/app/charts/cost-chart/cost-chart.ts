@@ -17,7 +17,7 @@ Chart.register(...registerables);
   templateUrl: './cost-chart.html',
   styleUrl: './cost-chart.css',
 })
-export class CostChart implements AfterViewInit, OnDestroy {
+export class CostChart implements OnDestroy {
   // HTMLからエレメントを取得
   @ViewChild('CostChart')
   private chartCanvas!: ElementRef<HTMLCanvasElement>;
@@ -37,10 +37,10 @@ export class CostChart implements AfterViewInit, OnDestroy {
     });
   }
 
-    ngAfterViewInit(): void {
-    //画面が完全に描画されたらsignalを更新
-    this.costRecordService.loadMonthlyRecords().subscribe();
-  }
+  //   ngAfterViewInit(): void {
+  //   //画面が完全に描画されたらsignalを更新
+  //   this.costRecordService.loadMonthlyRecords().subscribe();
+  // }
   //DOMが完全に読み込まれたら以下を実行
   private createChart(records: CostRecord[]) {
     // 既存チャート破棄

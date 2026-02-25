@@ -16,10 +16,10 @@ export class CostRecordService {
         private apiUrl = "/api/drive-record/cost-records"
         records = signal<CostRecord[]>([]);
 
-        loadMonthlyRecords(): Observable<CostRecord[]> {
+        loadMonthlyRecords(from: string, to: string): Observable<CostRecord[]> {
         let params = new HttpParams()
-            .set("from", "2025-01-01")
-            .set("to", "2027-01-01")
+            .set("from", from)
+            .set("to", to)
         return this.http.get<CostRecord[]>(this.apiUrl, { params })
             .pipe(tap(data => this.records.set(data)));
     }
