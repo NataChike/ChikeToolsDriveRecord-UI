@@ -64,7 +64,8 @@ export class CostChart implements OnDestroy {
         responsive: true,
         scales: {
           x: {
-            stacked: true
+            stacked: true,
+            offset: true
           },
           y: {
             stacked: true,
