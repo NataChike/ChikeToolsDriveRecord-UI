@@ -13,6 +13,7 @@ export class AuthGuard implements CanActivate {
 
     canActivate(): Observable<boolean> {
         return this.http.get('/api/drive-record/me', {
+            responseType: 'text', 
             withCredentials: true
         }).pipe(
             tap(res => console.log('成功', res)),
