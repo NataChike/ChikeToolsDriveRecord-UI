@@ -20,8 +20,9 @@
             登録
         </button>
     </div>
-
+    @if(submitted && oilForm.invalid){
     <div class="mt-3 text-muted small">
-        Form Status: {{ oilForm.status }}
+        必須項目が入力されていません
     </div>
+    }
 </form>

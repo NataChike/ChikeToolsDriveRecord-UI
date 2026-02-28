@@ -13,6 +13,7 @@ import { FuelRecordService } from '../../services/fuel-record.service';
 })
 export class FuelRecord {
   private readonly fuelRecordService = inject(FuelRecordService);
+  submitted: boolean = false;
 
   fuelForm = new FormGroup({
     amount: new FormControl(''),
@@ -34,7 +35,10 @@ export class FuelRecord {
 
   //登録ボタンが押されたときに実行される
   onSubmit() {
-    // TODO: Use EventEmitter with form value
+    this.submitted = true;
+    if (this.fuelForm.invalid) {
+      return;
+    }
     console.warn(this.fuelForm.value);
     const request = {
       amount: Number(this.fuelForm.value.amount),

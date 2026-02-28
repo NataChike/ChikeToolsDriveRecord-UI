@@ -13,6 +13,7 @@ import { OilRecordService } from '../../services/oil-record.service';
 })
 export class OilRecord {
   private readonly oilRecordService = inject(OilRecordService);
+  submitted: boolean = false;
 
   oilForm = new FormGroup({
     fee: new FormControl(''),
@@ -33,7 +34,10 @@ export class OilRecord {
 
   //登録ボタンが押されたときに実行される
   onSubmit() {
-    // TODO: Use EventEmitter with form value
+    this.submitted = true;
+    if (this.oilForm.invalid) {
+      return;
+    }
     console.warn(this.oilForm.value);
     const request = {
       fee: Number(this.oilForm.value.fee),
