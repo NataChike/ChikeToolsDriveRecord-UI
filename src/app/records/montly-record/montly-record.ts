@@ -6,12 +6,15 @@ import { MonthlyRecordService } from '../../services/monthly-record.service';
   selector: 'app-montly-record',
   imports: [ReactiveFormsModule],
   templateUrl: './montly-record.html',
-  styleUrl: './montly-record.css',
+  styleUrls: [
+    './montly-record.css',
+    './../../assets/styles/record.css'
+  ]
 })
 export class MontlyRecord {
 
   private readonly monthlyRecordService = inject(MonthlyRecordService);
-  submitted:boolean = false;
+  submitted: boolean = false;
 
   monthlyForm = new FormGroup({
     mileage: new FormControl(''),
@@ -38,7 +41,7 @@ export class MontlyRecord {
   //登録ボタンが押されたときに実行される
   onSubmit() {
     this.submitted = true;
-    if(this.monthlyForm.invalid){
+    if (this.monthlyForm.invalid) {
       return;
     }
     const request = {

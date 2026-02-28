@@ -6,7 +6,10 @@ import { OilRecordService } from '../../services/oil-record.service';
   selector: 'app-oil-record',
   imports: [ReactiveFormsModule],
   templateUrl: './oil-record.html',
-  styleUrl: './oil-record.css',
+  styleUrls: [
+    './oil-record.css',
+    './../../assets/styles/record.css'
+  ]
 })
 export class OilRecord {
   private readonly oilRecordService = inject(OilRecordService);

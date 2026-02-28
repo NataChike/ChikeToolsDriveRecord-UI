@@ -6,7 +6,10 @@ import { FuelRecordService } from '../../services/fuel-record.service';
   selector: 'app-fuel-record',
   imports: [ReactiveFormsModule],
   templateUrl: './fuel-record.html',
-  styleUrl: './fuel-record.css',
+  styleUrls: [
+    './fuel-record.css',
+    './../../assets/styles/record.css'
+  ]
 })
 export class FuelRecord {
   private readonly fuelRecordService = inject(FuelRecordService);
