@@ -12,6 +12,9 @@ export class AuthGuard implements CanActivate {
     constructor(private http: HttpClient) { }
 
     canActivate(): Observable<boolean> {
+        console.log(this.http.get('/api/drive-record/me', {
+            withCredentials: true
+        }))
         return this.http.get('/api/drive-record/me', {
             withCredentials: true
         }).pipe(
