@@ -11,6 +11,7 @@ import { MonthlyRecordService } from '../../services/monthly-record.service';
 export class MontlyRecord {
 
   private readonly monthlyRecordService = inject(MonthlyRecordService);
+  submitted:boolean = false;
 
   monthlyForm = new FormGroup({
     mileage: new FormControl(''),
@@ -32,10 +33,14 @@ export class MontlyRecord {
     });
   }
 
+
+
   //登録ボタンが押されたときに実行される
   onSubmit() {
-    // TODO: Use EventEmitter with form value
-    console.warn(this.monthlyForm.value);
+    this.submitted = true;
+    if(this.monthlyForm.invalid){
+      return;
+    }
     const request = {
       mileage: Number(this.monthlyForm.value.mileage),
       afe: Number(this.monthlyForm.value.afe),
