@@ -14,8 +14,8 @@ export class DriveSummary {
   // records: MonthlyRecord[] = [];
   // totalMileage = 0;
   // averageAfe = 0;
-  // records = this.monthlyRecordService.records();
-  records = signal<MonthlyRecord[]>([]);
+  records = this.monthlyRecordService.records;
+  // records = signal<MonthlyRecord[]>([]);
   // constructor() {
   //   effect(() => {
   //     const records = this.monthlyRecordService.records();
