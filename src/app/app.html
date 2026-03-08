@@ -1,13 +1,13 @@
 <app-navbar></app-navbar>
 
 <main class="container my-4">
-    <!-- @if (authService.loading$ | async) {
+    @if (authService.loading$ | async) {
     <div class="loading-screen">
         <div class="spinner"></div>
     </div>
     } @else {
     <router-outlet></router-outlet>
-    } -->
+    }
     <router-outlet></router-outlet>
 </main>
 
