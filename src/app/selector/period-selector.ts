@@ -1,9 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
-import { MonthlyRecordService } from '../services/monthly-record.service';
-import { CostRecordService } from '../services/cost-record.service';
-import { FuelRecordService } from '../services/fuel-record.service';
-import { OilRecordService } from '../services/oil-record.service';
+import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { RangeService } from '../services/range.service';
 
