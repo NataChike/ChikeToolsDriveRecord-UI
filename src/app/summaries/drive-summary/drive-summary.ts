@@ -23,11 +23,11 @@ export class DriveSummary {
   }
 
   private createSummary(records: MonthlyRecord[]) {
-    if (records.length === 0) {
-      this.totalMileage = 0;
-      this.averageAfe = 0;
-      return;
-    }
+    // if (records.length === 0) {
+    //   this.totalMileage = 0;
+    //   this.averageAfe = 0;
+    //   return;
+    // }
     // 総走行距離
     this.totalMileage = records.reduce(
       (sum, r) => sum + r.mileage,

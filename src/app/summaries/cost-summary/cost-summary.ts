@@ -22,11 +22,11 @@ export class CostSummary {
 
   private createSummary(records: CostRecord[]) {
     console.log(records.length);
-    if (records.length === 0) {
-      this.totalFuelFee = 0;
-      this.totalOilFee = 0;
-      return;
-    }
+    // if (records.length === 0) {
+    //   this.totalFuelFee = 0;
+    //   this.totalOilFee = 0;
+    //   return;
+    // }
 
     // 総ガソリン代
     this.totalFuelFee = records.reduce(
