@@ -1,8 +1,10 @@
 import { Component, effect, inject } from '@angular/core';
 import { MonthlyRecord, MonthlyRecordService } from '../../services/monthly-record.service';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-drive-summary',
+  imports: [CommonModule],
   templateUrl: './drive-summary.html',
   styleUrl: './drive-summary.css'
 })
