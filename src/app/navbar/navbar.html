@@ -1,33 +1,33 @@
-<header class="d-flex flex-row align-items-center justify-content-between">
-	<!-- 左：アイコン -->
-	<div class="icon d-flex align-items-center">
-		<a href="https://chiketools.com/">
-			<img src="/image/ちけの便利ツール_紫.png" alt="アイコン" style="cursor: pointer;" />
-		</a>
-	</div>
+	<header class="d-flex flex-row align-items-center justify-content-between">
+		<!-- 左：アイコン -->
+		<div class="icon d-flex align-items-center">
+			<a href="https://chiketools.com/">
+				<img src="/image/ちけの便利ツール_紫.png" alt="アイコン" style="cursor: pointer;"/>
+			</a>
+		</div>
 
-	<!-- 中央：タイトル -->
-	<h1 class="page-title">ちけの便利ツール</h1>
+		<!-- 中央：タイトル -->
+		<h1 class="page-title">ちけの便利ツール</h1>
 
-	<!-- 右：お問い合わせ -->
-	<div class="menu d-none d-md-flex align-items-center gap-4 text-decoration-none">
-		<span>
-			ようこそ <strong>{{ user().username }}</strong> さん
-		</span>
-		<a href="https://chiketools.com/auth/logout">
-			ログアウト
-		</a>
-		<a href="https://chiketools.com/contact">
-			<i class="bi bi-envelope-fill"></i> お問い合わせ
-		</a>
-	</div>
-	<div class="d-flex d-md-none align-items-center">
-		<button class="btn" type="button" data-bs-toggle="collapse" data-bs-target="#mobileMenu"
-			aria-controls="mobileMenu" aria-expanded="false" aria-label="Toggle navigation">
-			<i class="bi bi-list fs-2"></i>
-		</button>
-	</div>
-
+		<!-- 右：お問い合わせ -->
+		<div class="menu d-none d-md-flex align-items-center gap-4 text-decoration-none">
+			<span>
+				ようこそ <strong>{{ user().username }}</strong> さん
+			</span>
+			<a href="https://chiketools.com/auth/logout">
+				ログアウト
+			</a>
+			<a href="https://chiketools.com/contact">
+				<i class="bi bi-envelope-fill"></i> お問い合わせ
+			</a>
+		</div>
+		<div class="d-flex d-md-none align-items-center">
+			<button class="btn" type="button" data-bs-toggle="collapse" data-bs-target="#mobileMenu"
+				aria-controls="mobileMenu" aria-expanded="false" aria-label="Toggle navigation">
+				<i class="bi bi-list fs-2"></i>
+			</button>
+		</div>
+	</header>
 	<div class="collapse d-md-none" id="mobileMenu">
 		<div class="bg-light border-top p-3">
 			<ul class="list-unstyled mb-0">
@@ -52,4 +52,3 @@
 			</ul>
 		</div>
 	</div>
-</header>
