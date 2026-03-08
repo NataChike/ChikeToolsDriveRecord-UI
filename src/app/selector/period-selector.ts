@@ -5,6 +5,7 @@ import { CostRecordService } from '../services/cost-record.service';
 import { FuelRecordService } from '../services/fuel-record.service';
 import { OilRecordService } from '../services/oil-record.service';
 import { MatDialogModule, MatDialogRef } from '@angular/material/dialog';
+import { RangeService } from '../services/range.service';
 
 @Component({
     selector: 'app-period-selector',
@@ -15,10 +16,8 @@ import { MatDialogModule, MatDialogRef } from '@angular/material/dialog';
     templateUrl: './period-selector.html',
 })
 export class PeriodSelector {
-    private monthlyRecordService = inject(MonthlyRecordService);
-    private fuelRecordService = inject(FuelRecordService);
-    private oilRecordService = inject(OilRecordService);
     private dialogRef = inject(MatDialogRef<PeriodSelector>);
+    private rangeService = inject(RangeService);
 
     today = new Date();
 
@@ -47,18 +46,11 @@ export class PeriodSelector {
     });
 
     ngOnInit() {
-        // ⭐ 初期値を service に反映
         const { from, to } = this.rangeForm.value;
-        this.monthlyRecordService.setRange(from!, to!);
-        this.fuelRecordService.setRange(from!, to!);
-        this.oilRecordService.setRange(from!, to!);
-
-        // ⭐ Form が変わるたびに signal を更新
+        this.rangeService.setRange(from!, to!);
         this.rangeForm.valueChanges.subscribe(value => {
             if (!value.from || !value.to) return;
-            this.monthlyRecordService.setRange(value.from, value.to);
-            this.fuelRecordService.setRange(value.from, value.to);
-            this.oilRecordService.setRange(value.from, value.to);
+            this.rangeService.setRange(value.from, value.to);
         });
     }
 
