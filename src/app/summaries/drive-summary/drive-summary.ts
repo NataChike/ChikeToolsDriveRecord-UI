@@ -1,5 +1,5 @@
 import { Component, effect, inject } from '@angular/core';
-import { MonthlyRecord, MonthlyRecordService } from '../../services/monthly-record.service';
+import { MonthlyRecordService } from '../../services/monthly-record.service';
 import { CommonModule } from '@angular/common';
 
 @Component({
@@ -19,7 +19,7 @@ export class DriveSummary {
 
     effect(() => {
 
-      const records: MonthlyRecord[] = this.monthlyRecordService.records();
+      const records = this.monthlyRecordService.records();
 
       if (records.length === 0) {
         this.totalMileage = 0;
@@ -28,18 +28,24 @@ export class DriveSummary {
       }
 
       // 総走行距離
-      this.totalMileage = records.reduce(
+      const totalMileage = records.reduce(
         (sum, r) => sum + r.mileage,
         0
       );
 
-      // 平均燃費（平均値）
+      // 小数第2位で四捨五入
+      this.totalMileage = Math.round(totalMileage * 100) / 100;
+
+      // 平均燃費
       const totalAfe = records.reduce(
         (sum, r) => sum + r.afe,
         0
       );
 
-      this.averageAfe = totalAfe / records.length;
+      const avg = totalAfe / records.length;
+
+      // 小数第2位で四捨五入
+      this.averageAfe = Math.round(avg * 100) / 100;
 
     });
 

@@ -1,5 +1,5 @@
 import { Component, effect, inject } from '@angular/core';
-import { CostRecord, CostRecordService } from '../../services/cost-record.service';
+import { CostRecordService } from '../../services/cost-record.service';
 
 @Component({
   selector: 'app-cost-summary',
@@ -17,7 +17,7 @@ export class CostSummary {
 
     effect(() => {
 
-      const records: CostRecord[] = this.costRecordService.records();
+      const records = this.costRecordService.records();
 
       if (records.length === 0) {
         this.totalFuelFee = 0;
