@@ -1,5 +1,5 @@
 import { Component, effect, inject } from '@angular/core';
-import { MonthlyRecordService } from '../../services/monthly-record.service';
+import { MonthlyRecord, MonthlyRecordService } from '../../services/monthly-record.service';
 import { CommonModule } from '@angular/common';
 
 @Component({
@@ -11,44 +11,36 @@ import { CommonModule } from '@angular/common';
 export class DriveSummary {
 
   private monthlyRecordService = inject(MonthlyRecordService);
-
+  records: MonthlyRecord[] = [];
   totalMileage = 0;
   averageAfe = 0;
 
   constructor() {
-
     effect(() => {
-
       const records = this.monthlyRecordService.records();
-
-      if (records.length === 0) {
-        this.totalMileage = 0;
-        this.averageAfe = 0;
-        return;
-      }
-
-      // 総走行距離
-      const totalMileage = records.reduce(
-        (sum, r) => sum + r.mileage,
-        0
-      );
-
-      // 小数第2位で四捨五入
-      this.totalMileage = Math.round(totalMileage * 100) / 100;
-
-      // 平均燃費
-      const totalAfe = records.reduce(
-        (sum, r) => sum + r.afe,
-        0
-      );
-
-      const avg = totalAfe / records.length;
-
-      // 小数第2位で四捨五入
-      this.averageAfe = Math.round(avg * 100) / 100;
-
+      this.createSummary(records);
     });
-
   }
 
+  private createSummary(records: MonthlyRecord[]) {
+    if (records.length === 0) {
+      this.totalMileage = 0;
+      this.averageAfe = 0;
+      return;
+    }
+    // 総走行距離
+    this.totalMileage = records.reduce(
+      (sum, r) => sum + r.mileage,
+      0
+    );
+
+    // 平均燃費（平均値）
+    const totalAfe = records.reduce(
+      (sum, r) => sum + r.afe,
+      0
+    );
+
+    this.averageAfe = totalAfe / records.length;
+
+  }
 }

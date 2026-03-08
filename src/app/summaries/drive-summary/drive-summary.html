@@ -2,7 +2,7 @@
 
     <div class="col">
         <div class="fs-4 fw-bold">
-            {{ totalMileage | number:'1.2-2' }}
+            {{ totalMileage }}
         </div>
         <div class="text-muted small">
             総走行距離 (km)
@@ -11,7 +11,7 @@
 
     <div class="col">
         <div class="fs-4 fw-bold">
-            {{ averageAfe }}
+            {{ averageAfe | number:'1.2-2'  }}
         </div>
         <div class="text-muted small">
             総平均燃費 (km/L)

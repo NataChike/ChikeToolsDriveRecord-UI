@@ -1,5 +1,5 @@
 import { Component, effect, inject } from '@angular/core';
-import { CostRecordService } from '../../services/cost-record.service';
+import { CostRecord, CostRecordService } from '../../services/cost-record.service';
 
 @Component({
   selector: 'app-cost-summary',
@@ -9,36 +9,34 @@ import { CostRecordService } from '../../services/cost-record.service';
 export class CostSummary {
 
   private costRecordService = inject(CostRecordService);
-
+  records: CostRecord[] = [];
   totalFuelFee = 0;
   totalOilFee = 0;
 
   constructor() {
-
     effect(() => {
-
       const records = this.costRecordService.records();
-
-      if (records.length === 0) {
-        this.totalFuelFee = 0;
-        this.totalOilFee = 0;
-        return;
-      }
-
-      // 総ガソリン代
-      this.totalFuelFee = records.reduce(
-        (sum, r) => sum + r.fuelFee,
-        0
-      );
-
-      // 総オイル代
-      this.totalOilFee = records.reduce(
-        (sum, r) => sum + r.oilFee,
-        0
-      );
-
+      this.createSummary(records);
     });
-
   }
 
+  private createSummary(records: CostRecord[]) {
+    if (records.length === 0) {
+      this.totalFuelFee = 0;
+      this.totalOilFee = 0;
+      return;
+    }
+
+    // 総ガソリン代
+    this.totalFuelFee = records.reduce(
+      (sum, r) => sum + r.fuelFee,
+      0
+    );
+
+    // 総オイル代
+    this.totalOilFee = records.reduce(
+      (sum, r) => sum + r.oilFee,
+      0
+    );
+  }
 }
