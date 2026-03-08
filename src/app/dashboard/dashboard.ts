@@ -1,16 +1,23 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { Records } from '../records/records';
-import { DriveChart } from '../charts/drive-chart/drive-chart';
-import { CostChart } from '../charts/cost-chart/cost-chart';
 import { PeriodSelector } from '../selector/period-selector';
+import { MatDialog } from '@angular/material/dialog';
+import { Summaries } from "../summaries/summaries";
+import { Charts } from "../charts/charts";
 
 
 @Component({
   selector: 'app-dashboard',
-  imports: [Records, DriveChart, CostChart, PeriodSelector],
+  imports: [Records, Summaries, Charts],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.css',
 })
 export class Dashboard {
+  private dialog = inject(MatDialog);
 
+  openPeriodSelector() {
+    this.dialog.open(PeriodSelector, {
+      width: '450px'
+    });
+  }
 }

@@ -4,16 +4,21 @@ import { MonthlyRecordService } from '../services/monthly-record.service';
 import { CostRecordService } from '../services/cost-record.service';
 import { FuelRecordService } from '../services/fuel-record.service';
 import { OilRecordService } from '../services/oil-record.service';
+import { MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 
 @Component({
     selector: 'app-period-selector',
-    imports: [ReactiveFormsModule],
+    imports: [
+        ReactiveFormsModule,
+        MatDialogModule,
+    ],
     templateUrl: './period-selector.html',
 })
 export class PeriodSelector {
     private monthlyRecordService = inject(MonthlyRecordService);
     private fuelRecordService = inject(FuelRecordService);
     private oilRecordService = inject(OilRecordService);
+    private dialogRef = inject(MatDialogRef<PeriodSelector>);
 
     today = new Date();
 
@@ -55,5 +60,29 @@ export class PeriodSelector {
             this.fuelRecordService.setRange(value.from, value.to);
             this.oilRecordService.setRange(value.from, value.to);
         });
+    }
+
+    setRangeMonths(months: number) {
+
+        const today = new Date();
+
+        const fromDate = new Date(
+            today.getFullYear(),
+            today.getMonth() - months,
+            1
+        );
+
+        const from = this.toYearMonth(fromDate);
+        const to = this.toYearMonth(today);
+
+        this.rangeForm.patchValue({
+            from: from,
+            to: to
+        });
+
+    }
+
+    close() {
+        this.dialogRef.close();
     }
 }

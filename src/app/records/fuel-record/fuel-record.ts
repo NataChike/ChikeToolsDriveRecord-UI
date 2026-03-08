@@ -1,18 +1,24 @@
 import { Component, inject } from '@angular/core';
 import { FormGroup, FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { FuelRecordService } from '../../services/fuel-record.service';
+import { MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 
 @Component({
   selector: 'app-fuel-record',
-  imports: [ReactiveFormsModule],
+  imports: [
+    ReactiveFormsModule,
+    MatDialogModule,
+  ],
   templateUrl: './fuel-record.html',
   styleUrls: [
     './fuel-record.css',
-    './../../assets/styles/record.css'
+    './../../assets/styles/record.css',
+    './../../assets/styles/modal.css'
   ]
 })
 export class FuelRecord {
   private readonly fuelRecordService = inject(FuelRecordService);
+  private readonly dialogRef = inject(MatDialogRef<FuelRecord>);
   submitted: boolean = false;
 
   fuelForm = new FormGroup({
@@ -50,11 +56,17 @@ export class FuelRecord {
       next: () => {
         alert('登録が完了しました');
         this.fuelForm.reset();
+        this.dialogRef.close(true);
       },
       error: (err) => {
         console.error(err);
         alert('登録に失敗しました');
       }
     });
+  }
+
+  //閉じるボタンが実行されたとき
+  close() {
+    this.dialogRef.close();
   }
 }

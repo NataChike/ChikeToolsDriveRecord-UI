@@ -1,12 +1,34 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
 import { RouterLink, RouterOutlet } from '@angular/router';
+import { MontlyRecord } from './montly-record/montly-record';
+import { FuelRecord } from './fuel-record/fuel-record';
+import { OilRecord } from './oil-record/oil-record';
 
 @Component({
   selector: 'app-records',
-  imports: [RouterOutlet, RouterLink],
+  imports: [],
   templateUrl: './records.html',
   styleUrl: './records.css',
 })
 export class Records {
+  private dialog = inject(MatDialog);
 
+  openMonthlyRecord() {
+    this.dialog.open(MontlyRecord, {
+      width: '450px'
+    });
+  }
+
+  openFuelRecord() {
+    this.dialog.open(FuelRecord, {
+      width: '450px'
+    });
+  }
+
+  openOilRecord() {
+    this.dialog.open(OilRecord, {
+      width: '450px'
+    });
+  }
 }

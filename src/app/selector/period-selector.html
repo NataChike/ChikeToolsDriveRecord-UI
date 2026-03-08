@@ -1,12 +1,73 @@
-<form [formGroup]="rangeForm" class="card p-4">
-    <h5 class="mb-3">範囲指定</h5>
+<h2 mat-dialog-title>範囲指定</h2>
 
+<mat-dialog-content>
+
+<form [formGroup]="rangeForm" class="p-2">
+
+    <!-- クイック選択 -->
+    <div class="mb-3">
+        <label class="form-label">クイック選択</label>
+
+        <div class="d-flex gap-2 flex-wrap">
+
+            <button
+                type="button"
+                class="btn btn-outline-primary"
+                (click)="setRangeMonths(3)">
+                過去3ヶ月
+            </button>
+
+            <button
+                type="button"
+                class="btn btn-outline-primary"
+                (click)="setRangeMonths(6)">
+                過去6ヶ月
+            </button>
+
+            <button
+                type="button"
+                class="btn btn-outline-primary"
+                (click)="setRangeMonths(12)">
+                過去1年
+            </button>
+
+        </div>
+    </div>
+
+    <!-- From -->
     <div class="mb-3">
         <label for="from" class="form-label">From</label>
-        <input id="from" type="month" class="form-control" formControlName="from" />
+        <input
+            id="from"
+            type="month"
+            class="form-control"
+            formControlName="from"
+        />
     </div>
+
+    <!-- To -->
     <div class="mb-3">
         <label for="to" class="form-label">To</label>
-        <input id="to" type="month" class="form-control" formControlName="to" />
+        <input
+            id="to"
+            type="month"
+            class="form-control"
+            formControlName="to"
+        />
     </div>
+
 </form>
+
+</mat-dialog-content>
+
+
+<mat-dialog-actions align="end">
+
+    <button
+        type="button"
+        class="btn btn-secondary"
+        (click)="close()">
+        閉じる
+    </button>
+
+</mat-dialog-actions>

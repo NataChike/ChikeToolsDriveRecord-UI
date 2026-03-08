@@ -1,19 +1,24 @@
 import { Component, inject } from '@angular/core';
 import { FormGroup, FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MonthlyRecordService } from '../../services/monthly-record.service';
+import { MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 
 @Component({
   selector: 'app-montly-record',
-  imports: [ReactiveFormsModule],
+  imports: [
+    ReactiveFormsModule,
+    MatDialogModule,
+  ],
   templateUrl: './montly-record.html',
   styleUrls: [
     './montly-record.css',
-    './../../assets/styles/record.css'
+    './../../assets/styles/record.css',
+    './../../assets/styles/modal.css'
   ]
 })
 export class MontlyRecord {
-
   private readonly monthlyRecordService = inject(MonthlyRecordService);
+  private readonly dialogRef = inject(MatDialogRef<MontlyRecord>);
   submitted: boolean = false;
 
   monthlyForm = new FormGroup({
@@ -54,6 +59,7 @@ export class MontlyRecord {
       next: () => {
         alert('登録が完了しました');
         this.monthlyForm.reset();
+        this.dialogRef.close(true);
       },
       error: (err) => {
         console.error(err);
@@ -61,4 +67,9 @@ export class MontlyRecord {
       }
     });
   }
+
+  //閉じるボタンが実行されたとき
+  close() {
+  this.dialogRef.close();
+}
 }

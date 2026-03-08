@@ -1,18 +1,24 @@
 import { Component, inject } from '@angular/core';
 import { FormGroup, FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { OilRecordService } from '../../services/oil-record.service';
+import { MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 
 @Component({
   selector: 'app-oil-record',
-  imports: [ReactiveFormsModule],
+  imports: [
+    ReactiveFormsModule,
+    MatDialogModule,
+  ],
   templateUrl: './oil-record.html',
   styleUrls: [
     './oil-record.css',
-    './../../assets/styles/record.css'
+    './../../assets/styles/record.css',
+    './../../assets/styles/modal.css'
   ]
 })
 export class OilRecord {
   private readonly oilRecordService = inject(OilRecordService);
+  private readonly dialogRef = inject(MatDialogRef<OilRecord>);
   submitted: boolean = false;
 
   oilForm = new FormGroup({
@@ -48,6 +54,7 @@ export class OilRecord {
       next: () => {
         alert('登録が完了しました');
         this.oilForm.reset();
+        this.dialogRef.close(true);
       },
       error: (err) => {
         console.error(err);
@@ -55,4 +62,9 @@ export class OilRecord {
       }
     });
   }
+
+  //閉じるボタンが実行されたとき
+  close() {
+  this.dialogRef.close();
+}
 }

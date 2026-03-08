@@ -1,18 +1,16 @@
 <div class="row">
     <div class="col-12">
         <app-records></app-records>
-        <app-period-selector></app-period-selector>
-        <!-- グラフカード -->
-        <div class="card">
-            <div class="card-body">
-                <h5 class="card-title">走行データグラフ</h5>
-                <app-drive-chart></app-drive-chart>
-            </div>
-            <div class="card-body">
-                <h5 class="card-title">コストデータグラフ</h5>
-                <app-cost-chart></app-cost-chart>
-            </div>
+        <div class="d-flex justify-content-end mb-3">
+            <button class="btn btn-outline-primary period-selector-btn" (click)="openPeriodSelector()">
+                範囲指定
+            </button>
         </div>
-
+        <div class="mb-3">
+            <app-charts></app-charts>
+        </div>
+        <div class="mb-3">
+            <app-summaries></app-summaries>
+        </div>
     </div>
 </div>
