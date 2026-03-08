@@ -11,7 +11,6 @@ export class CostSummary {
   private costRecordService = inject(CostRecordService);
   records = this.costRecordService.records;
 
-
   // 総ガソリン代
   totalFuelFee = computed(() =>
     this.records().reduce(
