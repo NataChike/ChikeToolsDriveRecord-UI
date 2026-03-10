@@ -1,5 +1,5 @@
-import { Component, computed, effect, inject, signal } from '@angular/core';
-import { MonthlyRecord, MonthlyRecordService } from '../../services/monthly-record.service';
+import { Component, computed, inject} from '@angular/core';
+import { MonthlyRecordService } from '../../services/monthly-record.service';
 import { CommonModule } from '@angular/common';
 
 @Component({

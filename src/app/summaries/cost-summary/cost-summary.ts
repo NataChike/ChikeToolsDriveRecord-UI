@@ -1,8 +1,10 @@
-import { Component, computed, effect, inject } from '@angular/core';
-import { CostRecord, CostRecordService } from '../../services/cost-record.service';
+import { Component, computed, inject } from '@angular/core';
+import { CostRecordService } from '../../services/cost-record.service';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-cost-summary',
+  imports: [CommonModule],
   templateUrl: './cost-summary.html',
   styleUrl: './cost-summary.css'
 })
