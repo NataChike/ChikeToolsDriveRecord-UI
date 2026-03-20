@@ -5,12 +5,12 @@
     <form [formGroup]="otherCostForm" (ngSubmit)="onSubmit()" class="p-2">
 
         <div class="mb-3">
-            <label for="cost-name" class="form-label">費用名</label>
-            <input id="cost-name" type="text" class="form-control" formControlName="cost-name" />
+            <label for="costName" class="form-label">費用名<span class="required">*</span></label>
+            <input id="costName" type="text" class="form-control" formControlName="costName" />
         </div>
 
         <div class="mb-3">
-            <label for="cost" class="form-label">費用</label>
+            <label for="cost" class="form-label">費用<span class="required">*</span></label>
             <input id="cost" type="text" class="form-control" formControlName="cost" />
         </div>
 
