@@ -4,6 +4,7 @@ import { RouterLink, RouterOutlet } from '@angular/router';
 import { MontlyRecord } from './montly-record/montly-record';
 import { FuelRecord } from './fuel-record/fuel-record';
 import { OilRecord } from './oil-record/oil-record';
+import { OtherCostRecord } from './other-cost-record/other-cost-record';
 
 @Component({
   selector: 'app-records',
@@ -28,6 +29,12 @@ export class Records {
 
   openOilRecord() {
     this.dialog.open(OilRecord, {
+      width: '450px'
+    });
+  }
+
+  openOtherCostRecord(){
+    this.dialog.open(OtherCostRecord, {
       width: '450px'
     });
   }

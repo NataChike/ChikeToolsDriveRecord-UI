@@ -19,6 +19,8 @@ export class FuelRecordService {
     private apiUrl = "/api/drive-record/fuel-records"
     records = signal<FuelRecord[]>([]);
     refresh = signal(0);
+
+    //データを送信するたびに最新のデータを取得するためのコンストラクタ
     constructor() {
         effect(() => {
             const from = this.rangeService.from();
@@ -29,6 +31,12 @@ export class FuelRecordService {
             this.costService.loadMonthlyRecords(from, to).subscribe();
         });
     }
+    
+    /**
+     * ガソリン代データをバックエンドに送信してrefreshを更新
+     * @param record 
+     * @returns 
+     */
     postFuelRecords(record: FuelRecord): Observable<any> {
         return this.http.post(this.apiUrl, record).pipe(
             tap(() => this.refresh.update(v => v + 1))

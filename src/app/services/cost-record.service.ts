@@ -28,6 +28,12 @@ export class CostRecordService {
             this.loadMonthlyRecords(from, to).subscribe();
         });
     }
+    /**
+     * 指定した月範囲のコスト記録を取得
+     * @param from 
+     * @param to 
+     * @returns 
+     */
     loadMonthlyRecords(from: string, to: string): Observable<CostRecord[]> {
         let params = new HttpParams()
             .set("from", `${from}-01`)
