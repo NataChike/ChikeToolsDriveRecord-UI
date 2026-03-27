@@ -26,7 +26,7 @@ export class CostChart implements OnDestroy {
   records: CostRecord[] = [];
   private chart?: Chart;
 
-    constructor() {
+  constructor() {
     //最初にeffectを登録（常にsignalを監視）
     effect(() => {
       const records = this.costRecordService.records();
@@ -40,10 +40,11 @@ export class CostChart implements OnDestroy {
     // 既存チャート破棄
     this.chart?.destroy();
     const fuelAmountData = records.map(r => r.fuelAmount);
-    const fuelFeeData = records.map(r => r.fuelFee);
-    const oilFeeData = records.map(r => r.oilFee);
-    const labels = records.map(r => r.yearMonth);
-
+    const fuelFeeData: number[] = records.map(r => r.fuelFee);
+    const oilFeeData: number[] = records.map(r => r.oilFee);
+    const labels: string[] = records.map(r => r.yearMonth);
+    const otherCost: Record<string, number>[] = records.map(r => Object.fromEntries(r.otherCost));
+    const otherCostKeys = [...new Set(otherCost.flatMap(o => Object.keys(o)))];
 
     const config: ChartConfiguration = {
       type: 'bar',
@@ -57,7 +58,11 @@ export class CostChart implements OnDestroy {
           {
             label: 'オイル代',
             data: oilFeeData,
-          }
+          },
+          ...otherCostKeys.map(key => ({
+            label: key,
+            data: otherCost.map(o => o[key] ?? 0)
+          }))
         ],
       },
       options: {
@@ -78,7 +83,7 @@ export class CostChart implements OnDestroy {
         }
       }
     }
-    
+
 
     this.chart = new Chart(
       this.chartCanvas.nativeElement,

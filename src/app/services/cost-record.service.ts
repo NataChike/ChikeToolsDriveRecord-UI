@@ -9,6 +9,7 @@ export interface CostRecord {
     fuelFee: number;
     oilFee: number;
     yearMonth: string;
+    otherCost: Map<string, number>;
 }
 @Injectable({ providedIn: 'root' })
 export class CostRecordService {
