@@ -1,0 +1,165 @@
+.about-page {
+    text-align: center;
+    font-family: Arial, sans-serif;
+}
+
+/* HERO */
+
+.hero {
+    padding: 80px 20px;
+    background: linear-gradient(135deg, #3f51b5, #5c6bc0);
+    color: white;
+}
+
+.hero h1 {
+    font-size: 42px;
+}
+
+.subtitle {
+    font-size: 20px;
+    margin-top: 10px;
+}
+
+.description {
+    max-width: 600px;
+    margin: auto;
+    margin-top: 20px;
+    line-height: 1.6;
+}
+
+.buttons {
+    margin-top: 30px;
+}
+
+.primary-btn {
+    background: #ff9800;
+    color: white;
+    padding: 12px 28px;
+    border-radius: 6px;
+    text-decoration: none;
+    display: inline-block;
+}
+
+/* FEATURES */
+
+.features {
+    padding: 80px 20px;
+}
+
+.feature-grid {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 40px;
+}
+
+.feature-card {
+    max-width: 260px;
+    transition: 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-8px);
+}
+
+.icon {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+/* SCREENSHOTS */
+
+.screenshots {
+    background: #f5f7fa;
+    padding: 80px 0;
+}
+
+.slider {
+    overflow: hidden;
+    margin-top: 40px;
+}
+
+.slide-track {
+    display: flex;
+    animation: scroll 35s linear infinite;
+}
+
+.slide-track img {
+    width: 240px;
+    margin: 0 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.slide-track:hover {
+    animation-play-state: paused;
+}
+
+@keyframes scroll {
+
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
+
+}
+
+/* STEPS */
+
+.steps {
+    padding: 80px 20px;
+}
+
+.steps-container {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 40px;
+}
+
+.number {
+    width: 50px;
+    height: 50px;
+    background: #3f51b5;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: auto;
+    margin-bottom: 10px;
+}
+
+/* CTA */
+
+.cta {
+    background: #3f51b5;
+    color: white;
+    padding: 80px 20px;
+}
+
+/* MOBILE */
+
+@media (max-width:768px) {
+
+    .feature-grid {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .steps-container {
+        flex-direction: column;
+    }
+
+    .slide-track img {
+        width: 160px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+}
