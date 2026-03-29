@@ -1,4 +1,6 @@
-import { Component } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'app-about',
@@ -6,7 +8,17 @@ import { Component } from '@angular/core';
     templateUrl: './about.html',
     styleUrl: './about.css',
 })
-export class About {
+export class About implements OnInit {
+    constructor(private http: HttpClient, private router: Router) { }
+    ngOnInit() {
+
+        this.http.get('/api/drive-record/me', { withCredentials: true })
+            .subscribe({
+                next: () => this.router.navigate(['/']),
+                error: () => { }
+            });
+
+    }
     loginUrl =
         'https://chiketools.com/auth/login?redirect=' +
         encodeURIComponent(window.location.pathname);
