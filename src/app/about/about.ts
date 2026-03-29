@@ -6,4 +6,8 @@ import { Component } from '@angular/core';
     templateUrl: './about.html',
     styleUrl: './about.css',
 })
-export class About { }
+export class About {
+    loginUrl =
+        'https://chiketools.com/auth/login?redirect=' +
+        encodeURIComponent(window.location.pathname);
+}
