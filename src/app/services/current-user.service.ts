@@ -11,6 +11,7 @@ export class CurrentuserService {
     // このサービスは、`this.http` を介して HTTP リクエストを実行できるようになりました。
     private apiUrl = "/api/drive-record/current-user"
     getCurrentUser(): Observable<CurrentUser> {
+          console.log("current user API called");
         return this.http.get<CurrentUser>(this.apiUrl);
     }
 }

@@ -11,7 +11,9 @@ import { toSignal } from '@angular/core/rxjs-interop';
   styleUrl: './navbar.css',
 })
 export class Navbar {
-
+  constructor() {
+    console.log("Navbar created");
+  }
   private readonly currentUserService = inject(CurrentuserService);
 
   user = toSignal<CurrentUser | null>(
