@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { CanActivate, Router } from '@angular/router';
+import { CanActivate, Router, UrlTree } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 import { Observable, of } from 'rxjs';
 import { catchError, map } from 'rxjs/operators';
@@ -16,7 +16,7 @@ export class AuthGuard implements CanActivate {
         private authService: AuthService
     ) { }
 
-    canActivate(): Observable<boolean> {
+    canActivate(): Observable<boolean | UrlTree> {
 
         this.authService.setLoading(true);
 
@@ -34,10 +34,7 @@ export class AuthGuard implements CanActivate {
 
                 this.authService.setLoading(false);
 
-                // 未認証 → aboutページへ
-                this.router.navigate(['/about']);
-
-                return of(false);
+                return of(this.router.createUrlTree(['/about']));
 
             })
         );
