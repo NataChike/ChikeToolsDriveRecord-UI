@@ -5,15 +5,28 @@ import { AuthGuard } from './guards/auth.guard';
 import { About } from './about/about';
 
 export const routes: Routes = [
+
     {
         path: '',
-        component: Dashboard,
-        canActivate: [AuthGuard],
-        children: recordsRoutes
-
+        redirectTo: 'about',
+        pathMatch: 'full'
     },
+
     {
         path: 'about',
         component: About
+    },
+
+    {
+        path: 'dashboard',
+        component: Dashboard,
+        canActivate: [AuthGuard],
+        children: recordsRoutes
+    },
+
+    {
+        path: '**',
+        redirectTo: 'about'
     }
+
 ];

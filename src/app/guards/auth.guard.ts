@@ -21,7 +21,6 @@ export class AuthGuard implements CanActivate {
         this.authService.setLoading(true);
 
         return this.http.get('/api/drive-record/me', {
-            responseType: 'text',
             withCredentials: true
         }).pipe(
 
@@ -34,7 +33,12 @@ export class AuthGuard implements CanActivate {
 
                 this.authService.setLoading(false);
 
-                return of(this.router.createUrlTree(['/about']));
+                return of(
+                    this.router.createUrlTree(
+                        ['/about'],
+                        { queryParams: { redirect: '/drive-history/dashboard' } }
+                    )
+                );
 
             })
         );
