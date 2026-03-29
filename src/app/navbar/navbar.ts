@@ -14,11 +14,9 @@ export class Navbar {
 
   private readonly currentUserService = inject(CurrentuserService);
 
-  user = toSignal<CurrentUser | null>(
+  user = toSignal(
     this.currentUserService.getCurrentUser(),
-    {
-      initialValue: null
-    }
+    { initialValue: null }
   );
 }
 
