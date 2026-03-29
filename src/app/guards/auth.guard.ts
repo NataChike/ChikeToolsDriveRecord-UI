@@ -18,7 +18,7 @@ export class AuthGuard implements CanActivate {
 
     canActivate(): Observable<boolean | UrlTree> {
 
-        this.authService.setLoading(true);
+        this.authService.setLoading(false);
 
         return this.http.get('/api/drive-record/me', {
             responseType: 'text',
