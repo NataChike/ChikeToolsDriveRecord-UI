@@ -26,13 +26,13 @@ export class AuthGuard implements CanActivate {
         }).pipe(
 
             map(() => {
-                this.authService.setLoading(false);
+                // this.authService.setLoading(false);
                 return true;
             }),
 
             catchError(() => {
 
-                this.authService.setLoading(false);
+                // this.authService.setLoading(false);
 
                 return of(this.router.createUrlTree(['/about']));
 
