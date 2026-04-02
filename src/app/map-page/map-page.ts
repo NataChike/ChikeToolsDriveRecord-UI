@@ -11,7 +11,7 @@ import { HttpClient } from '@angular/common/http';
 export class MapPage implements AfterViewInit {
   map: any
   placeList: any[] = []
-
+  visitedPrefectures = new Set<string>()
   markerMap = new Map<number, L.Marker>()
   normalIcon = L.icon({
     iconUrl: 'assets/marker.png',
@@ -32,13 +32,23 @@ export class MapPage implements AfterViewInit {
   ngAfterViewInit() {
 
     this.initMap()
-    this.loadPrefectureGeoJson()
     this.loadPlaces()
+    setTimeout(() => {
+      this.loadPrefectureGeoJson()
+    }, 300)
+
 
   }
   initMap() {
-
-    this.map = L.map('map').setView([36.2048, 138.2529], 5)
+    // 日本だけ表示
+    const japanBounds = L.latLngBounds(
+      [24.0, 122.0],  // 南西
+      [46.0, 146.0]   // 北東
+    )
+    this.map = L.map('map', {
+      maxBounds: japanBounds,
+      maxBoundsViscosity: 1.0
+    }).setView([36.2048, 138.2529], 5)
 
     L.tileLayer(
       'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
@@ -61,7 +71,9 @@ export class MapPage implements AfterViewInit {
             .bindPopup(p.name)
 
           this.markerMap.set(p.id, marker)
-
+          if (p.prefecture) {
+            this.visitedPrefectures.add(p.prefecture)
+          }
         })
 
       })
