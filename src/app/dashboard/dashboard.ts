@@ -5,11 +5,12 @@ import { MatDialog } from '@angular/material/dialog';
 import { Summaries } from "../summaries/summaries";
 import { Charts } from "../charts/charts";
 import { RangeService } from '../services/range.service';
+import { MapPage } from '../map-page/map-page';
 
 
 @Component({
   selector: 'app-dashboard',
-  imports: [Records, Summaries, Charts],
+  imports: [Records, Summaries, Charts, MapPage],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.css',
 })
