@@ -1,0 +1,19 @@
+<div class="container">
+
+    <div id="map"></div>
+
+    <div class="sidebar">
+
+        <h3>訪問場所</h3>
+
+        <ul>
+            @for (p of placeList; track p.id) {
+                <li (click)="selectPlace(p)">
+                    {{ p.name }}
+                </li>
+            }
+        </ul>
+
+    </div>
+
+</div>

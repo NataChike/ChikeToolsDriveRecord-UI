@@ -1,0 +1,14 @@
+.container {
+    display: flex;
+}
+
+#map {
+    height: 700px;
+    width: 70%;
+}
+
+.sidebar {
+    width: 30%;
+    padding: 10px;
+    border-left: 1px solid #ccc;
+}
