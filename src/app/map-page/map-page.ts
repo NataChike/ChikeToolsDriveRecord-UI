@@ -68,10 +68,6 @@ export class MapPage implements AfterViewInit {
       'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
       { maxZoom: 18 }
     ).addTo(this.map)
-
-    this.map.createPane('prefecturePane')
-    this.map.getPane('prefecturePane')!.style.zIndex = '400'
-
   }
 
   //--------------------------------
@@ -113,9 +109,6 @@ export class MapPage implements AfterViewInit {
       .subscribe((geo: any) => {
 
         this.geoLayer = L.geoJSON(geo, {
-
-          pane: 'prefecturePane',
-
           style: (feature: any) => this.getPrefectureStyle(feature),
 
           onEachFeature: (feature: any, layer: any) => {
