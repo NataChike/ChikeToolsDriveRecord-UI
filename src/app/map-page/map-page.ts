@@ -64,14 +64,6 @@ export class MapPage implements AfterViewInit {
       minZoom: 5
     }).setView([36.2048, 138.2529], 5)
 
-    L.tileLayer(
-      'https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png',
-      {
-        maxZoom: 18,
-        updateWhenZooming: false,
-        keepBuffer: 4
-      }
-    ).addTo(this.map)
   }
 
   //--------------------------------
