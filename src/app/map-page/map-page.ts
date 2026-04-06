@@ -65,8 +65,12 @@ export class MapPage implements AfterViewInit {
     }).setView([36.2048, 138.2529], 5)
 
     L.tileLayer(
-      'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
-      { maxZoom: 18 }
+      'https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png',
+      {
+        maxZoom: 18,
+        updateWhenZooming: false,
+        keepBuffer: 4
+      }
     ).addTo(this.map)
   }
 
@@ -103,67 +107,67 @@ export class MapPage implements AfterViewInit {
   //--------------------------------
   // LOAD GEOJSON
   //--------------------------------
-loadPrefectureGeoJson() {
+  loadPrefectureGeoJson() {
 
-  this.http.get('json/prefectures.geojson')
-    .subscribe({
-      next: (geo: any) => {
+    this.http.get('json/prefectures.geojson')
+      .subscribe({
+        next: (geo: any) => {
 
-        console.log("GeoJSON loaded", geo)
+          console.log("GeoJSON loaded", geo)
 
-        this.geoLayer = L.geoJSON(geo, {
-          style: (feature: any) => this.getPrefectureStyle(feature),
+          this.geoLayer = L.geoJSON(geo, {
+            style: (feature: any) => this.getPrefectureStyle(feature),
 
-          onEachFeature: (feature: any, layer: any) => {
+            onEachFeature: (feature: any, layer: any) => {
 
-            const pref = feature.properties.name
+              const pref = feature.properties.name
 
-            //--------------------------------
-            // CLICK
-            //--------------------------------
-            layer.on('click', () => {
+              //--------------------------------
+              // CLICK
+              //--------------------------------
+              layer.on('click', () => {
 
-              this.loadPrefecturePlaces(pref)
+                this.loadPrefecturePlaces(pref)
 
-              const bounds = layer.getBounds()
-              this.map.fitBounds(bounds)
+                const bounds = layer.getBounds()
+                this.map.fitBounds(bounds)
 
-            })
-
-            //--------------------------------
-            // HOVER
-            //--------------------------------
-            layer.on('mouseover', () => {
-
-              layer.setStyle({
-                weight: 3,
-                color: "#000"
               })
 
-            })
+              //--------------------------------
+              // HOVER
+              //--------------------------------
+              layer.on('mouseover', () => {
 
-            layer.on('mouseout', () => {
+                layer.setStyle({
+                  weight: 3,
+                  color: "#000"
+                })
 
-              this.geoLayer.resetStyle(layer)
+              })
 
-            })
+              layer.on('mouseout', () => {
 
-          }
+                this.geoLayer.resetStyle(layer)
 
-        }).addTo(this.map)
+              })
 
-      },
+            }
 
-      //--------------------------------
-      // ERROR
-      //--------------------------------
-      error: (err) => {
-        console.error("GeoJSON load error:", err)
-      }
+          }).addTo(this.map)
 
-    })
+        },
 
-}
+        //--------------------------------
+        // ERROR
+        //--------------------------------
+        error: (err) => {
+          console.error("GeoJSON load error:", err)
+        }
+
+      })
+
+  }
 
   //--------------------------------
   // PREF STYLE
