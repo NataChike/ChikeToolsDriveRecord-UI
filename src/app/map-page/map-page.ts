@@ -105,7 +105,7 @@ export class MapPage implements AfterViewInit {
   //--------------------------------
   loadPrefectureGeoJson() {
 
-    this.http.get('assets/japan.geojson')
+    this.http.get('assets/prefectures.geojson')
       .subscribe((geo: any) => {
 
         this.geoLayer = L.geoJSON(geo, {
@@ -113,7 +113,7 @@ export class MapPage implements AfterViewInit {
 
           onEachFeature: (feature: any, layer: any) => {
 
-            const pref = feature.properties.nam_ja
+            const pref = feature.properties.name
 
             //--------------------------------
             // CLICK
