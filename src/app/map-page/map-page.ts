@@ -55,6 +55,9 @@ export class MapPage implements AfterViewInit {
       'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
       { maxZoom: 18 }
     ).addTo(this.map)
+    // 前面レイヤー作成
+    this.map.createPane('prefecturePane')
+    this.map.getPane('prefecturePane')!.style.zIndex = '400'
 
   }
   loadPlaces() {
@@ -87,11 +90,11 @@ export class MapPage implements AfterViewInit {
       .subscribe((geo: any) => {
 
         L.geoJSON(geo, {
-
+          pane: 'prefecturePane',
           style: {
-						weight: 2,
-						fillOpacity: 0.9,
-						fillColor: "#FFCC80"
+            weight: 2,
+            fillOpacity: 0.9,
+            fillColor: "#FFCC80"
           },
 
           onEachFeature: (feature, layer) => {
