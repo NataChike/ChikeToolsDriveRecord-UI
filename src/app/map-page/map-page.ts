@@ -166,7 +166,7 @@ export class MapPage implements AfterViewInit {
       color: "#666",
       weight: 1,
       fillColor: visited ? "#FF7043" : "#FFCC80",
-      fillOpacity: 0.8
+      fillOpacity: 1
     }
 
   }
