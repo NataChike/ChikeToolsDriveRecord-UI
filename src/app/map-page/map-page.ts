@@ -90,23 +90,14 @@ export class MapPage implements AfterViewInit {
       .subscribe((geo: any) => {
 
         L.geoJSON(geo, {
-          pane: 'prefecturePane',
-          style: {
-            weight: 2,
-            fillOpacity: 0.9,
-            fillColor: "#FFCC80"
-          },
 
-          onEachFeature: (feature, layer) => {
-
-            layer.on('click', () => {
-
-              const pref = feature.properties.name
-
-              this.loadPrefecturePlaces(pref)
-
-            })
-
+          style: (feature) => {
+            return {
+              color: "red",       // 境界線
+              weight: 2,
+              fillColor: "red",   // 塗り色
+              fillOpacity: 0.7    // 塗り透明度
+            }
           }
 
         }).addTo(this.map)
