@@ -89,9 +89,9 @@ export class MapPage implements AfterViewInit {
         L.geoJSON(geo, {
 
           style: {
-            color: '#333',
-            weight: 1,
-            fillOpacity: 0.1
+						weight: 2,
+						fillOpacity: 0.9,
+						fillColor: "#FFCC80"
           },
 
           onEachFeature: (feature, layer) => {
