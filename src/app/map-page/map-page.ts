@@ -158,7 +158,7 @@ export class MapPage implements AfterViewInit {
   //--------------------------------
   getPrefectureStyle(feature: any) {
 
-    const pref = feature.properties.nam_ja
+    const pref = feature.properties.name
 
     const visited = this.visitedPrefectures.has(pref)
 
