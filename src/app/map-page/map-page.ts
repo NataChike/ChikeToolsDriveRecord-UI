@@ -52,7 +52,7 @@ export class MapPage implements AfterViewInit {
     }).setView([36.2048, 138.2529], 5)
 
     L.tileLayer(
-      'https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png',
+      'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
       { maxZoom: 18 }
     ).addTo(this.map)
 
