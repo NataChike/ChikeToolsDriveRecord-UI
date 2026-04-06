@@ -47,11 +47,12 @@ export class MapPage implements AfterViewInit {
     )
     this.map = L.map('map', {
       maxBounds: japanBounds,
-      maxBoundsViscosity: 1.0
+      maxBoundsViscosity: 1.0,
+      minZoom: 5
     }).setView([36.2048, 138.2529], 5)
 
     L.tileLayer(
-      'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+      'https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png',
       { maxZoom: 18 }
     ).addTo(this.map)
 
