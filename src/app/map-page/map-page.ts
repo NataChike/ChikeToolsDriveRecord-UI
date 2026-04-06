@@ -1,7 +1,8 @@
-import { AfterViewInit, Component } from '@angular/core';
+import { AfterViewInit, Component } from '@angular/core'
 import * as L from 'leaflet'
-import { PlaceRecordService } from '../services/place-record.service';
-import { HttpClient } from '@angular/common/http';
+import { PlaceRecordService } from '../services/place-record.service'
+import { HttpClient } from '@angular/common/http'
+
 @Component({
   selector: 'app-map-page',
   imports: [],
@@ -9,10 +10,15 @@ import { HttpClient } from '@angular/common/http';
   styleUrl: './map-page.css',
 })
 export class MapPage implements AfterViewInit {
-  map: any
+
+  map!: L.Map
+  geoLayer!: L.GeoJSON
+
   placeList: any[] = []
+
   visitedPrefectures = new Set<string>()
   markerMap = new Map<number, L.Marker>()
+
   normalIcon = L.icon({
     iconUrl: 'assets/marker.png',
     iconSize: [25, 41],
@@ -24,6 +30,7 @@ export class MapPage implements AfterViewInit {
     iconSize: [25, 41],
     iconAnchor: [12, 41]
   })
+
   constructor(
     private http: HttpClient,
     private placeRecordService: PlaceRecordService
@@ -32,19 +39,25 @@ export class MapPage implements AfterViewInit {
   ngAfterViewInit() {
 
     this.initMap()
+
     this.loadPlaces()
+
     setTimeout(() => {
       this.loadPrefectureGeoJson()
     }, 300)
 
-
   }
+
+  //--------------------------------
+  // MAP INITIALIZE
+  //--------------------------------
   initMap() {
-    // 日本だけ表示
+
     const japanBounds = L.latLngBounds(
-      [24.0, 122.0],  // 南西
-      [46.0, 146.0]   // 北東
+      [24.0, 122.0],
+      [46.0, 146.0]
     )
+
     this.map = L.map('map', {
       maxBounds: japanBounds,
       maxBoundsViscosity: 1.0,
@@ -55,14 +68,19 @@ export class MapPage implements AfterViewInit {
       'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
       { maxZoom: 18 }
     ).addTo(this.map)
-    // 前面レイヤー作成
+
     this.map.createPane('prefecturePane')
     this.map.getPane('prefecturePane')!.style.zIndex = '400'
 
   }
+
+  //--------------------------------
+  // LOAD PLACES
+  //--------------------------------
   loadPlaces() {
 
-    this.placeRecordService.loadMonthlyRecords("2025-01", "2026-12")
+    this.placeRecordService
+      .loadMonthlyRecords("2025-01", "2026-12")
       .subscribe((places: any) => {
 
         places.forEach((p: any) => {
@@ -75,35 +93,62 @@ export class MapPage implements AfterViewInit {
             .bindPopup(p.name)
 
           this.markerMap.set(p.id, marker)
+
           if (p.prefecture) {
             this.visitedPrefectures.add(p.prefecture)
           }
+
         })
 
       })
 
   }
 
+  //--------------------------------
+  // LOAD GEOJSON
+  //--------------------------------
   loadPrefectureGeoJson() {
 
     this.http.get('assets/japan.geojson')
       .subscribe((geo: any) => {
 
-        L.geoJSON(geo, {
+        this.geoLayer = L.geoJSON(geo, {
 
-          style: (feature) => ({
-            weight: 2,
-            color: "#666",
-            fillColor: "#FFCC80",
-            fillOpacity: 0.9
-          }),
+          pane: 'prefecturePane',
 
-          onEachFeature: (feature, layer) => {
+          style: (feature: any) => this.getPrefectureStyle(feature),
 
+          onEachFeature: (feature: any, layer: any) => {
+
+            const pref = feature.properties.nam_ja
+
+            //--------------------------------
+            // CLICK
+            //--------------------------------
             layer.on('click', () => {
 
-              const pref = feature.properties.nam_ja
               this.loadPrefecturePlaces(pref)
+
+              const bounds = layer.getBounds()
+              this.map.fitBounds(bounds)
+
+            })
+
+            //--------------------------------
+            // HOVER
+            //--------------------------------
+            layer.on('mouseover', () => {
+
+              layer.setStyle({
+                weight: 3,
+                color: "#000"
+              })
+
+            })
+
+            layer.on('mouseout', () => {
+
+              this.geoLayer.resetStyle(layer)
 
             })
 
@@ -115,6 +160,27 @@ export class MapPage implements AfterViewInit {
 
   }
 
+  //--------------------------------
+  // PREF STYLE
+  //--------------------------------
+  getPrefectureStyle(feature: any) {
+
+    const pref = feature.properties.nam_ja
+
+    const visited = this.visitedPrefectures.has(pref)
+
+    return {
+      color: "#666",
+      weight: 1,
+      fillColor: visited ? "#FF7043" : "#FFCC80",
+      fillOpacity: 0.8
+    }
+
+  }
+
+  //--------------------------------
+  // LOAD PREF PLACES
+  //--------------------------------
   loadPrefecturePlaces(pref: string) {
 
     this.placeRecordService
@@ -127,14 +193,21 @@ export class MapPage implements AfterViewInit {
 
   }
 
+  //--------------------------------
+  // SELECT PLACE
+  //--------------------------------
   selectPlace(place: any) {
 
     const marker = this.markerMap.get(place.id)
 
-    if (marker) {
-      marker.setIcon(this.selectedIcon)
-      marker.openPopup()
-    }
+    if (!marker) return
+
+    marker.setIcon(this.selectedIcon)
+
+    marker.openPopup()
+
+    this.map.panTo(marker.getLatLng())
 
   }
+
 }
