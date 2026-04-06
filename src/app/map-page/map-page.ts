@@ -103,10 +103,13 @@ export class MapPage implements AfterViewInit {
   //--------------------------------
   // LOAD GEOJSON
   //--------------------------------
-  loadPrefectureGeoJson() {
+loadPrefectureGeoJson() {
 
-    this.http.get('assets/prefectures.geojson')
-      .subscribe((geo: any) => {
+  this.http.get('assets/prefectures.geojson')
+    .subscribe({
+      next: (geo: any) => {
+
+        console.log("GeoJSON loaded", geo)
 
         this.geoLayer = L.geoJSON(geo, {
           style: (feature: any) => this.getPrefectureStyle(feature),
@@ -149,9 +152,18 @@ export class MapPage implements AfterViewInit {
 
         }).addTo(this.map)
 
-      })
+      },
 
-  }
+      //--------------------------------
+      // ERROR
+      //--------------------------------
+      error: (err) => {
+        console.error("GeoJSON load error:", err)
+      }
+
+    })
+
+}
 
   //--------------------------------
   // PREF STYLE
