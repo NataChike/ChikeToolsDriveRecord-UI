@@ -105,7 +105,7 @@ export class MapPage implements AfterViewInit {
   //--------------------------------
 loadPrefectureGeoJson() {
 
-  this.http.get('assets/prefectures.geojson')
+  this.http.get('json/prefectures.geojson')
     .subscribe({
       next: (geo: any) => {
 
