@@ -1,15 +1,92 @@
-<div class="container">
+<div class="main-card">
 
-    <div id="map"></div>
-        <h3>訪問場所</h3>
-    <div>
-        <ul>
-            @for (p of placeList; track p.id) {
-                <li (click)="selectPlace(p)">
-                    {{ p.name }}
-                </li>
-            }
-        </ul>
+  <div class="card-title">
+    訪問場所
+  </div>
+
+  <div class="layout">
+
+    <!-- LEFT PANEL -->
+    <div class="left-panel">
+
+      <!-- 詳細 -->
+<div class="detail-card">
+
+  @if (selectedPlace) {
+
+    <h3>{{selectedPlace.name}}</h3>
+
+    <div>都道府県：{{selectedPlace.prefecture}}</div>
+    <div>訪問日：{{selectedPlace.visitDate}}</div>
+
+  } @else {
+
+    ピンを選択すると詳細が表示されます
+
+  }
+
+</div>
+
+      <!-- 訪問場所リスト -->
+<div class="places-card">
+
+  @for (p of placeList; track p.id) {
+
+    <div
+      class="place-item"
+      (click)="selectPlace(p)"
+    >
+      {{p.name}}
     </div>
+
+  } @empty {
+
+  <div class="empty">
+    訪問場所がありません
+  </div>
+
+}
+
+</div>
+
+      <!-- 統計 -->
+      <div class="stats-card">
+
+        <div class="stat-box">
+
+          <div class="stat-title">
+            🗾 制覇数
+          </div>
+
+          <div class="stat-value">
+            {{visitedCount}} / 47
+          </div>
+
+        </div>
+
+        <div class="stat-box">
+
+          <div class="stat-title">
+            ⭐ 最多訪問県
+          </div>
+
+          <div class="stat-value">
+            {{topPrefecture}}
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- MAP -->
+    <div class="map-panel">
+
+      <div id="map"></div>
+
+    </div>
+
+  </div>
 
 </div>

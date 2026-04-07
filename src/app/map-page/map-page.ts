@@ -1,7 +1,9 @@
 import { AfterViewInit, Component } from '@angular/core'
 import * as L from 'leaflet'
-import { PlaceRecordService } from '../services/place-record.service'
 import { HttpClient } from '@angular/common/http'
+
+import { PlaceRecordService } from '../services/place-record.service'
+import { Place, PlaceStatsService } from '../services/place-stats.service'
 
 @Component({
   selector: 'app-map-page',
@@ -14,10 +16,20 @@ export class MapPage implements AfterViewInit {
   map!: L.Map
   geoLayer!: L.GeoJSON
 
-  placeList: any[] = []
+  placeList: Place[] = []
+
+  selectedPlace: Place | null = null
 
   visitedPrefectures = new Set<string>()
+
+  visitedCount = 0
+  topPrefecture = "-"
+
   markerMap = new Map<number, L.Marker>()
+
+  //--------------------------------
+  // ICON
+  //--------------------------------
 
   normalIcon = L.icon({
     iconUrl: 'assets/marker.png',
@@ -31,26 +43,35 @@ export class MapPage implements AfterViewInit {
     iconAnchor: [12, 41]
   })
 
+  //--------------------------------
+  // CONSTRUCTOR
+  //--------------------------------
+
   constructor(
     private http: HttpClient,
-    private placeRecordService: PlaceRecordService
+    private placeRecordService: PlaceRecordService,
+    private statsService: PlaceStatsService
   ) { }
+
+  //--------------------------------
+  // INIT
+  //--------------------------------
 
   ngAfterViewInit() {
 
     this.initMap()
-
     this.loadPlaces()
 
     setTimeout(() => {
       this.loadPrefectureGeoJson()
-    }, 300)
+    }, 200)
 
   }
 
   //--------------------------------
-  // MAP INITIALIZE
+  // MAP INIT
   //--------------------------------
+
   initMap() {
 
     const japanBounds = L.latLngBounds(
@@ -69,13 +90,20 @@ export class MapPage implements AfterViewInit {
   //--------------------------------
   // LOAD PLACES
   //--------------------------------
+
   loadPlaces() {
 
     this.placeRecordService
       .loadMonthlyRecords("2025-01", "2026-12")
-      .subscribe((places: any) => {
+      .subscribe((places: Place[]) => {
 
-        places.forEach((p: any) => {
+        this.placeList = places
+
+        //--------------------------------
+        // markers
+        //--------------------------------
+
+        places.forEach(p => {
 
           const marker = L.marker(
             [p.latitude, p.longitude],
@@ -84,39 +112,51 @@ export class MapPage implements AfterViewInit {
             .addTo(this.map)
             .bindPopup(p.name)
 
+          marker.on("click", () => {
+            this.selectPlace(p)
+          })
+
           this.markerMap.set(p.id, marker)
 
-          if (p.prefecture) {
-            this.visitedPrefectures.add(p.prefecture)
-          }
-
         })
+
+        //--------------------------------
+        // stats
+        //--------------------------------
+
+        this.visitedPrefectures =
+          this.statsService.getVisitedPrefectures(places)
+
+        this.visitedCount =
+          this.visitedPrefectures.size
+
+        this.topPrefecture =
+          this.statsService.getTopPrefecture(places)
 
       })
 
   }
 
   //--------------------------------
-  // LOAD GEOJSON
+  // GEOJSON
   //--------------------------------
+
   loadPrefectureGeoJson() {
 
     this.http.get('json/prefectures.geojson')
       .subscribe({
+
         next: (geo: any) => {
 
-          console.log("GeoJSON loaded", geo)
-
           this.geoLayer = L.geoJSON(geo, {
-            style: (feature: any) => this.getPrefectureStyle(feature),
+
+            style: (feature: any) =>
+              this.getPrefectureStyle(feature),
 
             onEachFeature: (feature: any, layer: any) => {
 
               const pref = feature.properties.name
 
-              //--------------------------------
-              // CLICK
-              //--------------------------------
               layer.on('click', () => {
 
                 this.loadPrefecturePlaces(pref)
@@ -126,9 +166,6 @@ export class MapPage implements AfterViewInit {
 
               })
 
-              //--------------------------------
-              // HOVER
-              //--------------------------------
               layer.on('mouseover', () => {
 
                 layer.setStyle({
@@ -150,9 +187,6 @@ export class MapPage implements AfterViewInit {
 
         },
 
-        //--------------------------------
-        // ERROR
-        //--------------------------------
         error: (err) => {
           console.error("GeoJSON load error:", err)
         }
@@ -162,31 +196,44 @@ export class MapPage implements AfterViewInit {
   }
 
   //--------------------------------
-  // PREF STYLE
+  // STYLE
   //--------------------------------
+
   getPrefectureStyle(feature: any) {
 
     const pref = feature.properties.name
 
-    const visited = this.visitedPrefectures.has(pref)
+    const visited =
+      this.visitedPrefectures.has(pref)
 
     return {
+
       color: "#666",
       weight: 1,
-      fillColor: visited ? "#FF7043" : "#FFCC80",
+
+      fillColor: visited
+        ? "#FF7043"
+        : "#FFCC80",
+
       fillOpacity: 1
+
     }
 
   }
 
   //--------------------------------
-  // LOAD PREF PLACES
+  // PREF PLACES
   //--------------------------------
+
   loadPrefecturePlaces(pref: string) {
 
     this.placeRecordService
-      .loadMonthlyRecordsByPrefecture("2025-01", "2026-12", pref)
-      .subscribe((res: any) => {
+      .loadMonthlyRecordsByPrefecture(
+        "2025-01",
+        "2026-12",
+        pref
+      )
+      .subscribe((res: Place[]) => {
 
         this.placeList = res
 
@@ -197,9 +244,13 @@ export class MapPage implements AfterViewInit {
   //--------------------------------
   // SELECT PLACE
   //--------------------------------
-  selectPlace(place: any) {
 
-    const marker = this.markerMap.get(place.id)
+  selectPlace(place: Place) {
+
+    this.selectedPlace = place
+
+    const marker =
+      this.markerMap.get(place.id)
 
     if (!marker) return
 
