@@ -12,6 +12,16 @@ export interface PlaceRecord {
     date: string;
 }
 
+export interface Place {
+    id: number;
+    name: string;
+    address: string;
+    prefecture: string;
+    latitude: number;
+    longitude: number;
+    date: string;
+}
+
 @Injectable({ providedIn: 'root' })
 export class PlaceRecordService {
     private http = inject(HttpClient);
@@ -40,11 +50,11 @@ export class PlaceRecordService {
      * @param to 
      * @returns 
      */
-    loadMonthlyRecords(from: string, to: string): Observable<PlaceRecord[]> {
+    loadMonthlyRecords(from: string, to: string): Observable<Place[]> {
         let params = new HttpParams()
             .set("from", `${from}-01`)
             .set("to", `${to}-01`)
-        return this.http.get<PlaceRecord[]>(this.apiUrl, { params })
+        return this.http.get<Place[]>(this.apiUrl, { params })
             .pipe(tap(data => this.records.set(data)));
     }
 
@@ -55,11 +65,11 @@ export class PlaceRecordService {
      * @param pref 
      * @returns 
      */
-    loadMonthlyRecordsByPrefecture(from: string, to: string, pref: string): Observable<PlaceRecord[]> {
+    loadMonthlyRecordsByPrefecture(from: string, to: string, pref: string): Observable<Place[]> {
         let params = new HttpParams()
             .set("from", `${from}-01`)
             .set("to", `${to}-01`)
-        return this.http.get<PlaceRecord[]>(this.apiUrl + '/prefecture' + pref)
+        return this.http.get<Place[]>(this.apiUrl + '/prefecture' + pref)
             .pipe(tap(data => this.records.set(data)));
     }
 
