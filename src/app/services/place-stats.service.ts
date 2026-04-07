@@ -7,7 +7,7 @@ export interface Place {
     prefecture: string
     latitude: number
     longitude: number
-    visitDate?: string
+    date: string
 
 }
 
