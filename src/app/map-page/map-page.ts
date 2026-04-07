@@ -33,13 +33,13 @@ export class MapPage implements AfterViewInit {
   //--------------------------------
 
   normalIcon = L.icon({
-    iconUrl: 'assets/marker.png',
+    iconUrl: 'images/map-marker/marker-icon.png',
     iconSize: [25, 41],
     iconAnchor: [12, 41]
   })
 
   selectedIcon = L.icon({
-    iconUrl: 'assets/marker-red.png',
+    iconUrl: 'images/map-marker/marker-icon.png',
     iconSize: [25, 41],
     iconAnchor: [12, 41]
   })
@@ -108,7 +108,8 @@ export class MapPage implements AfterViewInit {
         places.forEach(p => {
 
           const marker = L.marker(
-            [p.latitude, p.longitude]
+            [p.latitude, p.longitude],
+            { icon: this.normalIcon }
           )
             .addTo(this.map)
             .bindPopup(p.name)
@@ -133,8 +134,6 @@ export class MapPage implements AfterViewInit {
 
         this.topPrefecture =
           this.statsService.getTopPrefecture(places)
-        console.log(this.visitedPrefectures)
-        console.log(this.visitedPrefectures.size)
         this.cd.detectChanges()
       })
 
@@ -257,7 +256,7 @@ export class MapPage implements AfterViewInit {
 
     if (!marker) return
 
-    // marker.setIcon(this.selectedIcon)
+    marker.setIcon(this.selectedIcon)
 
     marker.openPopup()
 
