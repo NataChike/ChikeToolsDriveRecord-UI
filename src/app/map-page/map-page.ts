@@ -108,8 +108,7 @@ export class MapPage implements AfterViewInit {
         places.forEach(p => {
 
           const marker = L.marker(
-            [p.latitude, p.longitude],
-            { icon: this.normalIcon }
+            [p.latitude, p.longitude]
           )
             .addTo(this.map)
             .bindPopup(p.name)
@@ -258,7 +257,7 @@ export class MapPage implements AfterViewInit {
 
     if (!marker) return
 
-    marker.setIcon(this.selectedIcon)
+    // marker.setIcon(this.selectedIcon)
 
     marker.openPopup()
 
