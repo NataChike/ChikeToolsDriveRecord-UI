@@ -132,7 +132,8 @@ export class MapPage implements AfterViewInit {
 
         this.topPrefecture =
           this.statsService.getTopPrefecture(places)
-
+        console.log(this.visitedPrefectures)
+        console.log(this.visitedPrefectures.size)
       })
 
   }
