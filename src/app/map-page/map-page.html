@@ -17,7 +17,7 @@
     <h3>{{selectedPlace.name}}</h3>
 
     <div>都道府県：{{selectedPlace.prefecture}}</div>
-    <div>訪問日：{{selectedPlace.date}}</div>
+    <div>訪問日：{{selectedPlace.date | date:'yyyy/MM/dd'}}</div>
 
   } @else {
 

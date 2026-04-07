@@ -1,4 +1,5 @@
 import { AfterViewInit, Component } from '@angular/core'
+import { DatePipe } from '@angular/common'
 import { ChangeDetectorRef } from '@angular/core'
 import * as L from 'leaflet'
 import { HttpClient } from '@angular/common/http'
@@ -8,7 +9,7 @@ import { Place, PlaceStatsService } from '../services/place-stats.service'
 
 @Component({
   selector: 'app-map-page',
-  imports: [],
+  imports: [DatePipe],
   templateUrl: './map-page.html',
   styleUrl: './map-page.css',
 })
