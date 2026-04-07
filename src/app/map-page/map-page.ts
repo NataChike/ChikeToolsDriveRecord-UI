@@ -261,7 +261,7 @@ export class MapPage implements AfterViewInit {
     marker.openPopup()
 
     this.map.panTo(marker.getLatLng())
-
+    this.cd.detectChanges()
   }
 
 }
