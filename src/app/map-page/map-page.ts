@@ -1,4 +1,5 @@
 import { AfterViewInit, Component } from '@angular/core'
+import { ChangeDetectorRef } from '@angular/core'
 import * as L from 'leaflet'
 import { HttpClient } from '@angular/common/http'
 
@@ -50,7 +51,8 @@ export class MapPage implements AfterViewInit {
   constructor(
     private http: HttpClient,
     private placeRecordService: PlaceRecordService,
-    private statsService: PlaceStatsService
+    private statsService: PlaceStatsService,
+    private cd: ChangeDetectorRef
   ) { }
 
   //--------------------------------
@@ -134,6 +136,7 @@ export class MapPage implements AfterViewInit {
           this.statsService.getTopPrefecture(places)
         console.log(this.visitedPrefectures)
         console.log(this.visitedPrefectures.size)
+        this.cd.detectChanges()
       })
 
   }
