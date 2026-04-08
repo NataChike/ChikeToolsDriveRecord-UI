@@ -17,7 +17,7 @@ Chart.register(...registerables);
   templateUrl: './movement-chart.html',
   styleUrl: './movement-chart.css',
 })
-export class DriveChart implements OnDestroy {
+export class MovementChart implements OnDestroy {
 
   @ViewChild('driveChart')
   private chartCanvas!: ElementRef<HTMLCanvasElement>;

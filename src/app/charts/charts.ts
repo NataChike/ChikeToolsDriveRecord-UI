@@ -1,10 +1,10 @@
 import { Component } from '@angular/core';
-import { DriveChart } from './movement-chart/movement-chart';
+import { MovementChart } from './movement-chart/movement-chart';
 import { CostChart } from './cost-chart/cost-chart';
 
 @Component({
   selector: 'app-charts',
-  imports: [DriveChart, CostChart],
+  imports: [MovementChart, CostChart],
   templateUrl: './charts.html',
   styleUrl: './charts.css',
 })
