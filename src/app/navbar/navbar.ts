@@ -1,7 +1,8 @@
 import { CommonModule } from '@angular/common';
 import { Component, inject } from '@angular/core';
-import { CurrentUser, CurrentuserService } from '../services/current-user.service';
+import { CurrentuserService } from '../services/current-user.service';
 import { toSignal } from '@angular/core/rxjs-interop';
+import { CurrentUserRes } from '../models/current-user/current-user-res.model';
 
 @Component({
   selector: 'app-navbar',
@@ -13,7 +14,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 export class Navbar {
   private readonly currentUserService = inject(CurrentuserService);
 
-  user = toSignal<CurrentUser | null>(
+  user = toSignal<CurrentUserRes | null>(
     this.currentUserService.getCurrentUser(),
     {
       initialValue: null

@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { DriveChart } from './drive-chart';
+import { DriveChart } from './movement-chart';
 
 describe('DriveChart', () => {
   let component: DriveChart;

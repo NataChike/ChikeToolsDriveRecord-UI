@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { DriveChart } from './drive-chart/drive-chart';
+import { DriveChart } from './movement-chart/movement-chart';
 import { CostChart } from './cost-chart/cost-chart';
 
 @Component({

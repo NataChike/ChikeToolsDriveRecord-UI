@@ -7,36 +7,37 @@ import {
   ViewChild,
 } from '@angular/core';
 import { ChartConfiguration, Chart, registerables } from 'chart.js';
-import { MonthlyRecord, MonthlyRecordService } from '../../services/movement-record.service';
+import { MovementRecordService } from '../../services/movement-record.service';
+import { MovementRecordRes } from '../../models/movement-record/movement-record-res.model';
 Chart.register(...registerables);
 
 @Component({
-  selector: 'app-drive-chart',
+  selector: 'app-movement-chart',
   imports: [],
-  templateUrl: './drive-chart.html',
-  styleUrl: './drive-chart.css',
+  templateUrl: './movement-chart.html',
+  styleUrl: './movement-chart.css',
 })
 export class DriveChart implements OnDestroy {
 
   @ViewChild('driveChart')
   private chartCanvas!: ElementRef<HTMLCanvasElement>;
 
-  private monthlyRecordService = inject(MonthlyRecordService);
+  private movementRecordService = inject(MovementRecordService);
 
-  records: MonthlyRecord[] = [];
+  records: MovementRecordRes[] = [];
   private chart?: Chart;
 
   constructor() {
     //最初にeffectを登録（常にsignalを監視）
     effect(() => {
-      const records = this.monthlyRecordService.records();
+      const records = this.movementRecordService.records();
       if (!this.chartCanvas || records.length === 0) return;
 
       this.createChart(records);
     });
   }
 
-  private createChart(records: MonthlyRecord[]) {
+  private createChart(records: MovementRecordRes[]) {
     // 既存チャート破棄
     this.chart?.destroy();
     const mileageData = records.map(r => r.mileage);
