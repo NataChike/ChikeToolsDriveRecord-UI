@@ -140,8 +140,8 @@ export class PlaceRecordService {
                 return this.reverseGeocode(lat, lon).pipe(
 
                     switchMap((rev: any) => {
-
-                        const pref = rev.address?.prefecture ?? "";
+                        console.log(rev.address);
+                        const pref = rev.address?.state ?? rev.address?.prefecture ?? "";
 
                         const record: PlaceRecord = {
                             name: name,
