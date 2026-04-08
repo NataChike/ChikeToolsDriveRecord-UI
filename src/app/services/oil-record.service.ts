@@ -3,11 +3,9 @@ import { effect, inject, Injectable, signal } from "@angular/core";
 import { Observable, tap } from "rxjs";
 import { CostRecordService } from "./cost-record.service";
 import { RangeService } from "./range.service";
+import { OilRecordReq } from "../models/oil-record/oil-record-req.model";
 
-export interface OilRecord {
-    date: string;
-    fee: number;
-}
+
 @Injectable({ providedIn: 'root' })
 export class OilRecordService {
     private http = inject(HttpClient);
@@ -16,7 +14,6 @@ export class OilRecordService {
 
     // このサービスは、`this.http` を介して HTTP リクエストを実行できるようになりました。
     private apiUrl = "/api/drive-record/oil-records"
-    records = signal<OilRecord[]>([]);
     refresh = signal(0);
     constructor() {
         effect(() => {
@@ -28,7 +25,7 @@ export class OilRecordService {
             this.costService.loadMonthlyRecords(from, to).subscribe();
         });
     }
-    postOilRecords(record: OilRecord): Observable<any> {
+    postOilRecords(record: OilRecordReq): Observable<any> {
         return this.http.post(this.apiUrl, record).pipe(
             tap(() => this.refresh.update(v => v + 1))
         );

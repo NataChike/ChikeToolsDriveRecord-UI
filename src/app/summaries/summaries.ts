@@ -1,10 +1,10 @@
 import { Component } from '@angular/core';
-import { DriveSummary } from './drive-summary/drive-summary';
+import { MovementSummary } from './movement-summary/movement-summary';
 import { CostSummary } from './cost-summary/cost-summary';
 
 @Component({
   selector: 'app-summaries',
-  imports: [DriveSummary, CostSummary],
+  imports: [MovementSummary, CostSummary],
   templateUrl: './summaries.html',
   styleUrl: './summaries.css',
 })

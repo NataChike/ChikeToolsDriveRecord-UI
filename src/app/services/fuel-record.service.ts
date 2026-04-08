@@ -3,12 +3,9 @@ import { effect, inject, Injectable, signal } from "@angular/core";
 import { Observable, tap } from "rxjs";
 import { CostRecordService } from "./cost-record.service";
 import { RangeService } from "./range.service";
+import { FuelRecordReq } from "../models/fuel-record/fuel-record-req.model";
 
-export interface FuelRecord {
-    date: string;
-    amount: number;
-    fee: number;
-}
+
 @Injectable({ providedIn: 'root' })
 export class FuelRecordService {
     private http = inject(HttpClient);
@@ -17,7 +14,6 @@ export class FuelRecordService {
 
     // このサービスは、`this.http` を介して HTTP リクエストを実行できるようになりました。
     private apiUrl = "/api/drive-record/fuel-records"
-    records = signal<FuelRecord[]>([]);
     refresh = signal(0);
 
     //データを送信するたびに最新のデータを取得するためのコンストラクタ
@@ -37,7 +33,7 @@ export class FuelRecordService {
      * @param record 
      * @returns 
      */
-    postFuelRecords(record: FuelRecord): Observable<any> {
+    postFuelRecords(record: FuelRecordReq): Observable<any> {
         return this.http.post(this.apiUrl, record).pipe(
             tap(() => this.refresh.update(v => v + 1))
         );

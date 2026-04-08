@@ -7,7 +7,8 @@ import {
   ViewChild,
 } from '@angular/core';
 import { ChartConfiguration, Chart, registerables } from 'chart.js';
-import { CostRecord, CostRecordService } from '../../services/cost-record.service';
+import { CostRecordService } from '../../services/cost-record.service';
+import { CostRecordRes } from '../../models/cost-record/cost-record-res.model';
 Chart.register(...registerables);
 
 @Component({
@@ -23,7 +24,7 @@ export class CostChart implements OnDestroy {
 
   private costRecordService = inject(CostRecordService);
 
-  records: CostRecord[] = [];
+  records: CostRecordRes[] = [];
   private chart?: Chart;
 
   constructor() {
@@ -36,7 +37,7 @@ export class CostChart implements OnDestroy {
     });
   }
 
-  private createChart(records: CostRecord[]) {
+  private createChart(records: CostRecordRes[]) {
     // 既存チャート破棄
     this.chart?.destroy();
     const fuelAmountData = records.map(r => r.fuelAmount);

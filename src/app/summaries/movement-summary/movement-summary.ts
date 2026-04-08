@@ -1,16 +1,16 @@
 import { Component, computed, inject} from '@angular/core';
-import { MonthlyRecordService } from '../../services/monthly-record.service';
+import { MovementRecordService } from '../../services/movement-record.service';
 import { CommonModule } from '@angular/common';
 
 @Component({
-  selector: 'app-drive-summary',
+  selector: 'app-movement-summary',
   imports: [CommonModule],
-  templateUrl: './drive-summary.html',
-  styleUrl: './drive-summary.css'
+  templateUrl: './movement-summary.html',
+  styleUrl: './movement-summary.css'
 })
-export class DriveSummary {
-  private monthlyRecordService = inject(MonthlyRecordService);
-  records = this.monthlyRecordService.records;
+export class MovementSummary {
+  private movementRecordService = inject(MovementRecordService);
+  records = this.movementRecordService.records;
 
   totalMileage = computed(() =>
     this.records().reduce((sum, r) => sum + r.mileage, 0)

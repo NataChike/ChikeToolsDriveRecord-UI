@@ -3,21 +3,15 @@ import { effect, inject, Injectable, signal } from "@angular/core";
 
 import { Observable, tap } from "rxjs";
 import { RangeService } from "./range.service";
+import { CostRecordRes } from "../models/cost-record/cost-record-res.model";
 
-export interface CostRecord {
-    fuelAmount: number;
-    fuelFee: number;
-    oilFee: number;
-    yearMonth: string;
-    otherCost: Record<string, number>;
-}
 @Injectable({ providedIn: 'root' })
 export class CostRecordService {
     private http = inject(HttpClient);
     private rangeService = inject(RangeService);
     // このサービスは、`this.http` を介して HTTP リクエストを実行できるようになりました。
     private apiUrl = "/api/drive-record/cost-records"
-    records = signal<CostRecord[]>([]);
+    records = signal<CostRecordRes[]>([]);
     refresh = signal(0);
     constructor() {
         effect(() => {
@@ -35,11 +29,11 @@ export class CostRecordService {
      * @param to 
      * @returns 
      */
-    loadMonthlyRecords(from: string, to: string): Observable<CostRecord[]> {
+    loadMonthlyRecords(from: string, to: string): Observable<CostRecordRes[]> {
         let params = new HttpParams()
             .set("from", `${from}-01`)
             .set("to", `${to}-01`)
-        return this.http.get<CostRecord[]>(this.apiUrl, { params })
+        return this.http.get<CostRecordRes[]>(this.apiUrl, { params })
             .pipe(tap(data => this.records.set(data)));
     }
 }

@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { MontlyRecord } from './montly-record';
+import { MovementSummary } from './movement-summary';
 
-describe('MontlyRecord', () => {
-  let component: MontlyRecord;
-  let fixture: ComponentFixture<MontlyRecord>;
+describe('DriveSummary', () => {
+  let component: MovementSummary;
+  let fixture: ComponentFixture<MovementSummary>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [MontlyRecord]
+      imports: [MovementSummary]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(MontlyRecord);
+    fixture = TestBed.createComponent(MovementSummary);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

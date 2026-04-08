@@ -1,15 +1,5 @@
 import { Injectable } from '@angular/core'
-
-export interface Place {
-
-    id: number
-    name: string
-    prefecture: string
-    latitude: number
-    longitude: number
-    date: string
-
-}
+import { PlaceRecordRes } from '../models/place-record/place-record-res.model'
 
 @Injectable({
     providedIn: 'root'
@@ -19,7 +9,7 @@ export class PlaceStatsService {
     //--------------------------------
     // visited prefectures
     //--------------------------------
-    getVisitedPrefectures(places: Place[]): Set<string> {
+    getVisitedPrefectures(places: PlaceRecordRes[]): Set<string> {
 
         const set = new Set<string>()
 
@@ -35,7 +25,7 @@ export class PlaceStatsService {
     //--------------------------------
     // top prefecture
     //--------------------------------
-    getTopPrefecture(places: Place[]): string {
+    getTopPrefecture(places: PlaceRecordRes[]): string {
 
         const count: any = {}
 

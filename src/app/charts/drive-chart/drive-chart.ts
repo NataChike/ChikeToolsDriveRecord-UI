@@ -7,7 +7,7 @@ import {
   ViewChild,
 } from '@angular/core';
 import { ChartConfiguration, Chart, registerables } from 'chart.js';
-import { MonthlyRecord, MonthlyRecordService } from '../../services/monthly-record.service';
+import { MonthlyRecord, MonthlyRecordService } from '../../services/movement-record.service';
 Chart.register(...registerables);
 
 @Component({

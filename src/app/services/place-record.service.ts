@@ -4,24 +4,11 @@ import { Observable, switchMap, map, tap } from "rxjs";
 
 import * as turf from "@turf/turf";
 import { RangeService } from "./range.service";
+import { PlaceRecordRes } from "../models/place-record/place-record-res.model";
+import { PlaceRecordReq } from "../models/place-record/place-record-req.model";
 
-export interface PlaceRecord {
-    name: string;
-    address: string;
-    prefecture: string;
-    latitude: number;
-    longitude: number;
-    date: string;
-}
-export interface Place {
-    id: number;
-    name: string;
-    address: string;
-    prefecture: string;
-    latitude: number;
-    longitude: number;
-    date: string;
-}
+
+
 @Injectable({
     providedIn: "root"
 })
@@ -30,7 +17,7 @@ export class PlaceRecordService {
     private http = inject(HttpClient);
     private rangeService = inject(RangeService);
     private apiUrl = "/api/drive-record/place-records";
-    records = signal<PlaceRecord[]>([]);
+    records = signal<PlaceRecordRes[]>([]);
     refresh = signal(0);
     // 都道府県ポリゴン
     private prefecturesGeoJson: any;
@@ -55,23 +42,23 @@ export class PlaceRecordService {
 
     }
 
-    loadMonthlyRecords(from: string, to: string): Observable<Place[]> {
+    loadMonthlyRecords(from: string, to: string): Observable<PlaceRecordRes[]> {
 
         let params = new HttpParams()
             .set("from", `${from}-01`)
             .set("to", `${to}-01`);
 
-        return this.http.get<Place[]>(this.apiUrl, { params })
+        return this.http.get<PlaceRecordRes[]>(this.apiUrl, { params })
             .pipe(tap(data => this.records.set(data)));
 
     }
-    loadMonthlyRecordsByPrefecture(from: string, to: string, pref: string): Observable<Place[]> {
+    loadMonthlyRecordsByPrefecture(from: string, to: string, pref: string): Observable<PlaceRecordRes[]> {
 
         let params = new HttpParams()
             .set("from", `${from}-01`)
             .set("to", `${to}-01`);
 
-        return this.http.get<Place[]>(
+        return this.http.get<PlaceRecordRes[]>(
             `${this.apiUrl}/prefecture/${pref}`,
             { params }
         ).pipe(tap(data => this.records.set(data)));
@@ -150,7 +137,7 @@ export class PlaceRecordService {
     /**
      * DB登録
      */
-    postPlaceRecords(record: PlaceRecord): Observable<any> {
+    postPlaceRecords(record: PlaceRecordReq): Observable<any> {
 
         return this.http.post(this.apiUrl, record);
 
@@ -179,7 +166,7 @@ export class PlaceRecordService {
                 // ⭐ turfで都道府県判定
                 const pref = this.getPrefectureFromLatLng(lat, lon);
 
-                const record: PlaceRecord = {
+                const record: PlaceRecordReq = {
                     name: name,
                     address: address,
                     prefecture: pref,

@@ -5,7 +5,8 @@ import * as L from 'leaflet'
 import { HttpClient } from '@angular/common/http'
 
 import { PlaceRecordService } from '../services/place-record.service'
-import { Place, PlaceStatsService } from '../services/place-stats.service'
+import { PlaceStatsService } from '../services/place-stats.service'
+import { PlaceRecordRes } from '../models/place-record/place-record-res.model'
 
 @Component({
   selector: 'app-map-page',
@@ -18,9 +19,9 @@ export class MapPage implements AfterViewInit {
   map!: L.Map
   geoLayer!: L.GeoJSON
 
-  placeList: Place[] = []
+  placeList: PlaceRecordRes[] = []
 
-  selectedPlace: Place | null = null
+  selectedPlace: PlaceRecordRes | null = null
 
   visitedPrefectures = new Set<string>()
 
@@ -98,7 +99,7 @@ export class MapPage implements AfterViewInit {
 
     this.placeRecordService
       .loadMonthlyRecords("2025-01", "2026-12")
-      .subscribe((places: Place[]) => {
+      .subscribe((places: PlaceRecordRes[]) => {
 
         this.placeList = places
 
@@ -236,7 +237,7 @@ export class MapPage implements AfterViewInit {
         "2026-12",
         pref
       )
-      .subscribe((res: Place[]) => {
+      .subscribe((res: PlaceRecordRes[]) => {
 
         this.placeList = res
 
@@ -248,7 +249,7 @@ export class MapPage implements AfterViewInit {
   // SELECT PLACE
   //--------------------------------
 
-  selectPlace(place: Place) {
+  selectPlace(place: PlaceRecordRes) {
 
     this.selectedPlace = place
 

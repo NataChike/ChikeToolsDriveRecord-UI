@@ -1,7 +1,8 @@
 import { Component, inject } from '@angular/core';
 import { FormGroup, FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
-import { MonthlyRecordService } from '../../services/monthly-record.service';
+import { MovementRecordService } from '../../services/movement-record.service';
 import { MatDialogModule, MatDialogRef } from '@angular/material/dialog';
+import { MovementRecordReq } from '../../models/movement-record/movement-record-req.model';
 
 @Component({
   selector: 'app-montly-record',
@@ -9,19 +10,19 @@ import { MatDialogModule, MatDialogRef } from '@angular/material/dialog';
     ReactiveFormsModule,
     MatDialogModule,
   ],
-  templateUrl: './montly-record.html',
+  templateUrl: './movement-record.html',
   styleUrls: [
-    './montly-record.css',
+    './movement-record.css',
     './../../assets/styles/record.css',
     './../../assets/styles/modal.css'
   ]
 })
-export class MontlyRecord {
-  private readonly monthlyRecordService = inject(MonthlyRecordService);
-  private readonly dialogRef = inject(MatDialogRef<MontlyRecord>);
+export class MovementRecord {
+  private readonly monthlyRecordService = inject(MovementRecordService);
+  private readonly dialogRef = inject(MatDialogRef<MovementRecordReq>);
   submitted: boolean = false;
 
-  monthlyForm = new FormGroup({
+  movementForm = new FormGroup({
     mileage: new FormControl(''),
     afe: new FormControl(''),
     yearMonth: new FormControl('', Validators.required)
@@ -36,7 +37,7 @@ export class MontlyRecord {
       .toLocaleString('sv-SE', { timeZone: 'Asia/Tokyo' })
       .replace(' ', 'T')
       .slice(0, 7);
-    this.monthlyForm.patchValue({
+    this.movementForm.patchValue({
       yearMonth: value
     });
   }
@@ -46,19 +47,19 @@ export class MontlyRecord {
   //登録ボタンが押されたときに実行される
   onSubmit() {
     this.submitted = true;
-    if (this.monthlyForm.invalid) {
+    if (this.movementForm.invalid) {
       return;
     }
     const request = {
-      mileage: Number(this.monthlyForm.value.mileage),
-      afe: Number(this.monthlyForm.value.afe),
-      yearMonth: String(this.monthlyForm.value.yearMonth)
+      mileage: Number(this.movementForm.value.mileage),
+      afe: Number(this.movementForm.value.afe),
+      yearMonth: String(this.movementForm.value.yearMonth)
     };
 
-    this.monthlyRecordService.postMonthlyRecords(request).subscribe({
+    this.monthlyRecordService.postMovementRecords(request).subscribe({
       next: () => {
         alert('登録が完了しました');
-        this.monthlyForm.reset();
+        this.movementForm.reset();
         this.dialogRef.close(true);
       },
       error: (err) => {

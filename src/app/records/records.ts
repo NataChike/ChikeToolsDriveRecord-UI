@@ -1,7 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
-import { RouterLink, RouterOutlet } from '@angular/router';
-import { MontlyRecord } from './montly-record/montly-record';
+import { MovementRecord } from './movement-record/movement-record';
 import { FuelRecord } from './fuel-record/fuel-record';
 import { OilRecord } from './oil-record/oil-record';
 import { OtherCostRecord } from './other-cost-record/other-cost-record';
@@ -16,8 +15,8 @@ import { PlaceRecord } from './place-record/place-record';
 export class Records {
   private dialog = inject(MatDialog);
 
-  openMonthlyRecord() {
-    this.dialog.open(MontlyRecord, {
+  openMovementRecord() {
+    this.dialog.open(MovementRecord, {
       width: '450px'
     });
   }
