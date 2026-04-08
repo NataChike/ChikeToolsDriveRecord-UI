@@ -57,6 +57,27 @@ export class PlaceRecord implements AfterViewInit {
       { maxZoom: 18 }
     ).addTo(this.miniMap);
 
+    // ⭐ 地図クリックイベント
+    this.miniMap.on("click", (e: L.LeafletMouseEvent) => {
+
+      const lat = e.latlng.lat;
+      const lon = e.latlng.lng;
+
+      this.updateMiniMap(lat, lon);
+
+      // 住所取得
+      this.placeRecordService
+        .getAddressFromLatLng(lat, lon)
+        .subscribe(address => {
+
+          this.placeForm.patchValue({
+            address: address
+          });
+
+        });
+
+    });
+
   }
 
   updateMiniMap(lat: number, lon: number) {

@@ -1,6 +1,6 @@
 import { HttpClient, HttpParams } from "@angular/common/http";
 import { effect, inject, Injectable, signal } from "@angular/core";
-import { Observable, tap, switchMap } from "rxjs";
+import { Observable, tap, switchMap, map } from "rxjs";
 import { RangeService } from "./range.service";
 
 export interface PlaceRecord {
@@ -104,6 +104,19 @@ export class PlaceRecordService {
             .set("format", "json");
 
         return this.http.get<any>(url, { params });
+
+    }
+
+    getAddressFromLatLng(lat: number, lon: number): Observable<string> {
+
+        return this.reverseGeocode(lat, lon).pipe(
+            map((res: any) => {
+
+                // display_name は完全住所
+                return res.display_name ?? "";
+
+            })
+        );
 
     }
 
