@@ -1,19 +1,27 @@
-import { Component, AfterViewInit, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { FormGroup, FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
-import { debounceTime } from 'rxjs';
-import * as L from 'leaflet';
+import { MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { PlaceRecordService } from '../../services/place-record.service';
 
 @Component({
   selector: 'app-place-record',
-  standalone: true,
-  imports: [ReactiveFormsModule],
+  imports: [
+    ReactiveFormsModule,
+    MatDialogModule
+  ],
   templateUrl: './place-record.html',
-  styleUrl: './place-record.css',
+  styleUrls: [
+    './place-record.css',
+    './../../assets/styles/record.css',
+    './../../assets/styles/modal.css'
+  ]
 })
-export class PlaceRecord implements AfterViewInit {
+export class PlaceRecord {
 
-  private placeRecordService = inject(PlaceRecordService);
+  private readonly placeRecordService = inject(PlaceRecordService);
+  private readonly dialogRef = inject(MatDialogRef<PlaceRecord>);
+
+  submitted = false;
 
   placeForm = new FormGroup({
     name: new FormControl('', Validators.required),
@@ -21,79 +29,7 @@ export class PlaceRecord implements AfterViewInit {
     date: new FormControl('', Validators.required)
   });
 
-  miniMap!: L.Map;
-  marker!: L.Marker;
-
-  ngAfterViewInit() {
-    this.initMiniMap();
-
-    this.placeForm.get('address')?.valueChanges
-      .pipe(debounceTime(800))
-      .subscribe(address => {
-
-        if (!address) return;
-
-        this.placeRecordService
-          .geocodeAddress(address)
-          .subscribe((res: any[]) => {
-
-            if (!res.length) return;
-
-            const lat = Number(res[0].lat);
-            const lon = Number(res[0].lon);
-
-            this.updateMiniMap(lat, lon);
-          });
-
-      });
-  }
-
-  initMiniMap() {
-
-    this.miniMap = L.map('miniMap').setView([35.681236, 139.767125], 13);
-
-    L.tileLayer(
-      'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
-      { maxZoom: 18 }
-    ).addTo(this.miniMap);
-
-    // ⭐ 地図クリックイベント
-    this.miniMap.on("click", (e: L.LeafletMouseEvent) => {
-
-      const lat = e.latlng.lat;
-      const lon = e.latlng.lng;
-
-      this.updateMiniMap(lat, lon);
-
-      // 住所取得
-      this.placeRecordService
-        .getAddressFromLatLng(lat, lon)
-        .subscribe(address => {
-
-          this.placeForm.patchValue({
-            address: address
-          });
-
-        });
-
-    });
-
-  }
-
-  updateMiniMap(lat: number, lon: number) {
-
-    this.miniMap.setView([lat, lon], 15);
-
-    if (this.marker) {
-      this.marker.remove();
-    }
-
-    this.marker = L.marker([lat, lon])
-      .addTo(this.miniMap);
-
-  }
-
-  // 今日ボタン
+  // 今日の日付
   setToday() {
 
     const today = new Date();
@@ -109,28 +45,52 @@ export class PlaceRecord implements AfterViewInit {
 
   }
 
-  // 登録ボタン
+  // 登録
   onSubmit() {
 
-    if (this.placeForm.invalid) return;
+    this.submitted = true;
 
-    const { name, address, date } = this.placeForm.value;
+    if (this.placeForm.invalid) {
+      return;
+    }
+
+    const v = this.placeForm.value;
 
     this.placeRecordService
       .createPlaceRecordFromAddress(
-        name!,
-        address!,
-        date!
+        String(v.name),
+        String(v.address),
+        String(v.date)
       )
       .subscribe({
+
         next: () => {
-          console.log("登録成功");
+
+          alert("訪問場所を登録しました");
+
           this.placeForm.reset();
+
+          // モーダル閉じる
+          this.dialogRef.close(true);
+
         },
+
         error: (err) => {
-          console.error("登録失敗", err);
+
+          console.error(err);
+
+          alert("登録に失敗しました");
+
         }
+
       });
+
+  }
+
+  // 閉じる
+  close() {
+
+    this.dialogRef.close();
 
   }
 

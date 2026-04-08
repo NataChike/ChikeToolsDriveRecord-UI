@@ -1,7 +1,9 @@
 import { HttpClient, HttpParams } from "@angular/common/http";
 import { effect, inject, Injectable, signal } from "@angular/core";
-import { Observable, tap, switchMap, map } from "rxjs";
+import { Observable, tap, switchMap } from "rxjs";
 import { RangeService } from "./range.service";
+
+import * as turf from "@turf/turf";
 
 export interface PlaceRecord {
     name: string;
@@ -33,7 +35,14 @@ export class PlaceRecordService {
     records = signal<PlaceRecord[]>([]);
     refresh = signal(0);
 
+    // GeoJSON保持
+    japanGeoJson: any;
+
     constructor() {
+
+        // GeoJSONロード
+        this.http.get("assets/japan.geojson")
+            .subscribe(data => this.japanGeoJson = data);
 
         effect(() => {
 
@@ -94,32 +103,32 @@ export class PlaceRecordService {
 
     }
 
-    reverseGeocode(lat: number, lon: number): Observable<any> {
+    /**
+     * 緯度経度から都道府県取得（GeoJSON判定）
+     */
+    getPrefectureFromLatLng(lat: number, lon: number): string {
 
-        const url = "https://nominatim.openstreetmap.org/reverse";
+        if (!this.japanGeoJson) return "";
 
-        let params = new HttpParams()
-            .set("lat", lat)
-            .set("lon", lon)
-            .set("format", "json");
+        const point = turf.point([lon, lat]);
 
-        return this.http.get<any>(url, { params });
+        for (const feature of this.japanGeoJson.features) {
 
-    }
+            if (turf.booleanPointInPolygon(point, feature)) {
 
-    getAddressFromLatLng(lat: number, lon: number): Observable<string> {
+                return feature.properties.name;
 
-        return this.reverseGeocode(lat, lon).pipe(
-            map((res: any) => {
+            }
 
-                // display_name は完全住所
-                return res.display_name ?? "";
+        }
 
-            })
-        );
+        return "";
 
     }
 
+    /**
+     * 住所 → 緯度経度 → 都道府県判定 → 登録
+     */
     createPlaceRecordFromAddress(
         name: string,
         address: string,
@@ -137,26 +146,19 @@ export class PlaceRecordService {
                 const lat = Number(geo[0].lat);
                 const lon = Number(geo[0].lon);
 
-                return this.reverseGeocode(lat, lon).pipe(
+                // GeoJSONから都道府県取得
+                const pref = this.getPrefectureFromLatLng(lat, lon);
 
-                    switchMap((rev: any) => {
-                        console.log(rev.address);
-                        const pref = rev.address?.state ?? rev.address?.prefecture ?? "";
+                const record: PlaceRecord = {
+                    name: name,
+                    address: address,
+                    prefecture: pref,
+                    latitude: lat,
+                    longitude: lon,
+                    date: date
+                };
 
-                        const record: PlaceRecord = {
-                            name: name,
-                            address: address,
-                            prefecture: pref,
-                            latitude: lat,
-                            longitude: lon,
-                            date: date
-                        };
-
-                        return this.postPlaceRecords(record);
-
-                    })
-
-                );
+                return this.postPlaceRecords(record);
 
             })
 
