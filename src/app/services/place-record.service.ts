@@ -33,13 +33,13 @@ export class PlaceRecordService {
     records = signal<PlaceRecord[]>([]);
     refresh = signal(0);
     // 都道府県ポリゴン
-    private japanGeoJson: any;
+    private prefecturesGeoJson: any;
 
     constructor() {
 
         // GeoJSONロード
-        this.http.get("assets/japan.geojson")
-            .subscribe(data => this.japanGeoJson = data);
+        this.http.get('json/prefectures.geojson')
+            .subscribe(data => this.prefecturesGeoJson = data);
 
         effect(() => {
 
@@ -125,13 +125,13 @@ export class PlaceRecordService {
      */
     getPrefectureFromLatLng(lat: number, lon: number): string {
 
-        if (!this.japanGeoJson) {
+        if (!this.prefecturesGeoJson) {
             return "";
         }
 
         const point = turf.point([lon, lat]);
 
-        for (const feature of this.japanGeoJson.features) {
+        for (const feature of this.prefecturesGeoJson.features) {
 
             const polygon = feature;
 
