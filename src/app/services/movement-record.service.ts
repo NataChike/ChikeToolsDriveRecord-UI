@@ -11,7 +11,7 @@ export class MovementRecordService {
     private rangeService = inject(RangeService);
 
     // このサービスは、`this.http` を介して HTTP リクエストを実行できるようになりました。
-    private apiUrl = "/api/drive-record/monthly-records"
+    private apiUrl = "/api/drive-record/movement-records"
     records = signal<MovementRecordRes[]>([]);
     refresh = signal(0);
     constructor() {

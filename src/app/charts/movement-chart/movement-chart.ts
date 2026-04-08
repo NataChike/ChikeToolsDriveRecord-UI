@@ -19,7 +19,7 @@ Chart.register(...registerables);
 })
 export class MovementChart implements OnDestroy {
 
-  @ViewChild('driveChart')
+  @ViewChild('movementChart')
   private chartCanvas!: ElementRef<HTMLCanvasElement>;
 
   private movementRecordService = inject(MovementRecordService);

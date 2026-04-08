@@ -18,7 +18,7 @@ import { MovementRecordReq } from '../../models/movement-record/movement-record-
   ]
 })
 export class MovementRecord {
-  private readonly monthlyRecordService = inject(MovementRecordService);
+  private readonly movementRecordService = inject(MovementRecordService);
   private readonly dialogRef = inject(MatDialogRef<MovementRecordReq>);
   submitted: boolean = false;
 
@@ -56,7 +56,7 @@ export class MovementRecord {
       yearMonth: String(this.movementForm.value.yearMonth)
     };
 
-    this.monthlyRecordService.postMovementRecords(request).subscribe({
+    this.movementRecordService.postMovementRecords(request).subscribe({
       next: () => {
         alert('登録が完了しました');
         this.movementForm.reset();
