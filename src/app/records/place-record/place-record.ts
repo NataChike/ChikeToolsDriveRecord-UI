@@ -13,7 +13,11 @@ import { MatDialogModule, MatDialogRef } from '@angular/material/dialog';
     MatDialogModule,
   ],
   templateUrl: './place-record.html',
-  styleUrl: './place-record.css',
+    styleUrls: [
+    './place-record.css',
+    './../../assets/styles/record.css',
+    './../../assets/styles/modal.css'
+  ]
 })
 export class PlaceRecord implements AfterViewInit {
 
