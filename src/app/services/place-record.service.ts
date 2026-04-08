@@ -1,8 +1,9 @@
-import { Injectable, inject } from "@angular/core";
+import { Injectable, effect, inject, signal } from "@angular/core";
 import { HttpClient, HttpParams } from "@angular/common/http";
-import { Observable, switchMap, map } from "rxjs";
+import { Observable, switchMap, map, tap } from "rxjs";
 
 import * as turf from "@turf/turf";
+import { RangeService } from "./range.service";
 
 export interface PlaceRecord {
     name: string;
@@ -12,30 +13,70 @@ export interface PlaceRecord {
     longitude: number;
     date: string;
 }
-
+export interface Place {
+    id: number;
+    name: string;
+    address: string;
+    prefecture: string;
+    latitude: number;
+    longitude: number;
+    date: string;
+}
 @Injectable({
     providedIn: "root"
 })
 export class PlaceRecordService {
 
     private http = inject(HttpClient);
-
+    private rangeService = inject(RangeService);
     private apiUrl = "/api/drive-record/place-records";
-
+    records = signal<PlaceRecord[]>([]);
+    refresh = signal(0);
     // 都道府県ポリゴン
     private japanGeoJson: any;
 
     constructor() {
 
-        // GeoJSON読み込み
-        this.http
-            .get("assets/japan.geojson")
-            .subscribe(data => {
-                this.japanGeoJson = data;
-            });
+        // GeoJSONロード
+        this.http.get("assets/japan.geojson")
+            .subscribe(data => this.japanGeoJson = data);
+
+        effect(() => {
+
+            const from = this.rangeService.from();
+            const to = this.rangeService.to();
+            this.refresh();
+
+            if (!from || !to) return;
+
+            this.loadMonthlyRecords(from, to).subscribe();
+
+        });
 
     }
 
+    loadMonthlyRecords(from: string, to: string): Observable<Place[]> {
+
+        let params = new HttpParams()
+            .set("from", `${from}-01`)
+            .set("to", `${to}-01`);
+
+        return this.http.get<Place[]>(this.apiUrl, { params })
+            .pipe(tap(data => this.records.set(data)));
+
+    }
+    loadMonthlyRecordsByPrefecture(from: string, to: string, pref: string): Observable<Place[]> {
+
+        let params = new HttpParams()
+            .set("from", `${from}-01`)
+            .set("to", `${to}-01`);
+
+        return this.http.get<Place[]>(
+            `${this.apiUrl}/prefecture/${pref}`,
+            { params }
+        ).pipe(tap(data => this.records.set(data)));
+
+    }
     /**
      * 住所 → 緯度経度
      */

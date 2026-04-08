@@ -8,7 +8,10 @@ import { MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 @Component({
   selector: 'app-place-record',
   standalone: true,
-  imports: [ReactiveFormsModule],
+    imports: [
+    ReactiveFormsModule,
+    MatDialogModule,
+  ],
   templateUrl: './place-record.html',
   styleUrl: './place-record.css',
 })
