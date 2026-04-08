@@ -5,6 +5,7 @@ import { MontlyRecord } from './montly-record/montly-record';
 import { FuelRecord } from './fuel-record/fuel-record';
 import { OilRecord } from './oil-record/oil-record';
 import { OtherCostRecord } from './other-cost-record/other-cost-record';
+import { PlaceRecord } from './place-record/place-record';
 
 @Component({
   selector: 'app-records',
@@ -29,6 +30,12 @@ export class Records {
 
   openOilRecord() {
     this.dialog.open(OilRecord, {
+      width: '450px'
+    });
+  }
+
+  openPlaceRecord(){
+    this.dialog.open(PlaceRecord, {
       width: '450px'
     });
   }

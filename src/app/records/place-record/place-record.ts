@@ -1,34 +1,116 @@
-import { Component } from '@angular/core';
+import { Component, AfterViewInit, inject } from '@angular/core';
 import { FormGroup, FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
+import { debounceTime } from 'rxjs';
+import * as L from 'leaflet';
+import { PlaceRecordService } from '../../services/place-record.service';
 
 @Component({
   selector: 'app-place-record',
+  standalone: true,
   imports: [ReactiveFormsModule],
   templateUrl: './place-record.html',
   styleUrl: './place-record.css',
 })
-export class PlaceRecord {
+export class PlaceRecord implements AfterViewInit {
+
+  private placeRecordService = inject(PlaceRecordService);
+
   placeForm = new FormGroup({
     name: new FormControl('', Validators.required),
     address: new FormControl('', Validators.required),
     date: new FormControl('', Validators.required)
-  })
+  });
 
-  //今日の日付が登録できるボタン
+  miniMap!: L.Map;
+  marker!: L.Marker;
+
+  ngAfterViewInit() {
+    this.initMiniMap();
+
+    this.placeForm.get('address')?.valueChanges
+      .pipe(debounceTime(800))
+      .subscribe(address => {
+
+        if (!address) return;
+
+        this.placeRecordService
+          .geocodeAddress(address)
+          .subscribe((res: any[]) => {
+
+            if (!res.length) return;
+
+            const lat = Number(res[0].lat);
+            const lon = Number(res[0].lon);
+
+            this.updateMiniMap(lat, lon);
+          });
+
+      });
+  }
+
+  initMiniMap() {
+
+    this.miniMap = L.map('miniMap').setView([35.681236, 139.767125], 13);
+
+    L.tileLayer(
+      'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+      { maxZoom: 18 }
+    ).addTo(this.miniMap);
+
+  }
+
+  updateMiniMap(lat: number, lon: number) {
+
+    this.miniMap.setView([lat, lon], 15);
+
+    if (this.marker) {
+      this.marker.remove();
+    }
+
+    this.marker = L.marker([lat, lon])
+      .addTo(this.miniMap);
+
+  }
+
+  // 今日ボタン
   setToday() {
+
     const today = new Date();
+
     const value = today
       .toLocaleString('sv-SE', { timeZone: 'Asia/Tokyo' })
       .replace(' ', 'T')
       .slice(0, 10);
+
     this.placeForm.patchValue({
       date: value
     });
+
   }
 
-  //登録ボタンが押されたときに実行される
+  // 登録ボタン
   onSubmit() {
-    // TODO: Use EventEmitter with form value
-    console.warn(this.placeForm.value);
+
+    if (this.placeForm.invalid) return;
+
+    const { name, address, date } = this.placeForm.value;
+
+    this.placeRecordService
+      .createPlaceRecordFromAddress(
+        name!,
+        address!,
+        date!
+      )
+      .subscribe({
+        next: () => {
+          console.log("登録成功");
+          this.placeForm.reset();
+        },
+        error: (err) => {
+          console.error("登録失敗", err);
+        }
+      });
+
   }
+
 }
