@@ -18,6 +18,7 @@ export class MapPage implements OnDestroy, AfterViewInit {
   map!: L.Map
   geoLayer!: L.GeoJSON
   previousMarker: L.Marker | null = null
+  geoJsonData: any
   placeList: PlaceRecordRes[] = []
   selectedPlace: PlaceRecordRes | null = null
   visitedPrefectures = new Set<string>()
@@ -36,8 +37,8 @@ export class MapPage implements OnDestroy, AfterViewInit {
   })
 
   ngAfterViewInit(): void {
-      this.initMap()
-      this.loadPrefectureGeoJson()
+    this.initMap()
+    this.loadPrefectureGeoJson()
   }
 
   constructor(
@@ -52,6 +53,7 @@ export class MapPage implements OnDestroy, AfterViewInit {
       if (records.length === 0) return;
 
       this.loadPlaces()
+      this.createPrefectureLayer()
     });
   }
 
@@ -75,6 +77,8 @@ export class MapPage implements OnDestroy, AfterViewInit {
    */
   loadPlaces() {
     const places = this.placeRecordService.records()
+    this.markerMap.forEach(m => m.remove())
+    this.markerMap.clear()
     this.placeList = places
     places.forEach(p => {
       const marker = L.marker(
@@ -106,30 +110,43 @@ export class MapPage implements OnDestroy, AfterViewInit {
     this.http.get('json/prefectures.geojson')
       .subscribe({
         next: (geo: any) => {
-          this.geoLayer = L.geoJSON(geo, {
-            style: (feature: any) =>
-              this.getPrefectureStyle(feature),
-            onEachFeature: (_: any, layer: any) => {
-              layer.on('click', () => {
-                const bounds = layer.getBounds()
-                this.map.fitBounds(bounds)
-              })
-              layer.on('mouseover', () => {
-                layer.setStyle({
-                  weight: 3,
-                  color: "#000"
-                })
-              })
-              layer.on('mouseout', () => {
-                this.geoLayer.resetStyle(layer)
-              })
-            }
-          }).addTo(this.map)
+          this.geoJsonData = geo
+          this.createPrefectureLayer()
         },
         error: (err) => {
           console.error("GeoJSON load error:", err)
         }
       })
+
+  }
+
+  /**
+   * 都道府県レイヤーを作成
+   * @returns 
+   */
+  createPrefectureLayer() {
+    if (!this.geoJsonData) return
+    this.geoLayer = L.geoJSON(this.geoJsonData, {
+      style: (feature: any) =>
+        this.getPrefectureStyle(feature),
+      onEachFeature: (_: any, layer: any) => {
+        layer.on('click', () => {
+          const bounds = layer.getBounds()
+          this.map.fitBounds(bounds)
+        })
+
+        layer.on('mouseover', () => {
+          layer.setStyle({
+            weight: 3,
+            color: "#000"
+          })
+        })
+
+        layer.on('mouseout', () => {
+          this.geoLayer.resetStyle(layer)
+        })
+      }
+    }).addTo(this.map)
   }
 
   /**
