@@ -51,8 +51,9 @@ export class MapPage implements OnDestroy, AfterViewInit {
   ) {
     //最初にeffectを登録（常にsignalを監視）
     effect(() => {
-      if (!this.isMapReady) return
+
       const records = this.placeRecordService.records();
+        if (!this.map || !this.markerLayer) return
       this.updateStats(records);
       this.updateMarkers(records);
       this.updatePrefectureStyle();
