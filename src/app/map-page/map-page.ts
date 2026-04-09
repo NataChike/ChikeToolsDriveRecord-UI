@@ -1,6 +1,5 @@
 import { AfterViewInit, Component, effect, OnDestroy } from '@angular/core'
 import { DatePipe } from '@angular/common'
-import { ChangeDetectorRef } from '@angular/core'
 import * as L from 'leaflet'
 import { HttpClient } from '@angular/common/http'
 
@@ -46,12 +45,10 @@ export class MapPage implements OnDestroy, AfterViewInit {
     private http: HttpClient,
     private placeRecordService: PlaceRecordService,
     private statsService: PlaceStatsService,
-    private cd: ChangeDetectorRef
   ) {
     //最初にeffectを登録（常にsignalを監視）
     effect(() => {
       const records = this.placeRecordService.records();
-      if (records.length === 0) return;
 
       this.placeList = records;
       this.updateStats(records);
@@ -64,6 +61,7 @@ export class MapPage implements OnDestroy, AfterViewInit {
    * マップの初期化
    */
   initMap() {
+    console.log("マップ初期化");
     const japanBounds = L.latLngBounds(
       [24.0, 122.0],
       [46.0, 146.0]
@@ -79,6 +77,7 @@ export class MapPage implements OnDestroy, AfterViewInit {
    * 訪問場所をロードしてマーカーをマップにセット
    */
   updateStats(places: PlaceRecordRes[]) {
+    console.log("統計更新");
     this.visitedPrefectures =
       this.statsService.getVisitedPrefectures(places)
     this.visitedCount =
@@ -91,11 +90,11 @@ export class MapPage implements OnDestroy, AfterViewInit {
    * GeOJsonを読み込みマップに反映
    */
   loadPrefectureGeoJson() {
+    console.log("json読込");
     this.http.get('json/prefectures.geojson')
       .subscribe({
         next: (geo: any) => {
           this.geoJsonData = geo
-          this.createPrefectureLayer()
         },
         error: (err) => {
           console.error("GeoJSON load error:", err)
@@ -105,7 +104,7 @@ export class MapPage implements OnDestroy, AfterViewInit {
   }
 
   updateMarkers(places: PlaceRecordRes[]) {
-
+    console.log("マーカー更新");
     // 既存マーカー削除
     this.markerMap.forEach(marker => marker.remove())
     this.markerMap.clear()
@@ -134,6 +133,7 @@ export class MapPage implements OnDestroy, AfterViewInit {
    * @returns 
    */
   createPrefectureLayer() {
+    console.log("都道府県レイヤー作成");
     if (!this.geoJsonData) return
     if (this.geoLayer) {
       this.map.removeLayer(this.geoLayer)
@@ -167,6 +167,7 @@ export class MapPage implements OnDestroy, AfterViewInit {
    * @returns 
    */
   getPrefectureStyle(feature: any) {
+    console.log("地図のスタイル設定");
     const pref = feature.properties.name
     const visited =
       this.visitedPrefectures.has(pref)
@@ -181,7 +182,7 @@ export class MapPage implements OnDestroy, AfterViewInit {
   }
 
   updatePrefectureStyle() {
-
+    console.log("地図のスタイル更新");
     if (!this.geoLayer) return
 
     this.geoLayer.setStyle((feature: any) =>
@@ -195,6 +196,7 @@ export class MapPage implements OnDestroy, AfterViewInit {
    * @returns 
    */
   selectPlace(place: PlaceRecordRes) {
+    console.log("マーカーが選択された");
     const marker =
       this.markerMap.get(place.id)
     if (!marker) return
