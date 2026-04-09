@@ -110,28 +110,21 @@ export class MapPage implements OnDestroy, AfterViewInit {
   }
 
   updateMarkers(places: PlaceRecordRes[]) {
-
-    console.log("マーカー更新");
     if (!this.markerLayer) return
     // 全削除（これだけでOK）
     this.markerLayer.clearLayers()
-
     places.forEach(p => {
-
       const marker = L.marker(
         [p.latitude, p.longitude],
         { icon: this.normalIcon }
       )
         .bindPopup(p.name)
-
+        ; (marker as any).place = p
       marker.on("click", () => {
         this.selectPlace(p)
       })
-
       marker.addTo(this.markerLayer)
-
     })
-
   }
   /**
    * 都道府県レイヤーを作成
@@ -201,16 +194,20 @@ export class MapPage implements OnDestroy, AfterViewInit {
    * @returns 
    */
   selectPlace(place: PlaceRecordRes) {
-    console.log("マーカーが選択された");
     this.selectedPlace = place
-    const marker =
-      this.markerMap.get(place.id)
-    if (!marker) return
-    console.log("マーカーはある！");
-    marker.setIcon(this.selectedIcon)
-    marker.openPopup()
-    this.map.panTo(marker.getLatLng())
-    this.cd.detectChanges();
+    if (!this.markerLayer) return
+    this.markerLayer.eachLayer((layer: any) => {
+      if (!layer.getLatLng) return
+      const p = layer.place
+      if (!p) return
+      layer.setIcon(this.normalIcon)
+      if (p.id === place.id) {
+        layer.setIcon(this.selectedIcon)
+        layer.openPopup()
+        this.map.panTo(layer.getLatLng())
+        this.cd.detectChanges()
+      }
+    })
   }
 
   /**
