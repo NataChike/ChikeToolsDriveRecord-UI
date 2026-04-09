@@ -36,7 +36,8 @@ export class MapPage implements OnDestroy, AfterViewInit {
   })
 
   ngAfterViewInit(): void {
-
+      this.initMap()
+      this.loadPrefectureGeoJson()
   }
 
   constructor(
@@ -49,8 +50,7 @@ export class MapPage implements OnDestroy, AfterViewInit {
     effect(() => {
       const records = this.placeRecordService.records();
       if (records.length === 0) return;
-      this.initMap()
-      this.loadPrefectureGeoJson()
+
       this.loadPlaces()
     });
   }
