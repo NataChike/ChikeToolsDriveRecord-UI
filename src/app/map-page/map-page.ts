@@ -53,7 +53,7 @@ export class MapPage implements OnDestroy, AfterViewInit {
     effect(() => {
 
       const records = this.placeRecordService.records();
-        if (!this.map || !this.markerLayer) return
+      if (!this.map || !this.markerLayer) return
       this.updateStats(records);
       this.updateMarkers(records);
       this.updatePrefectureStyle();
@@ -120,7 +120,9 @@ export class MapPage implements OnDestroy, AfterViewInit {
         [p.latitude, p.longitude],
         { icon: this.normalIcon }
       ).bindPopup(p.name)
-      marker.on("click", () => {
+        ; (marker as any).place = p
+      marker.on("click", (e) => {
+        console.log((e.target as any).place)
         this.selectPlace(p)
       })
       marker.addTo(this.markerLayer)
