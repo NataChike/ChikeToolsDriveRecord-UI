@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, effect, OnDestroy } from '@angular/core'
+import { AfterViewInit, ChangeDetectorRef, Component, effect, OnDestroy } from '@angular/core'
 import { DatePipe } from '@angular/common'
 import * as L from 'leaflet'
 import { HttpClient } from '@angular/common/http'
@@ -44,6 +44,7 @@ export class MapPage implements OnDestroy, AfterViewInit {
     private http: HttpClient,
     private placeRecordService: PlaceRecordService,
     private statsService: PlaceStatsService,
+    private cd: ChangeDetectorRef
   ) {
     //最初にeffectを登録（常にsignalを監視）
     effect(() => {
@@ -56,6 +57,7 @@ export class MapPage implements OnDestroy, AfterViewInit {
       console.log("訪問場所リスト更新")
       console.log(records);
       this.placeList = records;
+      this.cd.detectChanges();
     });
   }
 
