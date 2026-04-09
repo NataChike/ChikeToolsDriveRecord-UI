@@ -14,7 +14,7 @@ import { PlaceRecordRes } from '../models/place-record/place-record-res.model'
   templateUrl: './map-page.html',
   styleUrl: './map-page.css',
 })
-export class MapPage implements OnDestroy, AfterViewInit{
+export class MapPage implements OnDestroy, AfterViewInit {
   map!: L.Map
   geoLayer!: L.GeoJSON
   previousMarker: L.Marker | null = null
@@ -36,7 +36,7 @@ export class MapPage implements OnDestroy, AfterViewInit{
   })
 
   ngAfterViewInit(): void {
-    this.initMap()
+
   }
 
   constructor(
@@ -49,8 +49,9 @@ export class MapPage implements OnDestroy, AfterViewInit{
     effect(() => {
       const records = this.placeRecordService.records();
       if (records.length === 0) return;
-      this.loadPlaces()
+      this.initMap()
       this.loadPrefectureGeoJson()
+      this.loadPlaces()
     });
   }
 
