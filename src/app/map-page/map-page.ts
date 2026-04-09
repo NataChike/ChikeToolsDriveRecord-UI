@@ -37,8 +37,13 @@ export class MapPage implements OnDestroy, AfterViewInit {
   })
 
   ngAfterViewInit(): void {
+<<<<<<< HEAD
     this.initMap()
     this.loadPrefectureGeoJson()
+=======
+      this.initMap()
+      this.loadPrefectureGeoJson()
+>>>>>>> 6e547580dff36b95468dc65aae3d99b8f16b55bd
   }
 
   constructor(
