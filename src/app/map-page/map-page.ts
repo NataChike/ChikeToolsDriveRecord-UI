@@ -17,6 +17,7 @@ import { PlaceRecordRes } from '../models/place-record/place-record-res.model'
 export class MapPage implements OnDestroy {
   map!: L.Map
   geoLayer!: L.GeoJSON
+  previousMarker: L.Marker | null = null
   placeList: PlaceRecordRes[] = []
   selectedPlace: PlaceRecordRes | null = null
   visitedPrefectures = new Set<string>()
@@ -144,32 +145,23 @@ export class MapPage implements OnDestroy {
     }
   }
 
-  // loadPrefecturePlaces(pref: string) {
-  //   this.placeRecordService
-  //     .loadMonthlyRecordsByPrefecture(
-  //       "2025-01",
-  //       "2026-12",
-  //       pref
-  //     )
-  //     .subscribe((res: PlaceRecordRes[]) => {
-  //       this.placeList = res
-  //     })
-  // }
-
   /**
    * マーカーが選択されたときの処理
    * @param place 
    * @returns 
    */
   selectPlace(place: PlaceRecordRes) {
-    this.selectedPlace = place
     const marker =
       this.markerMap.get(place.id)
     if (!marker) return
+    if (this.previousMarker) {
+      this.previousMarker.setIcon(this.normalIcon)
+    }
     marker.setIcon(this.selectedIcon)
     marker.openPopup()
     this.map.panTo(marker.getLatLng())
-    this.cd.detectChanges()
+    this.previousMarker = marker
+    this.selectedPlace = place
   }
 
   /**
