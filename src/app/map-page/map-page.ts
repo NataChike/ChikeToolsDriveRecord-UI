@@ -39,6 +39,7 @@ export class MapPage implements OnDestroy, AfterViewInit {
   ngAfterViewInit(): void {
     this.initMap()
     this.loadPrefectureGeoJson()
+    this.createPrefectureLayer()
   }
 
   constructor(
@@ -52,8 +53,9 @@ export class MapPage implements OnDestroy, AfterViewInit {
       const records = this.placeRecordService.records();
       if (records.length === 0) return;
 
-      this.loadPlaces()
-      this.createPrefectureLayer()
+      this.loadPlaces(records)
+      this.updateMarkers(records)
+      this.updatePrefectureStyle()
     });
   }
 
@@ -75,8 +77,7 @@ export class MapPage implements OnDestroy, AfterViewInit {
   /**
    * 訪問場所をロードしてマーカーをマップにセット
    */
-  loadPlaces() {
-    const places = this.placeRecordService.records()
+  loadPlaces(places: PlaceRecordRes[]) {
     this.markerMap.forEach(m => m.remove())
     this.markerMap.clear()
     this.placeList = places
@@ -120,12 +121,40 @@ export class MapPage implements OnDestroy, AfterViewInit {
 
   }
 
+  updateMarkers(places: PlaceRecordRes[]) {
+
+    // 既存マーカー削除
+    this.markerMap.forEach(marker => marker.remove())
+    this.markerMap.clear()
+
+    // 新しいマーカー作成
+    places.forEach(p => {
+
+      const marker = L.marker(
+        [p.latitude, p.longitude],
+        { icon: this.normalIcon }
+      )
+        .addTo(this.map)
+        .bindPopup(p.name)
+
+      marker.on("click", () => {
+        this.selectPlace(p)
+      })
+
+      this.markerMap.set(p.id, marker)
+
+    })
+
+  }
   /**
    * 都道府県レイヤーを作成
    * @returns 
    */
   createPrefectureLayer() {
     if (!this.geoJsonData) return
+    if (this.geoLayer) {
+      this.map.removeLayer(this.geoLayer)
+    }
     this.geoLayer = L.geoJSON(this.geoJsonData, {
       style: (feature: any) =>
         this.getPrefectureStyle(feature),
@@ -168,6 +197,15 @@ export class MapPage implements OnDestroy, AfterViewInit {
     }
   }
 
+  updatePrefectureStyle() {
+
+    if (!this.geoLayer) return
+
+    this.geoLayer.setStyle((feature: any) =>
+      this.getPrefectureStyle(feature)
+    )
+
+  }
   /**
    * マーカーが選択されたときの処理
    * @param place 
