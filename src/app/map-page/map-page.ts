@@ -121,9 +121,7 @@ export class MapPage implements OnDestroy, AfterViewInit {
         .bindPopup(p.name)
         ; (marker as any).place = p
       marker.on("click", (e) => {
-        this.selectPlace(p)
         const place = (e.target as any).place
-
         this.selectPlace(place)
       })
       marker.addTo(this.markerLayer)
