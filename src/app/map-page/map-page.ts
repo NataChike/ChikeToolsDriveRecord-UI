@@ -111,23 +111,21 @@ export class MapPage implements OnDestroy, AfterViewInit {
 
   updateMarkers(places: PlaceRecordRes[]) {
     if (!this.markerLayer) return
-    // 全削除（これだけでOK）
     this.markerLayer.clearLayers()
+    this.markerMap.clear()
     places.forEach(p => {
       const marker = L.marker(
         [p.latitude, p.longitude],
         { icon: this.normalIcon }
-      )
-        .bindPopup(p.name)
-        ; (marker as any).place = p
-      marker.on("click", (e) => {
-        const place = (e.target as any).place
-        this.selectPlace(place)
-        console.log("clicked:", place.id)
+      ).bindPopup(p.name)
+      marker.on("click", () => {
+        this.selectPlace(p)
       })
       marker.addTo(this.markerLayer)
+      this.markerMap.set(p.id, marker)
     })
   }
+
   /**
    * 都道府県レイヤーを作成
    * @returns 
@@ -197,19 +195,12 @@ export class MapPage implements OnDestroy, AfterViewInit {
    */
   selectPlace(place: PlaceRecordRes) {
     this.selectedPlace = place
-    this.markerLayer.eachLayer((layer: any) => {
-      console.log("layer:", layer)
-      console.log("place:", layer.place)
-      if (!(layer instanceof L.Marker)) return
-      const p = (layer as any).place
-      if (!p) return
-      layer.setIcon(this.normalIcon)
-      if (p.id === place.id) {
-        layer.setIcon(this.selectedIcon)
-        layer.openPopup()
-        this.map.panTo(layer.getLatLng())
-      }
-    })
+    this.markerMap.forEach(m => m.setIcon(this.normalIcon))
+    const marker = this.markerMap.get(place.id)
+    if (!marker) return
+    marker.setIcon(this.selectedIcon)
+    marker.openPopup()
+    this.map.panTo(marker.getLatLng())
     this.cd.detectChanges()
   }
 
