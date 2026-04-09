@@ -14,6 +14,7 @@ import { PlaceRecordRes } from '../models/place-record/place-record-res.model'
   styleUrl: './map-page.css',
 })
 export class MapPage implements OnDestroy, AfterViewInit {
+  isMapReady = false
   map!: L.Map
   geoLayer!: L.GeoJSON
   markerLayer!: L.LayerGroup
@@ -39,6 +40,7 @@ export class MapPage implements OnDestroy, AfterViewInit {
     this.initMap()
     this.markerLayer = L.layerGroup().addTo(this.map)
     this.loadPrefectureGeoJson()
+    this.isMapReady = true
   }
 
   constructor(
@@ -49,9 +51,8 @@ export class MapPage implements OnDestroy, AfterViewInit {
   ) {
     //最初にeffectを登録（常にsignalを監視）
     effect(() => {
+      if (!this.isMapReady) return
       const records = this.placeRecordService.records();
-
-
       this.updateStats(records);
       this.updateMarkers(records);
       this.updatePrefectureStyle();
