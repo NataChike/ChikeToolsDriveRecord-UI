@@ -14,7 +14,7 @@ import { PlaceRecordRes } from '../models/place-record/place-record-res.model'
   templateUrl: './map-page.html',
   styleUrl: './map-page.css',
 })
-export class MapPage implements OnDestroy {
+export class MapPage implements OnDestroy, AfterViewInit{
   map!: L.Map
   geoLayer!: L.GeoJSON
   previousMarker: L.Marker | null = null
@@ -35,6 +35,10 @@ export class MapPage implements OnDestroy {
     iconAnchor: [12, 41]
   })
 
+  ngAfterViewInit(): void {
+    this.initMap()
+  }
+
   constructor(
     private http: HttpClient,
     private placeRecordService: PlaceRecordService,
@@ -45,7 +49,6 @@ export class MapPage implements OnDestroy {
     effect(() => {
       const records = this.placeRecordService.records();
       if (records.length === 0) return;
-      this.initMap()
       this.loadPlaces()
       this.loadPrefectureGeoJson()
     });
@@ -79,8 +82,10 @@ export class MapPage implements OnDestroy {
       )
         .addTo(this.map)
         .bindPopup(p.name)
-      marker.on("click", () => {
-        this.selectPlace(p)
+        ; (marker as any).place = p
+      marker.on("click", (e) => {
+        const place = (e.target as any).place
+        this.selectPlace(place)
       })
       this.markerMap.set(p.id, marker)
     })
