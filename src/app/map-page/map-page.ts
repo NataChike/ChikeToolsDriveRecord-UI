@@ -87,7 +87,7 @@ export class MapPage implements OnDestroy, AfterViewInit {
         { icon: this.normalIcon }
       )
         .addTo(this.map)
-        .bindPopup(p.name)
+        // .bindPopup(p.name)
         ; (marker as any).place = p
       marker.on("click", (e) => {
         const place = (e.target as any).place
@@ -135,7 +135,7 @@ export class MapPage implements OnDestroy, AfterViewInit {
         { icon: this.normalIcon }
       )
         .addTo(this.map)
-        .bindPopup(p.name)
+        // .bindPopup(p.name)
 
       marker.on("click", () => {
         this.selectPlace(p)
