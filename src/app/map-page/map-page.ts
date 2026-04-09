@@ -202,7 +202,7 @@ export class MapPage implements OnDestroy, AfterViewInit {
    * @returns 
    */
   selectPlace(place: PlaceRecordRes) {
-    console.log("selectPlace id:", place.id)
+    console.log("selectPlace id:", place)
     this.selectedPlace = place
     this.markerMap.forEach(m => m.setIcon(this.normalIcon))
     const marker = this.markerMap.get(place.id)
