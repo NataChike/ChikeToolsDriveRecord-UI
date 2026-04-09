@@ -14,6 +14,10 @@ export class AuthGuard implements CanActivate {
         private router: Router,
     ) { }
 
+    /**
+     * 認証チェック
+     * @returns true : 認証済み（Topページを開く） false : 未認証（aboutページを開く）
+     */
     canActivate(): Observable<boolean | UrlTree> {
         return this.http.get('/api/drive-record/me', {
             responseType: 'text',

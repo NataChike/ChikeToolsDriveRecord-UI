@@ -6,8 +6,11 @@ import { CurrentUserRes } from "../models/current-user/current-user-res.model";
 @Injectable({ providedIn: 'root' })
 export class CurrentuserService {
     private http = inject(HttpClient);
-    // このサービスは、`this.http` を介して HTTP リクエストを実行できるようになりました。
     private apiUrl = "/api/drive-record/current-user"
+    /**
+     * ログインユーザの情報取得
+     * @returns ログインユーザの情報
+     */
     getCurrentUser(): Observable<CurrentUserRes> {
         return this.http.get<CurrentUserRes>(this.apiUrl);
     }

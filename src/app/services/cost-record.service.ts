@@ -1,6 +1,5 @@
 import { HttpClient, HttpParams } from "@angular/common/http";
 import { effect, inject, Injectable, signal } from "@angular/core";
-
 import { Observable, tap } from "rxjs";
 import { RangeService } from "./range.service";
 import { CostRecordRes } from "../models/cost-record/cost-record-res.model";
@@ -9,22 +8,22 @@ import { CostRecordRes } from "../models/cost-record/cost-record-res.model";
 export class CostRecordService {
     private http = inject(HttpClient);
     private rangeService = inject(RangeService);
-    // このサービスは、`this.http` を介して HTTP リクエストを実行できるようになりました。
     private apiUrl = "/api/drive-record/cost-records"
     records = signal<CostRecordRes[]>([]);
+    // @note 手動リロード用 refresh.update(v => v + 1);で手動リロードできる
     refresh = signal(0);
     constructor() {
         effect(() => {
             const from = this.rangeService.from();
             const to = this.rangeService.to();
-            this.refresh(); // ⭐ 依存に含める
+            this.refresh();
 
             if (!from || !to) return;
             this.loadMonthlyRecords(from, to).subscribe();
         });
     }
     /**
-     * 指定した月範囲のコスト記録を取得
+     * 指定した月範囲のコストデータを取得
      * @param from 
      * @param to 
      * @returns 

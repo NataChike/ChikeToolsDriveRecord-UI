@@ -77,7 +77,7 @@ export class PlaceRecord implements AfterViewInit {
 
       // 住所取得
       this.placeRecordService
-        .getAddressFromLatLng(lat, lon)
+        .reverseGeocode(lat, lon)
         .subscribe(address => {
 
           this.placeForm.patchValue({

@@ -9,21 +9,26 @@ import { MovementRecordReq } from "../models/movement-record/movement-record-req
 export class MovementRecordService {
     private http = inject(HttpClient);
     private rangeService = inject(RangeService);
-
-    // このサービスは、`this.http` を介して HTTP リクエストを実行できるようになりました。
     private apiUrl = "/api/drive-record/movement-records"
     records = signal<MovementRecordRes[]>([]);
+    // @note 手動リロード用 refresh.update(v => v + 1);で手動リロードできる
     refresh = signal(0);
     constructor() {
         effect(() => {
             const from = this.rangeService.from();
             const to = this.rangeService.to();
-            this.refresh(); // ⭐ 依存に含める
+            this.refresh();
 
             if (!from || !to) return;
             this.loadMonthlyRecords(from, to).subscribe();
         });
     }
+    /**
+     * 指定した月範囲の走行データを取得
+     * @param from 
+     * @param to 
+     * @returns 
+     */
     loadMonthlyRecords(from: string, to: string): Observable<MovementRecordRes[]> {
         let params = new HttpParams()
             .set("from", `${from}-01`)
@@ -32,6 +37,11 @@ export class MovementRecordService {
             .pipe(tap(data => this.records.set(data)));
     }
 
+    /**
+     * 走行データをバックエンドに送信してrefreshを更新
+     * @param record 
+     * @returns 
+     */
     postMovementRecords(record: MovementRecordReq): Observable<any> {
         return this.http.post(this.apiUrl, record).pipe(
             tap(() => this.refresh.update(v => v + 1))
