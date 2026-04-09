@@ -195,6 +195,7 @@ export class MapPage implements OnDestroy, AfterViewInit {
    */
   selectPlace(place: PlaceRecordRes) {
     this.selectedPlace = place
+    console.log(this.selectPlace);
     const marker =
       this.markerMap.get(place.id)
     if (!marker) return
