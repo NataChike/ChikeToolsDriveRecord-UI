@@ -53,7 +53,7 @@ export class MapPage implements OnDestroy, AfterViewInit {
       const records = this.placeRecordService.records();
       if (records.length === 0) return;
 
-      this.loadPlaces(records)
+      this.updateStats(records)
       this.updateMarkers(records)
       this.updatePrefectureStyle()
     });
@@ -77,31 +77,13 @@ export class MapPage implements OnDestroy, AfterViewInit {
   /**
    * 訪問場所をロードしてマーカーをマップにセット
    */
-  loadPlaces(places: PlaceRecordRes[]) {
-    this.markerMap.forEach(m => m.remove())
-    this.markerMap.clear()
-    this.placeList = places
-    places.forEach(p => {
-      const marker = L.marker(
-        [p.latitude, p.longitude],
-        { icon: this.normalIcon }
-      )
-        .addTo(this.map)
-        // .bindPopup(p.name)
-        ; (marker as any).place = p
-      marker.on("click", (e) => {
-        const place = (e.target as any).place
-        this.selectPlace(place)
-      })
-      this.markerMap.set(p.id, marker)
-    })
+  updateStats(places: PlaceRecordRes[]) {
     this.visitedPrefectures =
       this.statsService.getVisitedPrefectures(places)
     this.visitedCount =
       this.visitedPrefectures.size
     this.topPrefecture =
       this.statsService.getTopPrefecture(places)
-    this.cd.detectChanges()
   }
 
   /**
@@ -129,13 +111,13 @@ export class MapPage implements OnDestroy, AfterViewInit {
 
     // 新しいマーカー作成
     places.forEach(p => {
-
+      console.log(p);
       const marker = L.marker(
         [p.latitude, p.longitude],
         { icon: this.normalIcon }
       )
         .addTo(this.map)
-        // .bindPopup(p.name)
+        .bindPopup(p.name)
 
       marker.on("click", () => {
         this.selectPlace(p)
