@@ -119,6 +119,7 @@ export class MapPage implements OnDestroy, AfterViewInit {
     this.markerLayer.clearLayers()
     this.markerMap.clear()
     places.forEach(p => {
+      console.log(p)
       const marker = L.marker(
         [p.latitude, p.longitude],
         { icon: this.normalIcon }
