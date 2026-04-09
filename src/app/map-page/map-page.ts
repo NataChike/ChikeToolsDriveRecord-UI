@@ -112,7 +112,7 @@ export class MapPage implements OnDestroy, AfterViewInit {
   updateMarkers(places: PlaceRecordRes[]) {
 
     console.log("マーカー更新");
-  if (!this.markerLayer) return  
+    if (!this.markerLayer) return
     // 全削除（これだけでOK）
     this.markerLayer.clearLayers()
 
@@ -209,6 +209,7 @@ export class MapPage implements OnDestroy, AfterViewInit {
     marker.openPopup()
     this.map.panTo(marker.getLatLng())
     this.selectedPlace = place
+    this.cd.detectChanges();
   }
 
   /**
