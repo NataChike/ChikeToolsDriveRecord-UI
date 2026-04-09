@@ -120,8 +120,11 @@ export class MapPage implements OnDestroy, AfterViewInit {
       )
         .bindPopup(p.name)
         ; (marker as any).place = p
-      marker.on("click", () => {
+      marker.on("click", (e) => {
         this.selectPlace(p)
+        const place = (e.target as any).place
+
+        this.selectPlace(place)
       })
       marker.addTo(this.markerLayer)
     })
@@ -193,17 +196,20 @@ export class MapPage implements OnDestroy, AfterViewInit {
    * @param place 
    * @returns 
    */
-  selectPlace(place: PlaceRecordRes) {
-    this.selectedPlace = place
-    console.log(this.selectedPlace);
-    const marker =
-      this.markerMap.get(place.id)
-    if (!marker) return
-    marker.setIcon(this.selectedIcon)
-    marker.openPopup()
-    this.map.panTo(marker.getLatLng())
-    this.cd.detectChanges();
-  }
+selectPlace(place: PlaceRecordRes) {
+  this.selectedPlace = place
+  this.markerLayer.eachLayer((layer: any) => {
+    const p = layer.place
+    if (!p) return
+    layer.setIcon(this.normalIcon)
+    if (p.id === place.id) {
+      layer.setIcon(this.selectedIcon)
+      layer.openPopup()
+      this.map.panTo(layer.getLatLng())
+    }
+  })
+  this.cd.detectChanges()
+}
 
   /**
    * コンポーネントが破棄された際にマップも破棄する
