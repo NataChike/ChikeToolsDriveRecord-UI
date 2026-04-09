@@ -205,9 +205,9 @@ export class MapPage implements OnDestroy, AfterViewInit {
         layer.setIcon(this.selectedIcon)
         layer.openPopup()
         this.map.panTo(layer.getLatLng())
-        this.cd.detectChanges()
       }
     })
+    this.cd.detectChanges()
   }
 
   /**
