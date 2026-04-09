@@ -53,6 +53,7 @@ export class MapPage implements OnDestroy, AfterViewInit {
       this.updateStats(records);
       this.updateMarkers(records);
       this.updatePrefectureStyle();
+      console.log("訪問場所リスト更新")
       this.placeList = records;
     });
   }
