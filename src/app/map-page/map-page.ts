@@ -38,7 +38,6 @@ export class MapPage implements OnDestroy, AfterViewInit {
   ngAfterViewInit(): void {
     this.initMap()
     this.loadPrefectureGeoJson()
-    this.createPrefectureLayer()
   }
 
   constructor(
@@ -95,6 +94,7 @@ export class MapPage implements OnDestroy, AfterViewInit {
       .subscribe({
         next: (geo: any) => {
           this.geoJsonData = geo
+          this.createPrefectureLayer()
         },
         error: (err) => {
           console.error("GeoJSON load error:", err)
