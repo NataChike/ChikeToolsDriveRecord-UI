@@ -16,8 +16,7 @@ import { PlaceRecordRes } from '../models/place-record/place-record-res.model'
 export class MapPage implements OnDestroy, AfterViewInit {
   map!: L.Map
   geoLayer!: L.GeoJSON
-  previousMarker: L.Marker | null = null
-  markerLayer = L.layerGroup().addTo(this.map)
+  markerLayer!: L.LayerGroup
   geoJsonData: any
   placeList: PlaceRecordRes[] = []
   selectedPlace: PlaceRecordRes | null = null
@@ -38,6 +37,7 @@ export class MapPage implements OnDestroy, AfterViewInit {
 
   ngAfterViewInit(): void {
     this.initMap()
+    this.markerLayer = L.layerGroup().addTo(this.map)
     this.loadPrefectureGeoJson()
   }
 
@@ -109,30 +109,30 @@ export class MapPage implements OnDestroy, AfterViewInit {
 
   }
 
-updateMarkers(places: PlaceRecordRes[]) {
+  updateMarkers(places: PlaceRecordRes[]) {
 
-  console.log("マーカー更新");
+    console.log("マーカー更新");
 
-  // 全削除（これだけでOK）
-  this.markerLayer.clearLayers()
+    // 全削除（これだけでOK）
+    this.markerLayer.clearLayers()
 
-  places.forEach(p => {
+    places.forEach(p => {
 
-    const marker = L.marker(
-      [p.latitude, p.longitude],
-      { icon: this.normalIcon }
-    )
-      .bindPopup(p.name)
+      const marker = L.marker(
+        [p.latitude, p.longitude],
+        { icon: this.normalIcon }
+      )
+        .bindPopup(p.name)
 
-    marker.on("click", () => {
-      this.selectPlace(p)
+      marker.on("click", () => {
+        this.selectPlace(p)
+      })
+
+      marker.addTo(this.markerLayer)
+
     })
 
-    marker.addTo(this.markerLayer)
-
-  })
-
-}
+  }
   /**
    * 都道府県レイヤーを作成
    * @returns 
@@ -205,13 +205,9 @@ updateMarkers(places: PlaceRecordRes[]) {
     const marker =
       this.markerMap.get(place.id)
     if (!marker) return
-    if (this.previousMarker) {
-      this.previousMarker.setIcon(this.normalIcon)
-    }
     marker.setIcon(this.selectedIcon)
     marker.openPopup()
     this.map.panTo(marker.getLatLng())
-    this.previousMarker = marker
     this.selectedPlace = place
   }
 
