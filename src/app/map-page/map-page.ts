@@ -17,6 +17,7 @@ export class MapPage implements OnDestroy, AfterViewInit {
   map!: L.Map
   geoLayer!: L.GeoJSON
   previousMarker: L.Marker | null = null
+  markerLayer = L.layerGroup().addTo(this.map)
   geoJsonData: any
   placeList: PlaceRecordRes[] = []
   selectedPlace: PlaceRecordRes | null = null
@@ -108,31 +109,30 @@ export class MapPage implements OnDestroy, AfterViewInit {
 
   }
 
-  updateMarkers(places: PlaceRecordRes[]) {
-    console.log("マーカー更新");
-    // 既存マーカー削除
-    this.markerMap.forEach(marker => marker.remove())
-    this.markerMap.clear()
+updateMarkers(places: PlaceRecordRes[]) {
 
-    // 新しいマーカー作成
-    places.forEach(p => {
-      console.log(p);
-      const marker = L.marker(
-        [p.latitude, p.longitude],
-        { icon: this.normalIcon }
-      )
-        .addTo(this.map)
-        .bindPopup(p.name)
+  console.log("マーカー更新");
 
-      marker.on("click", () => {
-        this.selectPlace(p)
-      })
+  // 全削除（これだけでOK）
+  this.markerLayer.clearLayers()
 
-      this.markerMap.set(p.id, marker)
+  places.forEach(p => {
 
+    const marker = L.marker(
+      [p.latitude, p.longitude],
+      { icon: this.normalIcon }
+    )
+      .bindPopup(p.name)
+
+    marker.on("click", () => {
+      this.selectPlace(p)
     })
 
-  }
+    marker.addTo(this.markerLayer)
+
+  })
+
+}
   /**
    * 都道府県レイヤーを作成
    * @returns 
