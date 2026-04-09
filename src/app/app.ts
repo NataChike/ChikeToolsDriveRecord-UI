@@ -3,7 +3,6 @@ import { RouterOutlet } from '@angular/router';
 import { Navbar } from './navbar/navbar';
 import { Footer } from './footer/footer';
 import { CommonModule } from '@angular/common';
-import { AuthService } from './services/auth.service';
 
 @Component({
   selector: 'app-root',
@@ -13,5 +12,4 @@ import { AuthService } from './services/auth.service';
 })
 export class App {
   protected readonly title = signal('drive-record');
-  constructor(public authService: AuthService) {}
 }
