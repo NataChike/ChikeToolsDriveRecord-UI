@@ -14,7 +14,6 @@ import { PlaceRecordRes } from '../models/place-record/place-record-res.model'
   styleUrl: './map-page.css',
 })
 export class MapPage implements OnDestroy, AfterViewInit {
-  isMapReady = false
   map!: L.Map
   geoLayer!: L.GeoJSON
   markerLayer!: L.LayerGroup
@@ -24,7 +23,6 @@ export class MapPage implements OnDestroy, AfterViewInit {
   visitedPrefectures = new Set<string>()
   visitedCount = 0
   topPrefecture = "-"
-  markerMap = new Map<number, L.Marker>()
   normalIcon = L.icon({
     iconUrl: 'images/map-marker/marker-icon.png',
     iconSize: [25, 41],
@@ -40,7 +38,6 @@ export class MapPage implements OnDestroy, AfterViewInit {
     this.initMap()
     this.markerLayer = L.layerGroup().addTo(this.map)
     this.loadPrefectureGeoJson()
-    this.isMapReady = true
   }
 
   constructor(
@@ -54,14 +51,10 @@ export class MapPage implements OnDestroy, AfterViewInit {
 
       const records = this.placeRecordService.records();
       if (!this.map || !this.markerLayer) return
-      if (records.length === 0) return
-      if (this.placeList === records) return
 
       this.updateStats(records);
       this.updateMarkers(records);
       this.updatePrefectureStyle();
-      console.log("訪問場所リスト更新")
-      console.log(records);
       this.placeList = records;
       this.cd.detectChanges();
     });
@@ -117,21 +110,17 @@ export class MapPage implements OnDestroy, AfterViewInit {
   updateMarkers(places: PlaceRecordRes[]) {
     if (!this.markerLayer) return
     this.markerLayer.clearLayers()
-    this.markerMap.clear()
     places.forEach(p => {
-      console.log(p)
       const marker = L.marker(
         [p.latitude, p.longitude],
         { icon: this.normalIcon }
       ).bindPopup(p.name)
         ; (marker as any).place = p
       marker.on("click", (e) => {
-        const clicked = (e.target as any).place
-        console.log("clicked:", clicked)
-        this.selectPlace(clicked)
+        const place = (e.target as any).place
+        this.selectPlace(place)
       })
       marker.addTo(this.markerLayer)
-      this.markerMap.set(p.id, marker)
     })
   }
 
@@ -203,14 +192,17 @@ export class MapPage implements OnDestroy, AfterViewInit {
    * @returns 
    */
   selectPlace(place: PlaceRecordRes) {
-    console.log("selectPlace id:", place)
     this.selectedPlace = place
-    this.markerMap.forEach(m => m.setIcon(this.normalIcon))
-    const marker = this.markerMap.get(place.id)
-    if (!marker) return
-    marker.setIcon(this.selectedIcon)
-    marker.openPopup()
-    this.map.panTo(marker.getLatLng())
+    this.markerLayer.eachLayer((layer: any) => {
+    const p = layer.place
+    if (!p) return
+    layer.setIcon(this.normalIcon)
+    if (p.id === place.id) {
+      layer.setIcon(this.selectedIcon)
+      layer.openPopup()
+      this.map.panTo(layer.getLatLng())
+    }
+  })
     this.cd.detectChanges()
   }
 
