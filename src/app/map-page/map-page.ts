@@ -202,13 +202,14 @@ export class MapPage implements OnDestroy, AfterViewInit {
    */
   selectPlace(place: PlaceRecordRes) {
     console.log("マーカーが選択された");
+    this.selectedPlace = place
     const marker =
       this.markerMap.get(place.id)
     if (!marker) return
+    console.log("マーカーはある！");
     marker.setIcon(this.selectedIcon)
     marker.openPopup()
     this.map.panTo(marker.getLatLng())
-    this.selectedPlace = place
     this.cd.detectChanges();
   }
 
