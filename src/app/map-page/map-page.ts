@@ -195,19 +195,13 @@ export class MapPage implements OnDestroy, AfterViewInit {
    */
   selectPlace(place: PlaceRecordRes) {
     this.selectedPlace = place
-    if (!this.markerLayer) return
-    this.markerLayer.eachLayer((layer: any) => {
-      if (!layer.getLatLng) return
-      const p = layer.place
-      if (!p) return
-      layer.setIcon(this.normalIcon)
-      if (p.id === place.id) {
-        layer.setIcon(this.selectedIcon)
-        layer.openPopup()
-        this.map.panTo(layer.getLatLng())
-      }
-    })
-    this.cd.detectChanges()
+    const marker =
+      this.markerMap.get(place.id)
+    if (!marker) return
+    marker.setIcon(this.selectedIcon)
+    marker.openPopup()
+    this.map.panTo(marker.getLatLng())
+    this.cd.detectChanges();
   }
 
   /**
