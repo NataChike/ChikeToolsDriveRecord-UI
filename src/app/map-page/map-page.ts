@@ -49,7 +49,7 @@ export class MapPage implements OnDestroy, AfterViewInit {
     effect(() => {
       const records = this.placeRecordService.records();
 
-      this.placeList = records;
+
       this.updateStats(records);
       this.updateMarkers(records);
       this.updatePrefectureStyle();
@@ -77,6 +77,7 @@ export class MapPage implements OnDestroy, AfterViewInit {
    */
   updateStats(places: PlaceRecordRes[]) {
     console.log("統計更新");
+    this.placeList = places;
     this.visitedPrefectures =
       this.statsService.getVisitedPrefectures(places)
     this.visitedCount =
