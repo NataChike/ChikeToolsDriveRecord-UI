@@ -1,20 +1,38 @@
 <div class="row">
-    <div class="col-12">
+
+    <!-- メインコンテンツ -->
+    <div class="col-md-8 col-12">
+
         <app-records></app-records>
+
         <div class="d-flex justify-content-end mb-3">
             <button class="btn btn-outline-primary period-selector-btn" (click)="openPeriodSelector()">
                 範囲指定
             </button>
         </div>
+
         <div class="mb-3">
             <app-map-page></app-map-page>
         </div>
 
+        <!-- 👇 ここに広告（かなり重要） -->
+        <app-ad-inline></app-ad-inline>
+
         <div class="mb-3">
             <app-charts></app-charts>
         </div>
+
         <div class="mb-3">
             <app-summaries></app-summaries>
         </div>
+
     </div>
+
+    <!-- サイドバー（PCのみ） -->
+    <div class="col-md-4 d-none d-md-block">
+
+        <app-ad-sidebar></app-ad-sidebar>
+
+    </div>
+
 </div>

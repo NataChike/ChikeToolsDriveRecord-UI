@@ -6,11 +6,13 @@ import { Summaries } from "../summaries/summaries";
 import { Charts } from "../charts/charts";
 import { RangeService } from '../services/range.service';
 import { MapPage } from '../map-page/map-page';
+import { AdInline } from '../ad/ad-inline/ad-inline';
+import { AdSidebar } from '../ad/ad-sidebar/ad-sidebar';
 
 
 @Component({
   selector: 'app-dashboard',
-  imports: [Records, Summaries, Charts, MapPage],
+  imports: [Records, Summaries, Charts, MapPage, AdInline, AdSidebar],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.css',
 })

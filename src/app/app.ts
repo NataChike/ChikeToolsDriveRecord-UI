@@ -3,10 +3,11 @@ import { RouterOutlet } from '@angular/router';
 import { Navbar } from './navbar/navbar';
 import { Footer } from './footer/footer';
 import { CommonModule } from '@angular/common';
+import { AdHeader } from './ad/ad-header/ad-header';
 
 @Component({
   selector: 'app-root',
-  imports: [CommonModule, RouterOutlet, Navbar, Footer],
+  imports: [CommonModule, RouterOutlet, Navbar, Footer, AdHeader],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
