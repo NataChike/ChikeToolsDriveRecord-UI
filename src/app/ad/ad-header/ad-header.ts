@@ -6,11 +6,11 @@ import { AdService } from '../../services/ad.service';
     selector: 'app-ad-header',
     templateUrl: './ad-header.html'
 })
-export class AdHeader implements AfterViewInit {
+export class AdHeader{
 
-    constructor(private adService: AdService) { }
+    // constructor(private adService: AdService) { }
 
-    ngAfterViewInit() {
-        this.adService.loadAd();
-    }
+    // ngAfterViewInit() {
+    //     this.adService.loadAd();
+    // }
 }

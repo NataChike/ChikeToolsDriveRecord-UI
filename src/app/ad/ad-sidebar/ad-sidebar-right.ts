@@ -6,11 +6,11 @@ import { AdService } from '../../services/ad.service';
     selector: 'app-ad-sidebar-right',
     templateUrl: './ad-sidebar-right.html'
 })
-export class AdSidebarRight implements AfterViewInit {
+export class AdSidebarRight{
 
-    constructor(private adService: AdService) { }
+    // constructor(private adService: AdService) { }
 
-    ngAfterViewInit() {
-        this.adService.loadAd();
-    }
+    // ngAfterViewInit() {
+    //     this.adService.loadAd();
+    // }
 }
