@@ -1,34 +1,25 @@
 <header class="d-flex flex-row align-items-center justify-content-between">
-
 	<!-- 左：アイコン -->
 	<div class="icon d-flex align-items-center">
 		<a href="https://chiketools.com/">
 			<img src="icons/ちけの便利ツール_紫.png" alt="アイコン" style="cursor: pointer;" />
 		</a>
 	</div>
-
 	<!-- 中央：タイトル -->
 	<h1 class="page-title">ちけの便利ツール</h1>
-
 	<!-- 右メニュー -->
 	<div class="menu d-none d-md-flex align-items-center gap-4 text-decoration-none">
-
 		@if (user(); as u) {
-
 		<span>
 			ようこそ <strong>{{ u.username }}</strong> さん
 		</span>
-
 		<a href="https://chiketools.com/auth/logout">
 			ログアウト
 		</a>
-
 		}
-
 		<a href="https://chiketools.com/contact">
 			<i class="bi bi-envelope-fill"></i> お問い合わせ
 		</a>
-
 	</div>
 
 	<div class="d-flex d-md-none align-items-center">
@@ -36,32 +27,25 @@
 			<i class="bi bi-list fs-2"></i>
 		</button>
 	</div>
-
 </header>
 <div class="collapse d-md-none" id="mobileMenu">
 	<div class="bg-light border-top p-3">
 		<ul class="list-unstyled mb-0">
-
 			@if (user(); as u) {
-
 			<li>
 				<span class="d-block mb-2">
 					ようこそ<strong>{{ u.username }}</strong> さん
 				</span>
-
 				<a href="https://chiketools.com/auth/logout" class="d-block text-decoration-none mb-2">
 					ログアウト
 				</a>
 			</li>
-
 			}
-
 			<li>
 				<a href="https://chiketools.com/contact" class="d-block text-decoration-none">
 					<i class="bi bi-envelope-fill"></i> お問い合わせ
 				</a>
 			</li>
-
 		</ul>
 	</div>
 </div>
