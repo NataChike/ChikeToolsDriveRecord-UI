@@ -7,12 +7,13 @@ import { Charts } from "../charts/charts";
 import { RangeService } from '../services/range.service';
 import { MapPage } from '../map-page/map-page';
 import { AdInline } from '../ad/ad-inline/ad-inline';
-import { AdSidebar } from '../ad/ad-sidebar/ad-sidebar';
+import { AdSidebarLeft } from '../ad/ad-sidebar/ad-sidebar-left';
+import { AdSidebarRight } from '../ad/ad-sidebar/ad-sidebar-right';
 
 
 @Component({
   selector: 'app-dashboard',
-  imports: [Records, Summaries, Charts, MapPage, AdInline, AdSidebar],
+  imports: [Records, Summaries, Charts, MapPage, AdInline],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.css',
 })

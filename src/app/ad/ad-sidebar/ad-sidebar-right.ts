@@ -3,10 +3,10 @@ import { AdService } from '../../services/ad.service';
 
 
 @Component({
-    selector: 'app-ad-sidebar',
-    templateUrl: './ad-sidebar.html'
+    selector: 'app-ad-sidebar-right',
+    templateUrl: './ad-sidebar-right.html'
 })
-export class AdSidebar implements AfterViewInit {
+export class AdSidebarRight implements AfterViewInit {
 
     constructor(private adService: AdService) { }
 
