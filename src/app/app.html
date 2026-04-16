@@ -1,7 +1,13 @@
 <app-navbar></app-navbar>
 <app-induction></app-induction>
 <!-- ヘッダー直下広告（PC） -->
-<app-ad-header></app-ad-header>
+<div class="d-none d-md-block text-center my-2">
+    <app-ad-header></app-ad-header>
+</div>
+<!-- ヘッダー直下広告（スマホ） -->
+<div class="d-block d-md-none text-center my-2">
+    <app-ad-header-sp></app-ad-header-sp>
+</div>
 <main class="container-fluid flex-grow-1">
     <div class="row">
         <!-- 左サイドバー -->
@@ -15,6 +21,10 @@
         <div class="col-lg-2 d-none d-lg-block">
             <app-ad-sidebar-right></app-ad-sidebar-right>
         </div>
+    </div>
+    <!-- フッター直上広告（スマホ）-->
+    <div class="d-block d-md-none text-center my-2">
+        <app-ad-footer></app-ad-footer>
     </div>
 </main>
 
