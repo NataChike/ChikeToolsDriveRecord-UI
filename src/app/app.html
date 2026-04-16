@@ -5,12 +5,16 @@
 <main class="container-fluid flex-grow-1">
     <div class="row">
         <!-- 左サイドバー -->
-        <app-ad-sidebar-left></app-ad-sidebar-left>
+        <div class="col-lg-2 d-none d-lg-block">
+            <app-ad-sidebar-left></app-ad-sidebar-left>
+        </div>
         <div class="col-lg-8 col-12">
             <router-outlet></router-outlet>
         </div>
         <!-- 右サイドバー -->
-        <app-ad-sidebar-right></app-ad-sidebar-right>
+        <div class="col-lg-2 d-none d-lg-block">
+            <app-ad-sidebar-right></app-ad-sidebar-right>
+        </div>
     </div>
 </main>
 
