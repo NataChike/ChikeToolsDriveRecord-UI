@@ -12,7 +12,7 @@ import { Induction } from "../induction/induction";
 
 @Component({
   selector: 'app-dashboard',
-  imports: [Records, Summaries, Charts, MapPage, AdInline, Induction],
+  imports: [Records, Summaries, Charts, MapPage, AdInline],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.css',
 })

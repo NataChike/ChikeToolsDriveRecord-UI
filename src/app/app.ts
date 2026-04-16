@@ -7,10 +7,11 @@ import { AdHeader } from './ad/ad-header/ad-header';
 import { AdSidebarLeft } from './ad/ad-sidebar/ad-sidebar-left';
 import { AdSidebarRight } from './ad/ad-sidebar/ad-sidebar-right';
 import { filter } from 'rxjs';
+import { Induction } from "./induction/induction";
 
 @Component({
   selector: 'app-root',
-  imports: [CommonModule, RouterOutlet, Navbar, Footer, AdHeader, AdSidebarLeft, AdSidebarRight],
+  imports: [CommonModule, RouterOutlet, Navbar, Footer, AdHeader, AdSidebarLeft, AdSidebarRight, Induction],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
