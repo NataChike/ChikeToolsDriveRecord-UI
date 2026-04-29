@@ -1,8 +1,9 @@
 import { Component, OnInit } from '@angular/core';
+import { MapPageTest } from '../map-page-test/map-page-test';
 
 @Component({
     selector: 'app-about',
-    imports: [],
+    imports: [ MapPageTest],
     templateUrl: './about.html',
     styleUrl: './about.css',
 })

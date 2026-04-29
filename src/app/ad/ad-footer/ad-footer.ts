@@ -35,10 +35,10 @@ export class AdFooter implements AfterViewInit {
         (window as any).adsbyimobile.push({
             pid: 84776,
             mid: 592090,
-            asid: 1928450,
+            asid: 1929823,
             type: "banner",
             display: "inline",
-            elementid: "im-a5b02b0f6d224b1bb0928c5b72d1cc4d"
+            elementid: "im-4f15193b0017440793190cd54b106966"
         });
     }
 }

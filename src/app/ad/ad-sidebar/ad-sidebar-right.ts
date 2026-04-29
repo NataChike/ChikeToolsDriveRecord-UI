@@ -33,10 +33,10 @@ export class AdSidebarRight implements AfterViewInit {
         (window as any).adsbyimobile.push({
             pid: 84776,
             mid: 592036,
-            asid: 1928336,
+            asid: 1929819,
             type: "banner",
             display: "inline",
-            elementid: "im-7f5f073e39424993925373fc399803a4"
+            elementid: "im-b5c3cb06605645fab3689c322c641b50"
         });
     }
 }

@@ -1,5 +1,4 @@
 import { Component, AfterViewInit } from '@angular/core';
-import { AdService } from '../../services/ad.service';
 
 
 @Component({
@@ -36,10 +35,10 @@ export class AdHeaderSp implements AfterViewInit {
         (window as any).adsbyimobile.push({
             pid: 84776,
             mid: 592090,
-            asid: 1928449,
+            asid: 1929821,
             type: "banner",
             display: "inline",
-            elementid: "im-08d6211af98548f5bec7889286776e42"
+            elementid: "im-29ff1dc365f84d5986c4319e477be9c4"
         });
     }
 }
