@@ -13,7 +13,7 @@
 		<span>
 			ようこそ <strong>{{ userProfile()?.username }}</strong> さん
 		</span>
-		<a href="https://chiketools.com/logout">
+		<a (click)="logout()">
 			ログアウト
 		</a>
 		}
@@ -39,7 +39,7 @@
 				<span class="d-block mb-2">
 					ようこそ<strong>{{ userProfile()?.username }}</strong> さん
 				</span>
-				<a href="https://chiketools.com/logout" class="d-block text-decoration-none mb-2">
+				<a (click)="logout()" class="d-block text-decoration-none mb-2">
 					ログアウト
 				</a>
 			</li>

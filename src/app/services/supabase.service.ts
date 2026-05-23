@@ -32,4 +32,8 @@ export class SupabaseService {
 
         return session?.access_token ?? null;
     }
+
+    async signOut() {
+        return await this.supabase.auth.signOut();
+    }
 }
