@@ -9,9 +9,9 @@
 	<h1 class="page-title">ちけの便利ツール</h1>
 	<!-- 右メニュー -->
 	<div class="menu d-none d-md-flex align-items-center gap-4 text-decoration-none">
-		@if (user(); as u) {
+		@if(userProfile()) {
 		<span>
-			ようこそ <strong>{{ u.username }}</strong> さん
+			ようこそ <strong>{{ userProfile()?.name }}</strong> さん
 		</span>
 		<a href="https://chiketools.com/auth/logout">
 			ログアウト
@@ -34,10 +34,10 @@
 <div class="collapse d-md-none" id="mobileMenu">
 	<div class="bg-light border-top p-3">
 		<ul class="list-unstyled mb-0">
-			@if (user(); as u) {
+			@if(userProfile()) {
 			<li>
 				<span class="d-block mb-2">
-					ようこそ<strong>{{ u.username }}</strong> さん
+					ようこそ<strong>{{ userProfile()?.name }}</strong> さん
 				</span>
 				<a href="https://chiketools.com/auth/logout" class="d-block text-decoration-none mb-2">
 					ログアウト

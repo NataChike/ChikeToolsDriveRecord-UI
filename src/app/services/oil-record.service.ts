@@ -11,7 +11,7 @@ export class OilRecordService {
     private http = inject(HttpClient);
     private costService = inject(CostRecordService);
     private rangeService = inject(RangeService);
-    private apiUrl = "/api/drive-record/oil-records"
+    private apiUrl = "/api/drivehistory/fuel-cost-records"
     // @note 手動リロード用 refresh.update(v => v + 1);で手動リロードできる
     refresh = signal(0);
     constructor() {
