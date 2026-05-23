@@ -1,3 +1,3 @@
 export interface UserProfileRes {
-    name: string;
+    username: string;
 }

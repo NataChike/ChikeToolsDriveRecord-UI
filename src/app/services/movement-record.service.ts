@@ -9,7 +9,7 @@ import { MovementRecordReq } from "../models/movement-record/movement-record-req
 export class MovementRecordService {
     private http = inject(HttpClient);
     private rangeService = inject(RangeService);
-    private apiUrl = "/api/drivehistory/movement-records"
+    private apiUrl = "/api/drive-record/movement-records"
     records = signal<MovementRecordRes[]>([]);
     // @note 手動リロード用 refresh.update(v => v + 1);で手動リロードできる
     refresh = signal(0);

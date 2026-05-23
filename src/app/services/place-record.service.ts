@@ -13,7 +13,7 @@ import { PlaceRecordReq } from "../models/place-record/place-record-req.model";
 export class PlaceRecordService {
     private http = inject(HttpClient);
     private rangeService = inject(RangeService);
-    private apiUrl = "/api/drivehistory/place-records";
+    private apiUrl = "/api/drive-record/place-records";
     records = signal<PlaceRecordRes[]>([]);
     // @note 手動リロード用 refresh.update(v => v + 1);で手動リロードできる
     refresh = signal(0);

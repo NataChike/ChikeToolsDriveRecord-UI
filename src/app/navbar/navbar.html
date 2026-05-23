@@ -11,7 +11,7 @@
 	<div class="menu d-none d-md-flex align-items-center gap-4 text-decoration-none">
 		@if(userProfile()) {
 		<span>
-			ようこそ <strong>{{ userProfile()?.name }}</strong> さん
+			ようこそ <strong>{{ userProfile()?.username }}</strong> さん
 		</span>
 		<a href="https://chiketools.com/auth/logout">
 			ログアウト
@@ -37,7 +37,7 @@
 			@if(userProfile()) {
 			<li>
 				<span class="d-block mb-2">
-					ようこそ<strong>{{ userProfile()?.name }}</strong> さん
+					ようこそ<strong>{{ userProfile()?.username }}</strong> さん
 				</span>
 				<a href="https://chiketools.com/auth/logout" class="d-block text-decoration-none mb-2">
 					ログアウト
