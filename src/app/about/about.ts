@@ -1,14 +1,13 @@
-import { Component, OnInit } from '@angular/core';
-import { MapPageTest } from '../map-page-test/map-page-test';
+import { Component } from '@angular/core';
 
 @Component({
     selector: 'app-about',
-    imports: [ MapPageTest],
+    imports: [],
     templateUrl: './about.html',
     styleUrl: './about.css',
 })
 export class About {
     loginUrl =
-        'https://chiketools.com/auth/login?redirect=' +
+        'https://chiketools.com/login?redirect=' +
         encodeURIComponent('/drive-history/');
 }
