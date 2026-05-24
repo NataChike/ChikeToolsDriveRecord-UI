@@ -1,7 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { Router } from '@angular/router';
-import { toSignal } from '@angular/core/rxjs-interop';
 import { UserProfileService } from '../services/user-profile.service';
 import { SupabaseService } from '../services/supabase.service';
 
