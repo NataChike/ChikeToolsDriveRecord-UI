@@ -19,17 +19,10 @@ export class Navbar {
     private router: Router,
   ) { }
 
-  userProfile = toSignal(
-    this.userProfileService.getUserProfile(),
-    {
-      initialValue: null,
-    }
-  );
+  userProfile = this.userProfileService.userProfile;
 
   async logout() {
-
     await this.supabaseService.signOut();
-
     // aboutページへ戻す
     this.router.navigate(['/about']);
   }
