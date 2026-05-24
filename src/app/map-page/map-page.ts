@@ -115,7 +115,7 @@ export class MapPage implements OnDestroy, AfterViewInit {
       const marker = L.marker(
         [p.latitude, p.longitude],
         { icon: this.normalIcon }
-      ).bindPopup(p.name)
+      ).bindPopup(p.placename)
         ; (marker as any).place = p
       marker.on("click", (e) => {
         const place = (e.target as any).place

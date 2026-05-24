@@ -14,7 +14,7 @@
 
   @if (selectedPlace) {
 
-    <h3>{{selectedPlace.name}}</h3>
+    <h3>{{selectedPlace.placename}}</h3>
 
     <div>都道府県：{{selectedPlace.prefecture}}</div>
     <div>訪問日：{{selectedPlace.date | date:'yyyy/MM/dd'}}</div>
@@ -36,7 +36,7 @@
       class="place-item"
       (click)="selectPlace(p)"
     >
-      {{p.name}}
+      {{p.placename}}
     </div>
 
   } @empty {
