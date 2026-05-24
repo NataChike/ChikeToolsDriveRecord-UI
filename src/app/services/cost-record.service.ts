@@ -8,7 +8,7 @@ import { CostRecordRes } from "../models/cost-record/cost-record-res.model";
 export class CostRecordService {
     private http = inject(HttpClient);
     private rangeService = inject(RangeService);
-    private apiUrl = "/api/drive-record/cost-records"
+    private apiUrl = "/api/drivehistory/cost-records"
     records = signal<CostRecordRes[]>([]);
     // @note 手動リロード用 refresh.update(v => v + 1);で手動リロードできる
     refresh = signal(0);
