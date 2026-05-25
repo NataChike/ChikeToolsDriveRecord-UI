@@ -1,9 +1,11 @@
 import {
+  AfterViewInit,
   Component,
   effect,
   ElementRef,
   inject,
   OnDestroy,
+  signal,
   ViewChild,
 } from '@angular/core';
 import { ChartConfiguration, Chart, registerables } from 'chart.js';
@@ -17,7 +19,7 @@ Chart.register(...registerables);
   templateUrl: './movement-chart.html',
   styleUrl: './movement-chart.css',
 })
-export class MovementChart implements OnDestroy {
+export class MovementChart implements AfterViewInit, OnDestroy {
 
   @ViewChild('movementChart')
   private chartCanvas!: ElementRef<HTMLCanvasElement>;
@@ -26,15 +28,27 @@ export class MovementChart implements OnDestroy {
 
   records: MovementRecordRes[] = [];
   private chart?: Chart;
+  private viewInitialized = signal(false);
 
   constructor() {
     //最初にeffectを登録（常にsignalを監視）
     effect(() => {
       const records = this.movementRecordService.records();
-      if (!this.chartCanvas || records.length === 0) return;
+      const viewInitialized = this.viewInitialized();
+      if (!viewInitialized || !this.chartCanvas) return;
+
+      if (records.length === 0) {
+        this.chart?.destroy();
+        this.chart = undefined;
+        return;
+      }
 
       this.createChart(records);
     });
+  }
+
+  ngAfterViewInit(): void {
+    this.viewInitialized.set(true);
   }
 
   private createChart(records: MovementRecordRes[]) {

@@ -6,7 +6,8 @@ import { environment } from '../../environments/environment';
     providedIn: 'root',
 })
 export class SupabaseService {
-    initialized = false;
+    private initialized = false;
+    private initializePromise: Promise<void>;
     supabase = createClient(
         environment.VITE_SUPABASE_URL,
         environment.VITE_SUPABASE_ANON_KEY,
@@ -18,19 +19,30 @@ export class SupabaseService {
             },
         });
     constructor() {
-        this.initialize();
+        this.initializePromise = this.initialize();
     }
 
     private async initialize() {
+        await new Promise<void>((resolve) => {
+            let resolved = false;
+            const { data } =
+                this.supabase.auth.onAuthStateChange((event) => {
+                    if (event === 'INITIAL_SESSION' || event === 'SIGNED_IN') {
+                        if (resolved) return;
+                        resolved = true;
+                        setTimeout(() => data.subscription.unsubscribe(), 0);
+                        resolve();
+                    }
+                });
+        });
+
         await this.supabase.auth.getSession();
         this.initialized = true;
     }
 
     async waitForInitialize() {
-        while (!this.initialized) {
-            await new Promise(resolve =>
-                setTimeout(resolve, 50)
-            );
+        if (!this.initialized) {
+            await this.initializePromise;
         }
     }
     async getSession() {
