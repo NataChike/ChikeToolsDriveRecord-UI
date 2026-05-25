@@ -6,6 +6,7 @@ import { environment } from '../../environments/environment';
     providedIn: 'root',
 })
 export class SupabaseService {
+    initialized = false;
     supabase = createClient(
         environment.VITE_SUPABASE_URL,
         environment.VITE_SUPABASE_ANON_KEY,
@@ -16,7 +17,22 @@ export class SupabaseService {
                 detectSessionInUrl: true,
             },
         });
+    constructor() {
+        this.initialize();
+    }
 
+    private async initialize() {
+        await this.supabase.auth.getSession();
+        this.initialized = true;
+    }
+
+    async waitForInitialize() {
+        while (!this.initialized) {
+            await new Promise(resolve =>
+                setTimeout(resolve, 50)
+            );
+        }
+    }
     async getSession() {
         return await this.supabase.auth.getSession();
     }
