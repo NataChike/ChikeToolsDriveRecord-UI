@@ -18,34 +18,24 @@ export class AuthGuard implements CanActivate {
      * @returns true : 認証済み（Topページを開く）
      *          false : 未認証（aboutページを開く）
      */
-canActivate(): Observable<boolean | UrlTree> {
-
-    console.log('AuthGuard start');
-
-    return from(
-        this.supabaseService.getSession()
-    ).pipe(
-        map(({ data }) => {
-
-            console.log('session', data.session);
-
-            if (data.session) {
-                console.log('logged in');
-                return true;
-            }
-
-            console.log('not logged in');
-
-            return this.router.createUrlTree(['/about']);
-        }),
-        catchError((err) => {
-
-            console.error(err);
-
-            return of(
-                this.router.createUrlTree(['/about'])
-            );
-        })
-    );
-}
+    canActivate(): Observable<boolean | UrlTree> {
+        return from(
+            this.supabaseService.waitForInitialize()
+        ).pipe(
+            switchMap(() =>
+                from(this.supabaseService.getSession())
+            ),
+            map(({ data }) => {
+                if (data.session) {
+                    return true;
+                }
+                return this.router.createUrlTree(['/about']);
+            }),
+            catchError(() => {
+                return of(
+                    this.router.createUrlTree(['/about'])
+                );
+            })
+        );
+    }
 }

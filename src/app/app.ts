@@ -10,7 +10,6 @@ import { filter } from 'rxjs';
 import { Induction } from "./induction/induction";
 import { AdHeaderSp } from "./ad/ad-header-sp/ad-header-sp";
 import { AdFooter } from "./ad/ad-footer/ad-footer";
-import { SupabaseService } from './services/supabase.service';
 
 @Component({
   selector: 'app-root',
@@ -20,10 +19,8 @@ import { SupabaseService } from './services/supabase.service';
 })
 export class App implements AfterViewInit {
   protected readonly title = signal('drive-record');
-  constructor(private router: Router   , private supabaseService: SupabaseService,) { 
-
-  }
-  async ngOnInit() {
+  constructor(private router: Router) { }
+  ngOnInit() {
     this.router.events
       .pipe(filter(event => event instanceof NavigationEnd))
       .subscribe(() => {
@@ -31,14 +28,6 @@ export class App implements AfterViewInit {
           this.loadAds();
         }, 800);
       });
-
-    const session =
-      await this.supabaseService.getSession();
-
-    console.log(
-      'AppComponent session',
-      session
-    );
   }
   ngAfterViewInit(): void {
     setTimeout(() => {
