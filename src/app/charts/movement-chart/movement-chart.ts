@@ -42,7 +42,7 @@ export class MovementChart implements OnDestroy {
     this.chart?.destroy();
     const mileageData = records.map(r => r.mileage);
     const afeData = records.map(r => r.afe);
-    const labels = records.map(r => r.year_month);
+    const labels = records.map(r => r.year_month.substring(0, 7));
 
     const config: ChartConfiguration = {
       type: 'line',
