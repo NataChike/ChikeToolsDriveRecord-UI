@@ -52,22 +52,33 @@ export class SupabaseService {
         }
 
         return await new Promise<SessionResult>((resolve) => {
+            let settled = false;
+            let subscription: { unsubscribe: () => void } | null = null;
+
+            const finish = (result: SessionResult) => {
+                if (settled) return;
+
+                settled = true;
+                clearTimeout(timeoutId);
+                subscription?.unsubscribe();
+                resolve(result);
+            };
+
             const timeoutId = setTimeout(() => {
-                subscription.unsubscribe();
-                resolve(currentSession);
+                finish(currentSession);
             }, timeoutMs);
 
-            const { data: { subscription } } =
+            const { data } =
                 this.supabase.auth.onAuthStateChange((_event, session) => {
                     if (!session) return;
 
-                    clearTimeout(timeoutId);
-                    subscription.unsubscribe();
-                    resolve({
+                    finish({
                         data: { session },
                         error: null,
                     });
                 });
+
+            subscription = data.subscription;
         });
     }
 

@@ -56,7 +56,7 @@ export class MovementChart implements AfterViewInit, OnDestroy {
     this.chart?.destroy();
     const mileageData = records.map(r => Number(r.mileage ?? 0));
     const afeData = records.map(r => Number(r.afe ?? 0));
-    const labels = records.map(r => r.yearMonth);
+    const labels = records.map(r => r.yearMonth ?? r.year_month ?? '');
 
     const config: ChartConfiguration = {
       type: 'line',
@@ -79,6 +79,9 @@ export class MovementChart implements AfterViewInit, OnDestroy {
         responsive: true,
         maintainAspectRatio: false,
         scales: {
+          x: {
+            type: 'category',
+          },
           mileageY: {
             type: 'linear',
             position: 'left',

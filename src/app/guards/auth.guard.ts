@@ -20,7 +20,7 @@ export class AuthGuard implements CanActivate {
      */
     canActivate(): Observable<boolean | UrlTree> {
         return from(
-            this.supabaseService.getSession()
+            this.supabaseService.waitForSession()
         ).pipe(
             map(({ data }) => {
                 if (data.session) {
