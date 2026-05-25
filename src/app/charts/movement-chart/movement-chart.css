@@ -1,0 +1,9 @@
+.movement-chart {
+  height: 320px;
+  position: relative;
+  width: 100%;
+}
+
+.movement-chart canvas {
+  display: block;
+}
