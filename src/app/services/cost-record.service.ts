@@ -3,11 +3,13 @@ import { effect, inject, Injectable, signal } from "@angular/core";
 import { catchError, Observable, of, tap } from "rxjs";
 import { RangeService } from "./range.service";
 import { CostRecordRes } from "../models/cost-record/cost-record-res.model";
+import { SupabaseService } from "./supabase.service";
 
 @Injectable({ providedIn: 'root' })
 export class CostRecordService {
     private http = inject(HttpClient);
     private rangeService = inject(RangeService);
+    private supabaseService = inject(SupabaseService);
     private apiUrl = "/api/drivehistory/cost-records"
     records = signal<CostRecordRes[]>([]);
     // @note 手動リロード用 refresh.update(v => v + 1);で手動リロードできる
@@ -17,6 +19,7 @@ export class CostRecordService {
             const from = this.rangeService.from();
             const to = this.rangeService.to();
             this.refresh();
+            this.supabaseService.authReady();
 
             if (!from || !to) return;
             this.loadMonthlyRecords(from, to).subscribe();

@@ -6,6 +6,7 @@ import * as turf from "@turf/turf";
 import { RangeService } from "./range.service";
 import { PlaceRecordRes } from "../models/place-record/place-record-res.model";
 import { PlaceRecordReq } from "../models/place-record/place-record-req.model";
+import { SupabaseService } from "./supabase.service";
 
 
 
@@ -13,6 +14,7 @@ import { PlaceRecordReq } from "../models/place-record/place-record-req.model";
 export class PlaceRecordService {
     private http = inject(HttpClient);
     private rangeService = inject(RangeService);
+    private supabaseService = inject(SupabaseService);
     private apiUrl = "/api/drivehistory/place-records";
     records = signal<PlaceRecordRes[]>([]);
     // @note 手動リロード用 refresh.update(v => v + 1);で手動リロードできる
@@ -26,6 +28,7 @@ export class PlaceRecordService {
             const from = this.rangeService.from();
             const to = this.rangeService.to();
             this.refresh();
+            this.supabaseService.authReady();
 
             if (!from || !to) return;
             this.loadMonthlyRecords(from, to).subscribe();
