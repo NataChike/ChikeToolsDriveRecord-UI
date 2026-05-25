@@ -43,7 +43,7 @@ export class CostChart implements OnDestroy {
     const fuelAmountData = records.map(r => r.fuelAmount);
     const fuelFeeData: number[] = records.map(r => r.fuelFee);
     const oilFeeData: number[] = records.map(r => r.oilFee);
-    const labels: string[] = records.map(r => r.yearMonth);
+    const labels: string[] = records.map(r => r.year_month);
     const otherCost: Record<string, number>[] = records.map(r => r.otherCost);
     const otherCostKeys = [...new Set(otherCost.flatMap(o => Object.keys(o)))];
 
