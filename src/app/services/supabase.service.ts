@@ -54,6 +54,7 @@ export class SupabaseService {
         return await new Promise<SessionResult>((resolve) => {
             let settled = false;
             let subscription: { unsubscribe: () => void } | null = null;
+            let timeoutId: ReturnType<typeof setTimeout>;
 
             const finish = (result: SessionResult) => {
                 if (settled) return;
@@ -64,7 +65,7 @@ export class SupabaseService {
                 resolve(result);
             };
 
-            const timeoutId = setTimeout(() => {
+            timeoutId = setTimeout(() => {
                 finish(currentSession);
             }, timeoutMs);
 

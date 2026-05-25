@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { CanActivate, Router, UrlTree } from '@angular/router';
+import { ActivatedRouteSnapshot, CanActivate, Router, RouterStateSnapshot, UrlTree } from '@angular/router';
 import { Observable, from, of } from 'rxjs';
 import { catchError, map } from 'rxjs/operators';
 
@@ -18,9 +18,13 @@ export class AuthGuard implements CanActivate {
      * @returns true : 認証済み（Topページを開く）
      *          false : 未認証（aboutページを開く）
      */
-    canActivate(): Observable<boolean | UrlTree> {
+    canActivate(_route: ActivatedRouteSnapshot, state: RouterStateSnapshot): Observable<boolean | UrlTree> {
+        const session = this.isLoginRedirect(state.url)
+            ? this.supabaseService.waitForSession(5000)
+            : this.supabaseService.getSession();
+
         return from(
-            this.supabaseService.waitForSession()
+            session
         ).pipe(
             map(({ data }) => {
                 if (data.session) {
@@ -34,5 +38,15 @@ export class AuthGuard implements CanActivate {
                 );
             })
         );
+    }
+
+    private isLoginRedirect(url: string) {
+        const currentUrl = new URL(window.location.href);
+        const hashParams = new URLSearchParams(currentUrl.hash.replace(/^#/, ''));
+
+        return url.includes('auth_callback=1') ||
+            currentUrl.searchParams.has('code') ||
+            hashParams.has('access_token') ||
+            document.referrer.includes('/login');
     }
 }

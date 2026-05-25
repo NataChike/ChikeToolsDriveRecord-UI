@@ -9,5 +9,5 @@ import { Component } from '@angular/core';
 export class About {
     loginUrl =
         'https://chiketools.com/login?redirect=' +
-        encodeURIComponent('/drive-history/');
+        encodeURIComponent('/drive-history/?auth_callback=1');
 }
