@@ -1,13 +1,16 @@
 import { Injectable, signal } from '@angular/core';
-import { createClient } from '@supabase/supabase-js';
+import { Session, createClient } from '@supabase/supabase-js';
 import { environment } from '../../environments/environment';
+
+type SessionResult = {
+    data: { session: Session | null };
+    error: Error | null;
+};
 
 @Injectable({
     providedIn: 'root',
 })
 export class SupabaseService {
-    private initialized = false;
-    private initializePromise: Promise<void>;
     authReady = signal(0);
     supabase = createClient(
         environment.VITE_SUPABASE_URL,
@@ -19,119 +22,65 @@ export class SupabaseService {
                 detectSessionInUrl: true,
             },
         });
+
     constructor() {
-        this.initializePromise = this.initialize();
         this.supabase.auth.onAuthStateChange((_event, session) => {
             if (session) {
                 this.authReady.update(v => v + 1);
             }
         });
-    }
 
-    private async initialize() {
-        try {
-            const session = await this.withTimeout(
-                this.supabase.auth.getSession(),
-                1500
-            );
-            if (session.data.session) {
+        this.supabase.auth.getSession().then(({ data }) => {
+            if (data.session) {
                 this.authReady.update(v => v + 1);
             }
-        } catch {
-            // Auth state will be picked up by onAuthStateChange or a later getSession call.
-        } finally {
-            this.initialized = true;
-        }
+        });
     }
 
     async waitForInitialize() {
-        if (!this.initialized) {
-            await this.initializePromise;
-        }
+        return;
     }
 
-    private withTimeout<T>(promise: Promise<T>, timeoutMs: number): Promise<T> {
-        return Promise.race([
-            promise,
-            new Promise<T>((_, reject) =>
-                setTimeout(() => reject(new Error('Supabase auth callback timed out')), timeoutMs)
-            ),
-        ]);
+    async getSession(): Promise<SessionResult> {
+        return await this.supabase.auth.getSession();
     }
 
-    async getSession() {
-        await this.waitForInitialize();
-        try {
-            return await this.withTimeout(
-                this.supabase.auth.getSession(),
-                1500
-            );
-        } catch {
-            return {
-                data: { session: null },
-                error: null,
-            };
-        }
-    }
-
-    async waitForSession(timeoutMs = 3000) {
-        await this.waitForInitialize();
-
-        const startedAt = Date.now();
-        let lastSession;
-        try {
-            lastSession = await this.withTimeout(
-                this.supabase.auth.getSession(),
-                800
-            );
-        } catch {
-            lastSession = {
-                data: { session: null },
-                error: null,
-            };
-        }
-        if (lastSession.data.session) {
-            return lastSession;
+    async waitForSession(timeoutMs = 1200): Promise<SessionResult> {
+        const currentSession = await this.supabase.auth.getSession();
+        if (currentSession.data.session) {
+            return currentSession;
         }
 
-        while (Date.now() - startedAt < timeoutMs) {
-            try {
-                lastSession = await this.withTimeout(
-                    this.supabase.auth.getSession(),
-                    800
-                );
-                if (lastSession.data.session) {
-                    return lastSession;
-                }
-            } catch {
-                // Try again until the guard timeout elapses.
-            }
+        return await new Promise<SessionResult>((resolve) => {
+            const timeoutId = setTimeout(() => {
+                subscription.unsubscribe();
+                resolve(currentSession);
+            }, timeoutMs);
 
-            await new Promise(resolve => setTimeout(resolve, 100));
-        }
+            const { data: { subscription } } =
+                this.supabase.auth.onAuthStateChange((_event, session) => {
+                    if (!session) return;
 
-        return lastSession;
+                    clearTimeout(timeoutId);
+                    subscription.unsubscribe();
+                    resolve({
+                        data: { session },
+                        error: null,
+                    });
+                });
+        });
     }
 
     async getUser() {
-        await this.waitForInitialize();
         return await this.supabase.auth.getUser();
     }
 
     async getAccessToken(): Promise<string | null> {
-        await this.waitForInitialize();
-        try {
-            const {
-                data: { session },
-            } = await this.withTimeout(
-                this.supabase.auth.getSession(),
-                1500
-            );
+        const {
+            data: { session },
+        } = await this.supabase.auth.getSession();
 
-            return session?.access_token ?? null;
-        } catch {
-            return null;
-        }
+        return session?.access_token ?? null;
     }
 
     async signOut() {
