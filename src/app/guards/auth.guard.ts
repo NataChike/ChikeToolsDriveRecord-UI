@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { CanActivate, Router, UrlTree } from '@angular/router';
 import { Observable, from, of } from 'rxjs';
-import { catchError, map } from 'rxjs/operators';
+import { catchError, switchMap, map } from 'rxjs/operators';
 
 import { SupabaseService } from '../services/supabase.service';
 
@@ -20,8 +20,11 @@ export class AuthGuard implements CanActivate {
      */
     canActivate(): Observable<boolean | UrlTree> {
         return from(
-            this.supabaseService.getSession()
+            this.supabaseService.waitForInitialize()
         ).pipe(
+            switchMap(() =>
+                from(this.supabaseService.getSession())
+            ),
             map(({ data }) => {
                 if (data.session) {
                     return true;
@@ -29,7 +32,9 @@ export class AuthGuard implements CanActivate {
                 return this.router.createUrlTree(['/about']);
             }),
             catchError(() => {
-                return of(this.router.createUrlTree(['/about']));
+                return of(
+                    this.router.createUrlTree(['/about'])
+                );
             })
         );
     }
