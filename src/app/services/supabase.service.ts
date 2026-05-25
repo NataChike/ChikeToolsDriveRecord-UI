@@ -23,9 +23,18 @@ export class SupabaseService {
     }
 
     private async initialize() {
-        await this.exchangeCodeForSession();
-        await this.supabase.auth.getSession();
-        this.initialized = true;
+        try {
+            const session = await this.supabase.auth.getSession();
+            if (!session.data.session) {
+                await this.exchangeCodeForSession();
+            } else {
+                this.cleanAuthCallbackUrl();
+            }
+        } catch {
+            // Auth callback handling should never block the application shell.
+        } finally {
+            this.initialized = true;
+        }
     }
 
     async waitForInitialize() {
@@ -42,25 +51,52 @@ export class SupabaseService {
         const refreshToken = hashParams.get('refresh_token');
 
         if (code) {
-            await this.supabase.auth.exchangeCodeForSession(code);
-            url.searchParams.delete('code');
+            await this.withTimeout(
+                this.supabase.auth.exchangeCodeForSession(code),
+                3000
+            );
         }
 
         if (accessToken && refreshToken) {
-            await this.supabase.auth.setSession({
-                access_token: accessToken,
-                refresh_token: refreshToken,
-            });
-            url.hash = '';
+            await this.withTimeout(
+                this.supabase.auth.setSession({
+                    access_token: accessToken,
+                    refresh_token: refreshToken,
+                }),
+                3000
+            );
         }
 
-        if (!code && !accessToken) return;
+        this.cleanAuthCallbackUrl();
+    }
+
+    private cleanAuthCallbackUrl() {
+        const url = new URL(window.location.href);
+        const hashParams = new URLSearchParams(url.hash.replace(/^#/, ''));
+        const hasAuthHash = hashParams.has('access_token') || hashParams.has('refresh_token');
+        const hasAuthCode = url.searchParams.has('code');
+
+        if (!hasAuthCode && !hasAuthHash) return;
+
+        url.searchParams.delete('code');
+        if (hasAuthHash) {
+            url.hash = '';
+        }
 
         window.history.replaceState(
             window.history.state,
             document.title,
             `${url.pathname}${url.search}${url.hash}`
         );
+    }
+
+    private withTimeout<T>(promise: Promise<T>, timeoutMs: number): Promise<T> {
+        return Promise.race([
+            promise,
+            new Promise<T>((_, reject) =>
+                setTimeout(() => reject(new Error('Supabase auth callback timed out')), timeoutMs)
+            ),
+        ]);
     }
 
     async getSession() {

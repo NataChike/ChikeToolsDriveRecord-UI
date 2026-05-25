@@ -1,6 +1,6 @@
 import { Injectable, effect, inject, signal } from "@angular/core";
 import { HttpClient, HttpParams } from "@angular/common/http";
-import { Observable, switchMap, map, tap } from "rxjs";
+import { catchError, Observable, switchMap, map, of, tap } from "rxjs";
 
 import * as turf from "@turf/turf";
 import { RangeService } from "./range.service";
@@ -43,7 +43,13 @@ export class PlaceRecordService {
             .set("from", `${from}-01`)
             .set("to", `${to}-01`);
         return this.http.get<PlaceRecordRes[]>(this.apiUrl, { params })
-            .pipe(tap(data => this.records.set(data)));
+            .pipe(
+                tap(data => this.records.set(data)),
+                catchError(() => {
+                    this.records.set([]);
+                    return of([]);
+                })
+            );
     }
 
     /**

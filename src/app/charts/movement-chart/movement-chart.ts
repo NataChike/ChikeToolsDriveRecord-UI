@@ -57,8 +57,6 @@ export class MovementChart implements AfterViewInit, OnDestroy {
     const mileageData = records.map(r => Number(r.mileage ?? 0));
     const afeData = records.map(r => Number(r.afe ?? 0));
     const labels = records.map(r => r.yearMonth);
-    console.log(mileageData)
-    console.log(afeData)
 
     const config: ChartConfiguration = {
       type: 'line',

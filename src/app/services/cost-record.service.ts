@@ -1,6 +1,6 @@
 import { HttpClient, HttpParams } from "@angular/common/http";
 import { effect, inject, Injectable, signal } from "@angular/core";
-import { Observable, tap } from "rxjs";
+import { catchError, Observable, of, tap } from "rxjs";
 import { RangeService } from "./range.service";
 import { CostRecordRes } from "../models/cost-record/cost-record-res.model";
 
@@ -33,6 +33,12 @@ export class CostRecordService {
             .set("from", `${from}-01`)
             .set("to", `${to}-01`)
         return this.http.get<CostRecordRes[]>(this.apiUrl, { params })
-            .pipe(tap(data => this.records.set(data)));
+            .pipe(
+                tap(data => this.records.set(data)),
+                catchError(() => {
+                    this.records.set([]);
+                    return of([]);
+                })
+            );
     }
 }
