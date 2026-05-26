@@ -1,5 +1,5 @@
 export interface PlaceRecordReq {
-    name: string;
+    placename: string;
     address: string;
     prefecture: string;
     latitude: number;
