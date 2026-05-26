@@ -5,12 +5,12 @@
     <form [formGroup]="movementForm" (ngSubmit)="onSubmit()" class="p-2">
 
         <div class="mb-3">
-            <label for="mileage" class="form-label">走行距離</label>
+            <label for="mileage" class="form-label">走行距離<span class="required">*</span></label>
             <input id="mileage" type="text" class="form-control" formControlName="mileage" />
         </div>
 
         <div class="mb-3">
-            <label for="afe" class="form-label">平均燃費</label>
+            <label for="afe" class="form-label">平均燃費<span class="required">*</span></label>
             <input id="afe" type="text" class="form-control" formControlName="afe" />
         </div>
 

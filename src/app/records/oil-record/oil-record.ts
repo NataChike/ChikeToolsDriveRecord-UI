@@ -22,7 +22,7 @@ export class OilRecord {
   submitted: boolean = false;
 
   oilForm = new FormGroup({
-    fee: new FormControl(''),
+    fee: new FormControl('', Validators.required),
     date: new FormControl('', Validators.required)
   })
 

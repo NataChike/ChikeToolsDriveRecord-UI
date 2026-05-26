@@ -23,7 +23,7 @@ export class FuelRecord {
 
   fuelForm = new FormGroup({
     amount: new FormControl(''),
-    fee: new FormControl(''),
+    fee: new FormControl('', Validators.required),
     date: new FormControl('', Validators.required)
   })
 

@@ -23,8 +23,8 @@ export class MovementRecord {
   submitted: boolean = false;
 
   movementForm = new FormGroup({
-    mileage: new FormControl(''),
-    afe: new FormControl(''),
+    mileage: new FormControl('', Validators.required),
+    afe: new FormControl('', Validators.required),
     yearMonth: new FormControl('', Validators.required)
   }
   );
