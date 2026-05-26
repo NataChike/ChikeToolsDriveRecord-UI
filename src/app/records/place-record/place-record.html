@@ -4,12 +4,14 @@
 <form [formGroup]="placeForm" (ngSubmit)="onSubmit()" class="p-2">
 
     <div class="mb-3">
-        <label for="placename" class="form-label">場所名</label>
+        <label for="placename" class="form-label">場所名<span class="required">*</span>
+        </label>
         <input id="name" type="text" class="form-control" formControlName="placename" />
     </div>
 
     <div class="mb-3">
-        <label for="address" class="form-label">住所</label>
+        <label for="address" class="form-label">住所<span class="required">*</span>
+        </label>
         <input id="address" type="text" class="form-control" formControlName="address" />
     </div>
 
