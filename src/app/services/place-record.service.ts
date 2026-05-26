@@ -133,7 +133,7 @@ export class PlaceRecordService {
      * @returns 
      */
     createPlaceRecordFromAddress(
-        name: string,
+        placename: string,
         address: string,
         date: string
     ): Observable<any> {
@@ -146,7 +146,7 @@ export class PlaceRecordService {
                 const lon = Number(geo[0].lon);
                 const pref = this.getPrefectureFromLatLng(lat, lon);
                 const record: PlaceRecordReq = {
-                    name: name,
+                    placename: placename,
                     address: address,
                     prefecture: pref,
                     latitude: lat,

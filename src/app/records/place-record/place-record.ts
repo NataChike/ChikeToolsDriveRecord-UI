@@ -26,7 +26,7 @@ export class PlaceRecord implements AfterViewInit {
   submitted: boolean = false;
 
   placeForm = new FormGroup({
-    name: new FormControl('', Validators.required),
+    placename: new FormControl('', Validators.required),
     address: new FormControl('', Validators.required),
     date: new FormControl('', Validators.required)
   });
@@ -127,11 +127,11 @@ export class PlaceRecord implements AfterViewInit {
     }
     if (this.placeForm.invalid) return;
 
-    const { name, address, date } = this.placeForm.value;
+    const { placename, address, date } = this.placeForm.value;
 
     this.placeRecordService
       .createPlaceRecordFromAddress(
-        name!,
+        placename!,
         address!,
         date!
       )
