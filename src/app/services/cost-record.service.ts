@@ -31,9 +31,6 @@ export class CostRecordService {
      * @returns 
      */
     loadMonthlyRecords(from: string, to: string): Observable<CostRecordRes[]> {
-        //toを次の月の1日目に
-        to = this.getNextMonth(to)
-
         const params = new HttpParams()
             .set("from", `${from}-01`)
             .set("to", `${to}-01`);
@@ -113,15 +110,5 @@ export class CostRecordService {
     loadOtherCostRecords(params: HttpParams): Observable<OtherCostRecordRes[]> {
         const apiUrl = "/api/drivehistory/other-cost-records"
         return this.http.get<OtherCostRecordRes[]>(apiUrl, { params });
-    }
-
-    getNextMonth(to: string): string {
-        const toDate = new Date(to + "-01");
-        toDate.setMonth(toDate.getMonth() + 1);
-
-        const toYear = toDate.getFullYear();
-        const toMonth = String(toDate.getMonth() + 1).padStart(2, "0");
-
-        return `${toYear}-${toMonth}`;
     }
 }
