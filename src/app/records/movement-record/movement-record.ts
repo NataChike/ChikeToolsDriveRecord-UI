@@ -25,7 +25,7 @@ export class MovementRecord {
   movementForm = new FormGroup({
     mileage: new FormControl('', Validators.required),
     afe: new FormControl('', Validators.required),
-    yearMonth: new FormControl('', Validators.required)
+    year_month: new FormControl('', Validators.required)
   }
   );
 
@@ -38,7 +38,7 @@ export class MovementRecord {
       .replace(' ', 'T')
       .slice(0, 7);
     this.movementForm.patchValue({
-      yearMonth: value
+      year_month: value
     });
   }
 
@@ -53,7 +53,7 @@ export class MovementRecord {
     const request = {
       mileage: Number(this.movementForm.value.mileage),
       afe: Number(this.movementForm.value.afe),
-      yearMonth: String(this.movementForm.value.yearMonth)
+      year_month: String(this.movementForm.value.year_month)
     };
 
     this.movementRecordService.postMovementRecords(request).subscribe({
