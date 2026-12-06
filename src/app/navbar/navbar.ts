@@ -20,6 +20,10 @@ export class Navbar {
 
   userProfile = this.userProfileService.userProfile;
 
+  loginUrl =
+    'https://chiketools.com/login?redirect=' +
+    encodeURIComponent('/drive-history/');
+
   async logout() {
     await this.supabaseService.signOut();
     // aboutページへ戻す
