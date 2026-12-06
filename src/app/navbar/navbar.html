@@ -6,7 +6,7 @@
 		</a>
 	</div>
 	<!-- 中央：タイトル -->
-	<h1 class="page-title">ちけの便利ツール</h1>
+	<h1 class="page-title">ドライブヒストリー</h1>
 	<!-- 右メニュー -->
 	<div class="menu d-none d-md-flex align-items-center gap-4 text-decoration-none">
 		@if(userProfile()) {
@@ -16,6 +16,9 @@
 		<span (click)="logout()" style="cursor: pointer;">
 			ログアウト
 		</span>
+		}
+		@else {
+			<a href="https://chiketools.com/login">ログイン</a>
 		}
 		<a href="https://chiketools.com/blog/tool_info/drive-history-release/" class="text-decoration-none">
 			<i class="bi bi-question-circle-fill"></i> ツール説明
